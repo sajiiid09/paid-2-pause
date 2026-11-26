@@ -1,0 +1,27 @@
+{
+  "name": "paid-to-pause",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Paid to Pause — Location-aware, budget-first restaurant and recreational discovery platform for Dhaka (BDT)",
+  "scripts": {
+    "setup": "npm install && npm --prefix frontend install",
+    "seed:compile": "node scripts/buildSeedSql.mjs",
+    "db:migrate:local": "CI=true npx wrangler d1 migrations apply paid-to-pause-db --local",
+    "db:seed:local": "CI=true npx wrangler d1 execute paid-to-pause-db --local --file=./database/seed/seed.sql",
+    "db:init:local": "npm run seed:compile && npm run db:migrate:local && npm run db:seed:local",
+    "db:migrate:remote": "CI=true npx wrangler d1 migrations apply paid-to-pause-db --remote",
+    "db:seed:remote": "CI=true npx wrangler d1 execute paid-to-pause-db --remote --file=./database/seed/seed.sql",
+    "dev:worker": "npx wrangler dev --port 8787 --local",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm run build && npx wrangler dev --port 8787 --local",
+    "deploy": "npm run build && npx wrangler deploy",
+    "deploy:option-a": "node scripts/deployOptionA.mjs",
+    "test": "node --test tests/pricingEngine.test.js tests/csvImport.test.js tests/workerApi.test.js",
+    "test:e2e": "npx playwright test --config=playwright.config.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.14.0"
+  }
+}

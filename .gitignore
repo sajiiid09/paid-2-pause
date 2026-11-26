@@ -1,0 +1,16 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.wrangler/
+.env
+.env.local
+.env.production
+.dev.vars
+.DS_Store
+dataset/.DS_Store
+.hallmark/
+playwright-report/
+test-results/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

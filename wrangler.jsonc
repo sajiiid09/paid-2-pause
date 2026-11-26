@@ -1,0 +1,45 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "paid-to-pause",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": "./frontend/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/sitemap.xml",
+      "/robots.txt",
+      "/venues/*",
+      "/campus/*",
+      "/discover/*"
+    ]
+  },
+  "vars": {
+    "PUBLIC_SITE_URL": "https://paid2pause.sajiid.me",
+    "ALLOWED_ORIGINS": "https://paid2pause.sajiid.me,http://localhost:5173,http://127.0.0.1:5173,http://localhost:8787,http://127.0.0.1:8787",
+    "STALE_PRICE_DAYS": "30"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "paid-to-pause-db",
+      "database_id": "611ec41d-48ea-4409-898f-ab89bde7a8c0",
+      "migrations_dir": "database/migrations"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "paid2pause.sajiid.me",
+      "custom_domain": true
+    }
+  ]
+  // Optional Cloudflare R2 binding for uploaded menu images (uncomment after creating bucket):
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA_BUCKET",
+  //     "bucket_name": "paid-to-pause-media"
+  //   }
+  // ]
+}

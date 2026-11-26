@@ -1,0 +1,5 @@
+# Local development secrets for `wrangler dev` (DO NOT COMMIT `.dev.vars`)
+ADMIN_BOOTSTRAP_EMAIL=admin@sajiid.me
+ADMIN_BOOTSTRAP_PASSWORD=ChangeMe-LocalDev-2026!
+SESSION_SECRET=local-dev-only-replace-in-production-with-32-byte-secret
+GOOGLE_MAPS_SERVER_KEY=
