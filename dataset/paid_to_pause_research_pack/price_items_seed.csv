@@ -1,0 +1,35 @@
+﻿price_item_id,venue_name,area,item_or_activity,price_bdt,price_unit,conditions,source_url,source_confidence,currency,checked_on,recheck_before_publication
+PRICE-001,Toggi Fun World,Panthapath,Entry ticket,150.0,per ticket,Official price page; check if separate from activity ticket,https://www.toggifunworld.com/price/,official,BDT,2026-11-26,yes
+PRICE-002,Toggi Fun World,Panthapath,Laser Tag,400.0,published ticket price,Exact unit/conditions not specified; confirm if entry ticket is additional,https://www.toggifunworld.com/price/,official,BDT,2026-11-26,yes
+PRICE-003,Toggi Fun World,Panthapath,Sports Simulator,300.0,published ticket price,Confirm unit and availability,https://www.toggifunworld.com/price/,official,BDT,2026-11-26,yes
+PRICE-004,Toggi Fun World,Panthapath,Extreme Snowboard,300.0,published ticket price,Confirm unit and availability,https://www.toggifunworld.com/price/,official,BDT,2026-11-26,yes
+PRICE-005,Toggi Fun World,Panthapath,Speed Air Hockey,250.0,published ticket price,Confirm unit and availability,https://www.toggifunworld.com/price/,official,BDT,2026-11-26,yes
+PRICE-006,Toggi Fun World,Panthapath,Pump it up Prime 2 Dance,300.0,published ticket price,Confirm unit and availability,https://www.toggifunworld.com/price/,official,BDT,2026-11-26,yes
+PRICE-007,Toggi Fun World,Panthapath,Monster Eye,300.0,published ticket price,Confirm unit and availability,https://www.toggifunworld.com/price/,official,BDT,2026-11-26,yes
+PRICE-008,Toggi Fun World,Panthapath,House of the Dead,300.0,published ticket price,Confirm unit and availability,https://www.toggifunworld.com/price/,official,BDT,2026-11-26,yes
+PRICE-009,Toggi Fun World,Panthapath,Jurassic Park,300.0,published ticket price,Confirm unit and availability,https://www.toggifunworld.com/price/,official,BDT,2026-11-26,yes
+PRICE-010,Toggi Fun World,Panthapath,Adult Trampoline - 15 min,199.0,per ticket,Official ticket catalogue; recheck availability,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,official,BDT,2026-11-26,yes
+PRICE-011,Toggi Fun World,Panthapath,Adult Trampoline - 30 min,399.0,per ticket,Official ticket catalogue; recheck availability,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,official,BDT,2026-11-26,yes
+PRICE-012,Toggi Fun World,Panthapath,Adult Trampoline - 60 min,599.0,per ticket,Official ticket catalogue; recheck availability,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,official,BDT,2026-11-26,yes
+PRICE-013,Toggi Fun World,Panthapath,Bowling,349.0,per ticket,Official ticket catalogue; confirm whether per game/person,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,official,BDT,2026-11-26,yes
+PRICE-014,Toggi Fun World,Panthapath,ICE Age Ball,149.0,per ticket,Official ticket catalogue; recheck availability,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,official,BDT,2026-11-26,yes
+PRICE-015,Toggi Fun World,Panthapath,Robotic Roller Coaster,299.0,per ticket,Official ticket catalogue; recheck availability,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,official,BDT,2026-11-26,yes
+PRICE-016,Toggi Fun World,Panthapath,Space Tour VR Simulator 1,299.0,per ticket,Official ticket catalogue; recheck availability,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,official,BDT,2026-11-26,yes
+PRICE-017,Top Turf,Bashundhara / Dhaka,Sunrise slot,1500.0,per 90-minute slot,06:00–10:30; playing kits and refreshment listed,https://topturfbd.com/,official,BDT,2026-11-26,yes
+PRICE-018,Top Turf,Bashundhara / Dhaka,Midday slot,1000.0,per 90-minute slot,10:30–16:30; playing kits and refreshment listed,https://topturfbd.com/,official,BDT,2026-11-26,yes
+PRICE-019,Top Turf,Bashundhara / Dhaka,Night slot,2000.0,per 90-minute slot,16:30–03:00; playing kits and refreshment listed,https://topturfbd.com/,official,BDT,2026-11-26,yes
+PRICE-020,Uttara Turfx,Uttara,Badminton court,600.0,per hour starting price,Racket/shuttle rental may be extra,https://uttaraturfx.com/,official,BDT,2026-11-26,yes
+PRICE-021,Uttara Turfx,Uttara,Swimming,350.0,per person starting price,Session duration/access conditions need confirmation,https://uttaraturfx.com/,official,BDT,2026-11-26,yes
+PRICE-022,Uttara Turfx,Uttara,Cricket/football slot,2000.0,per slot promotional,"Offer 1–30 Nov 2026; regular price from ৳4,000; slot duration not stated",https://uttaraturfx.com/,official,BDT,2026-11-26,yes
+PRICE-023,Bangladesh National Museum,Shahbagh,Bangladeshi adult ticket,40.0,per person,4% service charge; Thursday closed,https://nationalmuseumticket.gov.bd/,official,BDT,2026-11-26,yes
+PRICE-024,Bangladesh National Museum,Shahbagh,Bangladeshi child ticket,20.0,per person,4% service charge; check age eligibility,https://nationalmuseumticket.gov.bd/,official,BDT,2026-11-26,yes
+PRICE-025,Bangladesh Military Museum,Bijoy Sarani,Bangladeshi visitor above age 5,150.0,per person,Standard indoor/outdoor exhibits; Art Gallery excluded,https://www.bangladeshmilitarymuseum.org/visit,official,BDT,2026-11-26,yes
+PRICE-026,Bangladesh Military Museum,Bijoy Sarani,Eligible free-admission visitors,0.0,per person,"Under 5, freedom fighters and persons with special needs; proof may be required",https://www.bangladeshmilitarymuseum.org/visit,official,BDT,2026-11-26,yes
+PRICE-027,Ramna Park,Ramna,General entry,0.0,free entry,Transport and optional purchases excluded,https://bdplaces.com/place/ramna-park/,third_party,BDT,2026-11-26,yes
+PRICE-028,Hatirjheel,Tejgaon / Gulshan / Rampura,Walkway entry,0.0,free entry,Water taxi is separately paid,https://www.kothayki.com/listings/hatirjheel,third_party,BDT,2026-11-26,yes
+PRICE-029,Beyond Buffet - Gulshan 2,Gulshan 2,Lunch buffet,1450.0,per person,VAT included per official site; recheck current menu/conditions,https://beyondbuffetbd.com/,official,BDT,2026-11-26,yes
+PRICE-030,Beyond Buffet - Gulshan 2,Gulshan 2,Dinner buffet,1750.0,per person,VAT included per official site; recheck current menu/conditions,https://beyondbuffetbd.com/,official,BDT,2026-11-26,yes
+PRICE-031,GoKart Courtside,Madani Avenue,Single race starting price,600.0,per race reported,"Secondary source; confirm laps, package and height/age rules",https://tinds.com/best-activity-spots-dhaka-2026/,secondary,BDT,2026-11-26,yes
+PRICE-032,The Climbing Garden,North Badda / Gulshan Lake Drive,Drop-in estimate,,reported ৳400–৳600/session,Location descriptions conflict; verify directly,https://tinds.com/best-activity-spots-dhaka-2026/,secondary,BDT,2026-11-26,yes
+PRICE-033,Players Club - Jamuna Future Park,Kuril,Bowling lane estimate,,"reported ৳1,500–৳2,000/lane/hour",Secondary source; confirm directly,https://tinds.com/best-activity-spots-dhaka-2026/,secondary,BDT,2026-11-26,yes
+PRICE-034,Clubhouse DHK,Dhanmondi,Silver membership,3000.0,membership for 2-hour unlimited entry,TBS report; regular walk-in entry fee not stated,https://www.tbsnews.net/features/panorama/dhaka-loses-open-spaces-gaming-cafes-fill-gap-1551696,secondary,BDT,2026-11-26,yes

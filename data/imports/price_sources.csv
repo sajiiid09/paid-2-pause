@@ -1,0 +1,133 @@
+source_id,entity_type,entity_id,source_url,source_type,verification_method,checked_at,notes
+SRC-001,directory_reference,GLOBAL,https://foodee.bd/,directory_lead,seed_registry,2026-11-26,Foodee Dhaka directory: Restaurant discovery and third-party price ranges; do not scrape or republish without permission.
+SRC-002,directory_reference,GLOBAL,https://foodee.bd/dhaka/gulshan,directory_lead,seed_registry,2026-11-26,Foodee Gulshan: Gulshan menu examples and indicative per-person ranges.
+SRC-003,directory_reference,GLOBAL,https://foodee.bd/dhaka/uttara-sector-7,directory_lead,seed_registry,2026-11-26,Foodee Uttara Sector 7: Uttara restaurant discovery.
+SRC-004,directory_reference,GLOBAL,https://foodee.bd/dhaka/uttara-sector-11,directory_lead,seed_registry,2026-11-26,Foodee Uttara Sector 11: Uttara restaurant discovery.
+SRC-005,directory_reference,GLOBAL,https://bdplaces.com/restaurants-in-banani/,directory_lead,seed_registry,2026-11-26,BDPlaces Banani: Candidate venue discovery; independently verify.
+SRC-006,directory_reference,GLOBAL,https://bdplaces.com/restaurants-in-bashundhara/,directory_lead,seed_registry,2026-11-26,BDPlaces Bashundhara: Candidate venue discovery; independently verify.
+SRC-007,directory_reference,GLOBAL,https://bdplaces.com/restaurants-in-uttara/,directory_lead,seed_registry,2026-11-26,BDPlaces Uttara: Candidate venue discovery; independently verify.
+SRC-008,directory_reference,GLOBAL,https://dhanmondi.bd/category/restaurants,directory_lead,seed_registry,2026-11-26,Dhanmondi.bd restaurants: Dhanmondi candidate restaurants.
+SRC-009,directory_reference,GLOBAL,https://dhakacity.com.bd/best-restaurants-banani-dhaka,directory_lead,seed_registry,2026-11-26,DhakaCity Banani guide: Banani candidate discovery.
+SRC-010,directory_reference,GLOBAL,https://foodpatrons.com/guides/best-restaurants-banani-dhaka,directory_lead,seed_registry,2026-11-26,FoodPatrons Banani: Banani candidate discovery.
+SRC-011,directory_reference,GLOBAL,https://www.localoy.app/discover?module=activity,directory_lead,seed_registry,2026-11-26,Localoy activities: Activity discovery lead; do not copy data/media without permission.
+SRC-012,directory_reference,GLOBAL,https://indofybd.com/,directory_lead,seed_registry,2026-11-26,Indofy sports venues: Sports venue discovery lead; site advertises 126 Dhaka venues.
+SRC-013,directory_reference,GLOBAL,https://www.toggifunworld.com/price/,official_website,seed_registry,2026-11-26,Toggi official prices: Official attraction prices; recheck.
+SRC-014,directory_reference,GLOBAL,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,directory_lead,seed_registry,2026-11-26,Toggi ticket catalogue: Official ticket catalogue; recheck conditions.
+SRC-015,directory_reference,GLOBAL,https://www.checkpoint.place/,directory_lead,seed_registry,2026-11-26,"The Checkpoint: Official venue, address and image-based menus."
+SRC-016,directory_reference,GLOBAL,https://uttaraturfx.com/,directory_lead,seed_registry,2026-11-26,Uttara Turfx: Official sports facilities and starting prices.
+SRC-017,directory_reference,GLOBAL,https://topturfbd.com/,directory_lead,seed_registry,2026-11-26,Top Turf: Official turf prices and booking information.
+SRC-018,directory_reference,GLOBAL,https://nationalmuseumticket.gov.bd/,directory_lead,seed_registry,2026-11-26,Bangladesh National Museum: Official admission prices and opening schedule.
+SRC-019,directory_reference,GLOBAL,https://www.bangladeshmilitarymuseum.org/visit,directory_lead,seed_registry,2026-11-26,Bangladesh Military Museum: Official ticket prices and visitor rules.
+SRC-020,directory_reference,GLOBAL,https://bdplaces.com/place/ramna-park/,directory_lead,seed_registry,2026-11-26,Ramna Park: Third-party source for free-entry listing.
+SRC-021,directory_reference,GLOBAL,https://www.kothayki.com/listings/hatirjheel,directory_lead,seed_registry,2026-11-26,Hatirjheel: Third-party source for free walkway access; water taxi separate.
+SRC-022,directory_reference,GLOBAL,https://tinds.com/best-activity-spots-dhaka-2026/,directory_lead,seed_registry,2026-11-26,Dhaka activity guide: Secondary discovery/pricing; verify with venues.
+SRC-023,directory_reference,GLOBAL,https://www.tbsnews.net/features/panorama/dhaka-loses-open-spaces-gaming-cafes-fill-gap-1551696,directory_lead,seed_registry,2026-11-26,The Business Standard gaming cafes feature: Reporting on Dhaka gaming-cafe demand and Clubhouse DHK.
+SRC-024,directory_reference,GLOBAL,https://developers.google.com/maps/billing-and-pricing/pricing,directory_lead,seed_registry,2026-11-26,Google Maps Platform pricing: Current API SKU pricing; check before launch.
+SRC-025,directory_reference,GLOBAL,https://developers.google.com/maps/documentation/places/web-service/policies,directory_lead,seed_registry,2026-11-26,"Google Places API policies: Storage, caching and scraping restrictions."
+SRC-026,directory_reference,GLOBAL,https://developers.cloudflare.com/workers/static-assets/,directory_lead,seed_registry,2026-11-26,Cloudflare Workers Static Assets: Full-stack JS deployment.
+SRC-027,directory_reference,GLOBAL,https://developers.cloudflare.com/workers/configuration/routing/custom-domains/,directory_lead,seed_registry,2026-11-26,Cloudflare Workers Custom Domains: Bind paytopause.sajiid.me to a Worker.
+SRC-028,directory_reference,GLOBAL,https://developers.cloudflare.com/workers/platform/storage-options/,directory_lead,seed_registry,2026-11-26,"Cloudflare storage options: D1, R2, KV and other Cloudflare storage choices."
+SRC-029,venue,PTP-001,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-030,venue,PTP-002,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-031,venue,PTP-003,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-032,venue,PTP-004,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-033,venue,PTP-005,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-034,venue,PTP-006,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-035,venue,PTP-007,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-036,venue,PTP-008,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-037,venue,PTP-009,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-038,venue,PTP-010,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-039,venue,PTP-011,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-040,venue,PTP-012,https://foodee.bd/dhaka/gulshan,directory_lead,web_research,2026-11-26,Foodee
+SRC-041,venue,PTP-013,https://foodee.bd/dhaka/uttara-sector-7,directory_lead,web_research,2026-11-26,Foodee
+SRC-042,venue,PTP-014,https://foodee.bd/,directory_lead,web_research,2026-11-26,Foodee
+SRC-043,venue,PTP-015,https://foodee.bd/dhaka/uttara-sector-11,directory_lead,web_research,2026-11-26,Foodee
+SRC-044,venue,PTP-016,https://foodee.bd/,directory_lead,web_research,2026-11-26,Foodee
+SRC-045,venue,PTP-017,https://www.google.com/maps/search/?api=1&query=Gusto+Bistro+Coffee+House+Uttara+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-046,venue,PTP-018,https://bdplaces.com/restaurants-in-uttara/,directory_lead,web_research,2026-11-26,BDPlaces
+SRC-047,venue,PTP-019,https://bdplaces.com/restaurants-in-uttara/,directory_lead,web_research,2026-11-26,BDPlaces
+SRC-048,venue,PTP-020,https://coalncoffee.com/,official_website,web_research,2026-11-26,Official venue
+SRC-049,venue,PTP-021,https://coalncoffee.com/,official_website,web_research,2026-11-26,Official venue
+SRC-050,venue,PTP-022,https://coalncoffee.com/,official_website,web_research,2026-11-26,Official venue
+SRC-051,venue,PTP-023,https://bdplaces.com/restaurants-in-bashundhara/,directory_lead,web_research,2026-11-26,BDPlaces
+SRC-052,venue,PTP-024,https://foodee.bd/,directory_lead,web_research,2026-11-26,Foodee / venue lead
+SRC-053,venue,PTP-025,https://www.google.com/maps/search/?api=1&query=Khanas+The+Club+House+Bashundhara+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-054,venue,PTP-026,https://www.google.com/maps/search/?api=1&query=Rajbari+Food+Court+Bashundhara+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-055,venue,PTP-027,https://www.google.com/maps/search/?api=1&query=Pizzaburg+Banasree+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-056,venue,PTP-028,https://www.google.com/maps/search/?api=1&query=Beresta+Rampura+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-057,venue,PTP-029,https://www.google.com/maps/search/?api=1&query=Yum+Cha+District+Gulshan+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-058,venue,PTP-030,https://www.google.com/maps/search/?api=1&query=Chefs+Table+Gulshan+2+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-059,venue,PTP-031,https://www.google.com/maps/search/?api=1&query=Sultans+Dine+Gulshan+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-060,venue,PTP-032,https://www.google.com/maps/search/?api=1&query=The+White+Canary+Cafe+Gulshan+2+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-061,venue,PTP-033,https://www.google.com/maps/search/?api=1&query=Bistro+E+Gulshan+2+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-062,venue,PTP-034,https://www.google.com/maps/search/?api=1&query=Fish+and+Co+Gulshan+1+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-063,venue,PTP-035,https://www.google.com/maps/search/?api=1&query=Butlers+Chocolate+Cafe+Gulshan+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-064,venue,PTP-036,https://beyondbuffetbd.com/,official_website,web_research,2026-11-26,Official venue
+SRC-065,venue,PTP-037,https://www.google.com/maps/search/?api=1&query=The+Courtyard+at+Park+Heights+Dhanmondi+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-066,venue,PTP-038,https://www.google.com/maps/search/?api=1&query=Cafe+Sao+Paulo+Dhanmondi+27+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-067,venue,PTP-039,https://www.google.com/maps/search/?api=1&query=Roadside+Kitchen+Dhanmondi+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-068,venue,PTP-040,https://www.google.com/maps/search/?api=1&query=Yum+Cha+District+Dhanmondi+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-069,venue,PTP-041,https://dhanmondi.bd/category/restaurants,directory_lead,web_research,2026-11-26,Dhanmondi.bd
+SRC-070,venue,PTP-042,https://dhanmondi.bd/category/restaurants,directory_lead,web_research,2026-11-26,Dhanmondi.bd
+SRC-071,venue,PTP-043,https://dhanmondi.bd/category/restaurants,directory_lead,web_research,2026-11-26,Dhanmondi.bd
+SRC-072,venue,PTP-044,https://dhakacity.com.bd/best-restaurants-banani-dhaka,directory_lead,web_research,2026-11-26,DhakaCity guide
+SRC-073,venue,PTP-045,https://bdplaces.com/restaurants-in-banani/,directory_lead,web_research,2026-11-26,BDPlaces
+SRC-074,venue,PTP-046,https://foodpatrons.com/guides/best-restaurants-banani-dhaka,directory_lead,web_research,2026-11-26,FoodPatrons
+SRC-075,venue,PTP-047,https://dhakacity.com.bd/best-restaurants-banani-dhaka,directory_lead,web_research,2026-11-26,DhakaCity guide
+SRC-076,venue,PTP-048,https://dhakacity.com.bd/best-restaurants-banani-dhaka,directory_lead,web_research,2026-11-26,DhakaCity guide
+SRC-077,venue,PTP-049,https://dhakacity.com.bd/best-restaurants-banani-dhaka,directory_lead,web_research,2026-11-26,DhakaCity guide
+SRC-078,venue,PTP-050,https://dhakacity.com.bd/best-restaurants-banani-dhaka,directory_lead,web_research,2026-11-26,DhakaCity guide
+SRC-079,venue,PTP-051,https://dhakacity.com.bd/best-restaurants-banani-dhaka,directory_lead,web_research,2026-11-26,DhakaCity guide
+SRC-080,venue,PTP-052,https://bdplaces.com/restaurants-in-banani/,directory_lead,web_research,2026-11-26,BDPlaces
+SRC-081,venue,PTP-053,https://dhakacity.com.bd/best-restaurants-banani-dhaka,directory_lead,web_research,2026-11-26,DhakaCity guide
+SRC-082,venue,PTP-054,https://dhakacity.com.bd/best-restaurants-banani-dhaka,directory_lead,web_research,2026-11-26,DhakaCity guide
+SRC-083,venue,PTP-055,https://foodee.bd/blog/where-to-eat-in-banani,directory_lead,web_research,2026-11-26,Foodee
+SRC-084,venue,PTP-056,https://foodee.bd/blog/where-to-eat-in-banani,directory_lead,web_research,2026-11-26,Foodee
+SRC-085,venue,PTP-057,https://bdplaces.com/restaurants-in-uttara/,directory_lead,web_research,2026-11-26,BDPlaces
+SRC-086,venue,PTP-058,https://foodee.bd/dhaka/uttara-sector-11,directory_lead,web_research,2026-11-26,Foodee
+SRC-087,venue,PTP-059,https://foodee.bd/dhaka/uttara-sector-11,directory_lead,web_research,2026-11-26,Foodee
+SRC-088,venue,PTP-060,https://foodee.bd/dhaka/uttara-sector-11,directory_lead,web_research,2026-11-26,Foodee
+SRC-089,venue,PTP-061,https://foodee.bd/dhaka/uttara-sector-11,directory_lead,web_research,2026-11-26,Foodee
+SRC-090,venue,PTP-062,https://foodee.bd/dhaka/uttara-sector-11,directory_lead,web_research,2026-11-26,Foodee
+SRC-091,venue,PTP-063,https://foodee.bd/dhaka/uttara-sector-11,directory_lead,web_research,2026-11-26,Foodee
+SRC-092,venue,PTP-064,https://foodee.bd/dhaka/uttara-sector-7,directory_lead,web_research,2026-11-26,Foodee
+SRC-093,venue,PTP-065,https://foodee.bd/,directory_lead,web_research,2026-11-26,Foodee
+SRC-094,venue,PTP-066,https://www.toggifunworld.com/price/,official_website,web_research,2026-11-26,Official venue
+SRC-095,venue,PTP-067,https://www.checkpoint.place/,official_website,web_research,2026-11-26,Official venue
+SRC-096,venue,PTP-068,https://tinds.com/best-activity-spots-dhaka-2026/,directory_lead,web_research,2026-11-26,TINDS activity guide
+SRC-097,venue,PTP-069,https://www.localoy.app/,directory_lead,web_research,2026-11-26,TINDS activity guide
+SRC-098,venue,PTP-070,https://tinds.com/best-activity-spots-dhaka-2026/,directory_lead,web_research,2026-11-26,TINDS activity guide
+SRC-099,venue,PTP-071,https://www.localoy.app/discover?module=activity,directory_lead,web_research,2026-11-26,Localoy + TINDS
+SRC-100,venue,PTP-072,https://tinds.com/best-activity-spots-dhaka-2026/,directory_lead,web_research,2026-11-26,TINDS activity guide
+SRC-101,venue,PTP-073,https://www.tbsnews.net/features/panorama/dhaka-loses-open-spaces-gaming-cafes-fill-gap-1551696,directory_lead,web_research,2026-11-26,The Business Standard
+SRC-102,venue,PTP-074,https://www.localoy.app/discover?module=activity,directory_lead,web_research,2026-11-26,Localoy
+SRC-103,venue,PTP-075,https://www.localoy.app/discover?module=activity,directory_lead,web_research,2026-11-26,Localoy
+SRC-104,venue,PTP-076,https://uttaraturfx.com/,official_website,web_research,2026-11-26,Official venue
+SRC-105,venue,PTP-077,https://topturfbd.com/,official_website,web_research,2026-11-26,Official venue
+SRC-106,venue,PTP-078,https://nationalmuseumticket.gov.bd/,official_website,web_research,2026-11-26,Official ticket portal
+SRC-107,venue,PTP-079,https://www.bangladeshmilitarymuseum.org/visit,official_website,web_research,2026-11-26,Official venue
+SRC-108,venue,PTP-080,https://bdplaces.com/place/ramna-park/,directory_lead,web_research,2026-11-26,BDPlaces
+SRC-109,venue,PTP-081,https://www.kothayki.com/listings/hatirjheel,directory_lead,web_research,2026-11-26,Kothayki
+SRC-110,venue,PTP-082,https://dhanmondi.bd/community/parks/dhanmondi-lake,directory_lead,web_research,2026-11-26,Dhanmondi.bd
+SRC-111,venue,PTP-083,https://ahsanmanzilticket.gov.bd/,directory_lead,web_research,2026-11-26,Venue lead
+SRC-112,venue,PTP-084,https://www.google.com/maps/search/?api=1&query=Novo+Theatre+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-113,venue,PTP-085,https://www.google.com/maps/search/?api=1&query=Liberation+War+Museum+Agargaon+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-114,venue,PTP-086,https://www.google.com/maps/search/?api=1&query=Bashundhara+City+Shopping+Complex+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-115,venue,PTP-087,https://www.google.com/maps/search/?api=1&query=Jamuna+Future+Park+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-116,venue,PTP-088,https://www.google.com/maps/search/?api=1&query=Pink+City+Shopping+Center+Gulshan+2+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-117,venue,PTP-089,https://www.google.com/maps/search/?api=1&query=Police+Plaza+Concord+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-118,venue,PTP-090,https://www.google.com/maps/search/?api=1&query=Star+Cineplex+SKS+Tower+Mohakhali+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-119,venue,PTP-091,https://www.google.com/maps/search/?api=1&query=Star+Cineplex+Bashundhara+City+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-120,venue,PTP-092,https://www.google.com/maps/search/?api=1&query=Star+Cineplex+Shimanto+Shambhar+Dhaka,directory_lead,web_research,2026-11-26,Venue lead
+SRC-121,venue,PTP-093,https://united.com.bd/,secondary_media,web_research,2026-11-26,https://united.com.bd/
+SRC-122,venue,PTP-095,https://united.com.bd/,secondary_media,web_research,2026-11-26,https://united.com.bd/
+SRC-123,venue,PTP-096,https://www.tbsnews.net/,secondary_media,web_research,2026-11-26,https://www.tbsnews.net/
+SRC-124,venue,PTP-097,https://www.tbsnews.net/,secondary_media,web_research,2026-11-26,https://www.tbsnews.net/
+SRC-125,venue,PTP-098,https://www.thedailystar.net/,secondary_media,web_research,2026-11-26,https://www.thedailystar.net/
+SRC-126,venue,PTP-102,https://shilpakala.gov.bd/,secondary_media,web_research,2026-11-26,https://shilpakala.gov.bd/
+SRC-127,venue,PTP-103,https://bengalfoundation.org/,secondary_media,web_research,2026-11-26,https://bengalfoundation.org/
+SRC-128,venue,PTP-104,https://pathakshamabesh.com/,secondary_media,web_research,2026-11-26,https://pathakshamabesh.com/
+SRC-129,venue,PTP-120,https://bdfoodblog.com/,secondary_media,web_research,2026-11-26,https://bdfoodblog.com/
+SRC-130,venue,PTP-121,https://kacchibhai.com/,secondary_media,web_research,2026-11-26,https://kacchibhai.com/
+SRC-131,venue,PTP-122,https://kacchibhai.com/,secondary_media,web_research,2026-11-26,https://kacchibhai.com/
+SRC-132,venue,PTP-123,https://bdfoodblog.com/,secondary_media,web_research,2026-11-26,https://bdfoodblog.com/

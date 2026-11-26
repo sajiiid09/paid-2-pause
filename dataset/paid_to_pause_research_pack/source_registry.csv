@@ -1,0 +1,29 @@
+﻿source_name,source_url,usage_notes
+Foodee Dhaka directory,https://foodee.bd/,Restaurant discovery and third-party price ranges; do not scrape or republish without permission.
+Foodee Gulshan,https://foodee.bd/dhaka/gulshan,Gulshan menu examples and indicative per-person ranges.
+Foodee Uttara Sector 7,https://foodee.bd/dhaka/uttara-sector-7,Uttara restaurant discovery.
+Foodee Uttara Sector 11,https://foodee.bd/dhaka/uttara-sector-11,Uttara restaurant discovery.
+BDPlaces Banani,https://bdplaces.com/restaurants-in-banani/,Candidate venue discovery; independently verify.
+BDPlaces Bashundhara,https://bdplaces.com/restaurants-in-bashundhara/,Candidate venue discovery; independently verify.
+BDPlaces Uttara,https://bdplaces.com/restaurants-in-uttara/,Candidate venue discovery; independently verify.
+Dhanmondi.bd restaurants,https://dhanmondi.bd/category/restaurants,Dhanmondi candidate restaurants.
+DhakaCity Banani guide,https://dhakacity.com.bd/best-restaurants-banani-dhaka,Banani candidate discovery.
+FoodPatrons Banani,https://foodpatrons.com/guides/best-restaurants-banani-dhaka,Banani candidate discovery.
+Localoy activities,https://www.localoy.app/discover?module=activity,Activity discovery lead; do not copy data/media without permission.
+Indofy sports venues,https://indofybd.com/,Sports venue discovery lead; site advertises 126 Dhaka venues.
+Toggi official prices,https://www.toggifunworld.com/price/,Official attraction prices; recheck.
+Toggi ticket catalogue,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,Official ticket catalogue; recheck conditions.
+The Checkpoint,https://www.checkpoint.place/,"Official venue, address and image-based menus."
+Uttara Turfx,https://uttaraturfx.com/,Official sports facilities and starting prices.
+Top Turf,https://topturfbd.com/,Official turf prices and booking information.
+Bangladesh National Museum,https://nationalmuseumticket.gov.bd/,Official admission prices and opening schedule.
+Bangladesh Military Museum,https://www.bangladeshmilitarymuseum.org/visit,Official ticket prices and visitor rules.
+Ramna Park,https://bdplaces.com/place/ramna-park/,Third-party source for free-entry listing.
+Hatirjheel,https://www.kothayki.com/listings/hatirjheel,Third-party source for free walkway access; water taxi separate.
+Dhaka activity guide,https://tinds.com/best-activity-spots-dhaka-2026/,Secondary discovery/pricing; verify with venues.
+The Business Standard gaming cafes feature,https://www.tbsnews.net/features/panorama/dhaka-loses-open-spaces-gaming-cafes-fill-gap-1551696,Reporting on Dhaka gaming-cafe demand and Clubhouse DHK.
+Google Maps Platform pricing,https://developers.google.com/maps/billing-and-pricing/pricing,Current API SKU pricing; check before launch.
+Google Places API policies,https://developers.google.com/maps/documentation/places/web-service/policies,"Storage, caching and scraping restrictions."
+Cloudflare Workers Static Assets,https://developers.cloudflare.com/workers/static-assets/,Full-stack JS deployment.
+Cloudflare Workers Custom Domains,https://developers.cloudflare.com/workers/configuration/routing/custom-domains/,Bind paytopause.sajiid.me to a Worker.
+Cloudflare storage options,https://developers.cloudflare.com/workers/platform/storage-options/,"D1, R2, KV and other Cloudflare storage choices."

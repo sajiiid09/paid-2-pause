@@ -1,0 +1,41 @@
+item_id,venue_id,item_name,category,price,currency,serving_size,description,price_status,source,last_verified
+MENU-001,PTP-036,Multi-Cuisine Lunch Buffet,Buffet,1450,,1 person (unlimited),"Lunch buffet, VAT included per official site; recheck seasonal changes",PUBLISHED,https://beyondbuffetbd.com/,2026-11-26
+MENU-002,PTP-036,Multi-Cuisine Dinner Buffet,Buffet,1750,,1 person (unlimited),"Dinner buffet, VAT included per official site; recheck seasonal changes",PUBLISHED,https://beyondbuffetbd.com/,2026-11-26
+MENU-003,PTP-031,Basmati Mutton Kacchi (Half / Student),Kacchi,350,,1 person,Published half-plate range from ৳330–৳380,ESTIMATED,https://sultansdinebd.com/,2026-11-26
+MENU-004,PTP-031,Basmati Mutton Kacchi (1:1),Kacchi,535,,1 person,Standard 1:1 dine-in/delivery published rate,ESTIMATED,https://sultansdinebd.com/,2026-11-26
+MENU-005,PTP-031,Basmati Mutton Kacchi (1:3 Group),Kacchi Platter,1459,,3 persons,Shareable 3-person Basmati Kacchi portion,ESTIMATED,https://sultansdinebd.com/,2026-11-26
+MENU-KB-1A,PTP-063,Basmati Kacchi (1:1),Kacchi,330,,1 person,Traditional slow-cooked Basmati Mutton Kacchi (1:1),PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-1B,PTP-063,Special Mutton Tehari (1:1),Tehari,270,,1 person,Single-person Mutton Tehari plate,PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-1C,PTP-063,Basmati Kacchi (1:3 Shareable),Group Platter,980,,3 persons,Great value 3-friend shareable kacchi portion (~৳327/person),PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-1D,PTP-063,Borhani (Glass),Beverage,70,,1 glass,Spiced yogurt drink add-on (excluded from base meal floor),PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-2A,PTP-121,Basmati Kacchi (1:1),Kacchi,330,,1 person,Traditional slow-cooked Basmati Mutton Kacchi (1:1),PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-2B,PTP-121,Special Mutton Tehari (1:1),Tehari,270,,1 person,Single-person Mutton Tehari plate,PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-2C,PTP-121,Basmati Kacchi (1:3 Shareable),Group Platter,980,,3 persons,Great value 3-friend shareable kacchi portion (~৳327/person),PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-2D,PTP-121,Borhani (Glass),Beverage,70,,1 glass,Spiced yogurt drink add-on (excluded from base meal floor),PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-3A,PTP-122,Basmati Kacchi (1:1),Kacchi,330,,1 person,Traditional slow-cooked Basmati Mutton Kacchi (1:1),PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-3B,PTP-122,Special Mutton Tehari (1:1),Tehari,270,,1 person,Single-person Mutton Tehari plate,PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-3C,PTP-122,Basmati Kacchi (1:3 Shareable),Group Platter,980,,3 persons,Great value 3-friend shareable kacchi portion (~৳327/person),PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-KB-3D,PTP-122,Borhani (Glass),Beverage,70,,1 glass,Spiced yogurt drink add-on (excluded from base meal floor),PUBLISHED,https://kacchibhai.com/,2026-11-26
+MENU-NE-1A,PTP-003,Americano / Espresso,Coffee,190,,1 cup,Published specialty espresso/americano starting tier,ESTIMATED,https://northendcoffeesales.com/,2026-11-26
+MENU-NE-1B,PTP-003,Cappuccino / Cafe Latte,Coffee,280,,1 cup,Artisan milk coffee,ESTIMATED,https://northendcoffeesales.com/,2026-11-26
+MENU-NE-1C,PTP-003,Fudge Brownie / Cinnamon Roll,Bakery,220,,1 piece,Fresh bakery item,ESTIMATED,https://northendcoffeesales.com/,2026-11-26
+MENU-NE-2A,PTP-008,Americano / Espresso,Coffee,190,,1 cup,Published specialty espresso/americano starting tier,ESTIMATED,https://northendcoffeesales.com/,2026-11-26
+MENU-NE-2B,PTP-008,Cappuccino / Cafe Latte,Coffee,280,,1 cup,Artisan milk coffee,ESTIMATED,https://northendcoffeesales.com/,2026-11-26
+MENU-NE-2C,PTP-008,Fudge Brownie / Cinnamon Roll,Bakery,220,,1 piece,Fresh bakery item,ESTIMATED,https://northendcoffeesales.com/,2026-11-26
+MENU-CH-1A,PTP-041,Classic Chicken / Beef Burger,Burgers,195,,1 person,Indicative base burger price from public menu guides,ESTIMATED,https://bdfoodblog.com/,2026-11-26
+MENU-CH-1B,PTP-041,Smokey BBQ Cheese Burger,Burgers,265,,1 person,Popular mid-tier burger,ESTIMATED,https://bdfoodblog.com/,2026-11-26
+MENU-CH-1C,PTP-041,Double Decker Burger,Burgers,340,,1 person,Double patty burger,ESTIMATED,https://bdfoodblog.com/,2026-11-26
+MENU-CH-2A,PTP-120,Classic Chicken / Beef Burger,Burgers,195,,1 person,Indicative base burger price from public menu guides,ESTIMATED,https://bdfoodblog.com/,2026-11-26
+MENU-CH-2B,PTP-120,Smokey BBQ Cheese Burger,Burgers,265,,1 person,Popular mid-tier burger,ESTIMATED,https://bdfoodblog.com/,2026-11-26
+MENU-CH-2C,PTP-120,Double Decker Burger,Burgers,340,,1 person,Double patty burger,ESTIMATED,https://bdfoodblog.com/,2026-11-26
+MENU-CH-3A,PTP-123,Classic Chicken / Beef Burger,Burgers,195,,1 person,Indicative base burger price from public menu guides,ESTIMATED,https://bdfoodblog.com/,2026-11-26
+MENU-CH-3B,PTP-123,Smokey BBQ Cheese Burger,Burgers,265,,1 person,Popular mid-tier burger,ESTIMATED,https://bdfoodblog.com/,2026-11-26
+MENU-CH-3C,PTP-123,Double Decker Burger,Burgers,340,,1 person,Double patty burger,ESTIMATED,https://bdfoodblog.com/,2026-11-26
+MENU-PB-1A,PTP-001,Juicy Bomb Burger,Burgers,199,,1 person,Indicative item price from Foodee/public menu guides,ESTIMATED,https://foodee.bd/dhaka/gulshan,2026-11-26
+MENU-PB-1B,PTP-001,"Medium Stuffed Crust Pizza (8–10"")",Pizza,695,,2–3 persons,Shareable pizza for 2–3 friends,ESTIMATED,https://foodee.bd/dhaka/gulshan,2026-11-26
+MENU-TO-1A,PTP-043,Beef Cheese Delight Burger,Burgers,335,,1 person,Signature smash burger,ESTIMATED,https://bdtakeout.com/,2026-11-26
+MENU-TO-1B,PTP-043,Cheese Loaded Fries (Shareable),Sides,240,,2 persons,Shareable loaded fries,ESTIMATED,https://bdtakeout.com/,2026-11-26
+MENU-TO-2A,PTP-062,Beef Cheese Delight Burger,Burgers,335,,1 person,Signature smash burger,ESTIMATED,https://bdtakeout.com/,2026-11-26
+MENU-TO-2B,PTP-062,Cheese Loaded Fries (Shareable),Sides,240,,2 persons,Shareable loaded fries,ESTIMATED,https://bdtakeout.com/,2026-11-26
+MENU-SK-1A,PTP-042,Mutton Kacchi Biryani (Standard),Biryani,270,,1 person,Classic Star Kabab mutton kacchi,ESTIMATED,Public menu guide,2026-11-26
+MENU-SK-1B,PTP-042,Beef Seekh / Chicken Reshmi Kebab + 2 Paratha,Kebab,210,,1 person,Charcoal kebab stick with two parathas,ESTIMATED,Public menu guide,2026-11-26

@@ -1,0 +1,54 @@
+activity_id,venue_id,activity_name,pricing_unit,min_price,max_price,minimum_people,maximum_people,duration_minutes,mandatory_fee,equipment_fee,price_status,source,last_verified
+PRICE-001,PTP-066,Entry ticket,per_person,150,150,1,8,60,0,0,PUBLISHED,https://www.toggifunworld.com/price/,2026-11-26
+PRICE-002,PTP-066,Laser Tag,per_person,400,400,1,8,60,0,0,PUBLISHED,https://www.toggifunworld.com/price/,2026-11-26
+PRICE-003,PTP-066,Sports Simulator,per_person,300,300,1,8,60,0,0,PUBLISHED,https://www.toggifunworld.com/price/,2026-11-26
+PRICE-004,PTP-066,Extreme Snowboard,per_person,300,300,1,8,60,0,0,PUBLISHED,https://www.toggifunworld.com/price/,2026-11-26
+PRICE-005,PTP-066,Speed Air Hockey,per_person,250,250,1,8,60,0,0,PUBLISHED,https://www.toggifunworld.com/price/,2026-11-26
+PRICE-006,PTP-066,Pump it up Prime 2 Dance,per_person,300,300,1,8,60,0,0,PUBLISHED,https://www.toggifunworld.com/price/,2026-11-26
+PRICE-007,PTP-066,Monster Eye,per_person,300,300,1,8,60,0,0,PUBLISHED,https://www.toggifunworld.com/price/,2026-11-26
+PRICE-008,PTP-066,House of the Dead,per_person,300,300,1,8,60,0,0,PUBLISHED,https://www.toggifunworld.com/price/,2026-11-26
+PRICE-009,PTP-066,Jurassic Park,per_person,300,300,1,8,60,0,0,PUBLISHED,https://www.toggifunworld.com/price/,2026-11-26
+PRICE-010,PTP-066,Adult Trampoline - 15 min,per_person,199,199,1,8,60,0,0,PUBLISHED,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,2026-11-26
+PRICE-011,PTP-066,Adult Trampoline - 30 min,per_person,399,399,1,8,60,0,0,PUBLISHED,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,2026-11-26
+PRICE-012,PTP-066,Adult Trampoline - 60 min,per_person,599,599,1,8,60,0,0,PUBLISHED,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,2026-11-26
+PRICE-013,PTP-066,Bowling,per_person,349,349,1,8,60,0,0,PUBLISHED,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,2026-11-26
+PRICE-014,PTP-066,ICE Age Ball,per_person,149,149,1,8,60,0,0,PUBLISHED,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,2026-11-26
+PRICE-015,PTP-066,Robotic Roller Coaster,per_person,299,299,1,8,60,0,0,PUBLISHED,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,2026-11-26
+PRICE-016,PTP-066,Space Tour VR Simulator 1,per_person,299,299,1,8,60,0,0,PUBLISHED,https://bktfwlv.toggifunworld.com/product-category/regular-ticket/level-10/,2026-11-26
+PRICE-017,PTP-077,Sunrise slot,per_slot,1500,1500,2,14,90,0,0,PUBLISHED,https://topturfbd.com/,2026-11-26
+PRICE-018,PTP-077,Midday slot,per_slot,1000,1000,2,14,90,0,0,PUBLISHED,https://topturfbd.com/,2026-11-26
+PRICE-019,PTP-077,Night slot,per_slot,2000,2000,2,14,90,0,0,PUBLISHED,https://topturfbd.com/,2026-11-26
+PRICE-020,PTP-076,Badminton court,per_hour,600,600,2,4,60,0,0,PUBLISHED,https://uttaraturfx.com/,2026-11-26
+PRICE-021,PTP-076,Swimming,per_person,350,350,1,8,60,0,0,PUBLISHED,https://uttaraturfx.com/,2026-11-26
+PRICE-022,PTP-076,Cricket/football slot,per_slot,2000,2000,2,14,90,0,0,PUBLISHED,https://uttaraturfx.com/,2026-11-26
+PRICE-023,PTP-078,Bangladeshi adult ticket,per_person,40,40,1,8,60,0,0,PUBLISHED,https://nationalmuseumticket.gov.bd/,2026-11-26
+PRICE-024,PTP-078,Bangladeshi child ticket,per_person,20,20,1,8,60,0,0,PUBLISHED,https://nationalmuseumticket.gov.bd/,2026-11-26
+PRICE-025,PTP-079,Bangladeshi visitor above age 5,per_person,150,150,1,8,60,0,0,PUBLISHED,https://www.bangladeshmilitarymuseum.org/visit,2026-11-26
+PRICE-026,PTP-079,Eligible free-admission visitors,per_person,0,0,1,8,60,0,0,PUBLISHED,https://www.bangladeshmilitarymuseum.org/visit,2026-11-26
+PRICE-027,PTP-080,General entry,free,0,0,1,8,60,0,0,FREE,https://bdplaces.com/place/ramna-park/,2026-11-26
+PRICE-028,PTP-081,Walkway entry,free,0,0,1,8,60,0,0,FREE,https://www.kothayki.com/listings/hatirjheel,2026-11-26
+PRICE-031,PTP-068,Single race starting price,per_game,600,600,1,8,60,0,0,ESTIMATED,https://tinds.com/best-activity-spots-dhaka-2026/,2026-11-26
+PRICE-032,PTP-071,Drop-in estimate,per_session,400,600,1,8,60,0,0,ESTIMATED,https://tinds.com/best-activity-spots-dhaka-2026/,2026-11-26
+PRICE-033,PTP-072,Bowling lane estimate,per_lane_hour,1500,2000,2,6,60,0,0,ESTIMATED,https://tinds.com/best-activity-spots-dhaka-2026/,2026-11-26
+PRICE-034,PTP-073,Silver membership,per_session,3000,3000,1,8,60,0,0,ESTIMATED,https://www.tbsnews.net/features/panorama/dhaka-loses-open-spaces-gaming-cafes-fill-gap-1551696,2026-11-26
+ACT-AM-01,PTP-083,Museum Entry (Bangladeshi Adult),per_person,40,40,1,20,90,0,0,PUBLISHED,https://ahsanmanzilticket.gov.bd/,2026-11-26
+ACT-AM-02,PTP-083,Museum Entry (Child 3–12 yrs),per_person,20,20,1,20,90,0,0,PUBLISHED,https://ahsanmanzilticket.gov.bd/,2026-11-26
+ACT-LWM-01,PTP-085,Gallery Admission (Bangladeshi Adult),per_person,50,50,1,20,90,0,0,PUBLISHED,Published museum admission schedule,2026-11-26
+ACT-LWM-02,PTP-085,Gallery Admission (Child / Student),per_person,20,20,1,20,90,0,0,PUBLISHED,Published museum admission schedule,2026-11-26
+ACT-NT-01,PTP-084,General Grounds & Exhibits Entry,per_person,30,30,1,20,60,0,0,PUBLISHED,Published Novo Theatre ticket schedule,2026-11-26
+ACT-NT-02,PTP-084,Planetarium Dome Space Show,per_person,100,100,1,20,45,30,0,PUBLISHED,Published Novo Theatre ticket schedule,2026-11-26
+ACT-NT-03,PTP-084,5D Simulator / VR Ride,per_person,50,50,1,10,20,30,0,PUBLISHED,Published Novo Theatre ticket schedule,2026-11-26
+ACT-NMST-01,PTP-100,Science Galleries Entry,per_person,20,20,1,20,90,0,0,ESTIMATED,Secondary public guide,2026-11-26
+ACT-NMST-02,PTP-100,4D / VR Show Add-on,per_person,20,40,1,10,20,20,0,ESTIMATED,Secondary public guide,2026-11-26
+ACT-CS-01,PTP-069,Freehand Clay Play / Pick & Paint (1 hr),per_person,500,800,1,8,60,0,0,ESTIMATED,https://www.tbsnews.net/,2026-11-26
+ACT-CS-02,PTP-069,Wheel-Throwing Guided Pottery Session,per_person,800,2200,1,6,90,0,0,ESTIMATED,https://www.localoy.app/,2026-11-26
+ACT-RH-01,PTP-097,Solo Smash Package (10 min),per_person,600,600,1,1,15,0,0,ESTIMATED,https://www.tbsnews.net/,2026-11-26
+ACT-RH-02,PTP-097,Duo Smash Package (2 People · 15 min),per_group,1099,1099,2,2,20,0,0,ESTIMATED,https://www.tbsnews.net/,2026-11-26
+ACT-RH-03,PTP-097,Trio TV Smash Package (3 People · 20 min),per_group,1600,1600,3,3,25,0,0,ESTIMATED,https://www.tbsnews.net/,2026-11-26
+ACT-FREE-01,PTP-082,Lakeside Walk & Rabindra Sarobar Steps,free,0,0,1,20,90,0,0,FREE,Public park access,2026-11-26
+ACT-FREE-02,PTP-101,Park Grounds & Independence Glass Tower Walk,free,0,0,1,20,90,0,0,FREE,Public park access,2026-11-26
+ACT-FREE-03,PTP-103,Open Reading Room & Book Browsing,free,0,0,1,8,120,0,0,FREE,https://bengalfoundation.org/,2026-11-26
+ACT-FREE-04,PTP-104,Book Browsing & Literary Lounge,free,0,0,1,6,60,0,0,FREE,https://pathakshamabesh.com/,2026-11-26
+ACT-FREE-05,PTP-105,Diabari Lakeside Sunset Walk,free,0,0,1,15,90,0,0,FREE,Public open space,2026-11-26
+ACT-FREE-06,PTP-106,"Park Decks, Book Corner & Jogging Trail",free,0,0,1,12,75,0,0,FREE,DNCC public park record,2026-11-26
+ACT-FREE-07,PTP-107,TSC Courtyard & Curzon Hall Heritage Stroll,free,0,0,1,15,90,0,0,FREE,Public university landmark,2026-11-26
