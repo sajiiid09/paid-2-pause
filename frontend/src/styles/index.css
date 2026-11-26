@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: custom
- * paper: oklch(98.2% 0.004 250) · accent: oklch(47% 0.135 154) · display: Inter · body: Inter
+ * paper: oklch(98% 0.004 250) · accent: oklch(40% 0.13 154) · display: Inter · body: Inter
  * nav: slim top bar · signature: live Dhaka budget map with 3-step onboarding sheet · states: loading, empty, error, full
  * axes: cool-paper/sans/taka-green · posture: restrained · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, simplified chrome to keep zero-text map focus */
@@ -50,7 +50,9 @@
     padding: var(--space-sm);
   }
 
-  .p2p-btn-primary {
+  .p2p-btn-primary,
+  a.p2p-btn-primary,
+  a.p2p-btn-primary:visited {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -59,17 +61,21 @@
     color: var(--color-accent-ink);
     border: 1px solid var(--color-accent);
     font-weight: 600;
+    text-decoration: none;
     border-radius: var(--radius-control);
     padding: var(--space-xs) var(--space-md);
-    min-height: 38px;
+    min-height: 40px;
     white-space: nowrap;
     cursor: pointer;
     transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
   }
 
-  .p2p-btn-primary:hover {
+  .p2p-btn-primary:hover,
+  a.p2p-btn-primary:hover {
     background-color: var(--color-accent-hover);
     border-color: var(--color-accent-hover);
+    color: var(--color-accent-ink);
+    text-decoration: none;
   }
 
   .p2p-btn-primary:active {
@@ -81,7 +87,9 @@
     cursor: not-allowed;
   }
 
-  .p2p-btn-secondary {
+  .p2p-btn-secondary,
+  a.p2p-btn-secondary,
+  a.p2p-btn-secondary:visited {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -89,17 +97,21 @@
     background-color: var(--color-paper-2);
     color: var(--color-ink);
     border: 1px solid var(--color-rule-strong);
-    font-weight: 500;
+    font-weight: 600;
+    text-decoration: none;
     border-radius: var(--radius-control);
     padding: var(--space-xs) var(--space-sm);
-    min-height: 38px;
+    min-height: 40px;
     white-space: nowrap;
     cursor: pointer;
     transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
   }
 
-  .p2p-btn-secondary:hover {
+  .p2p-btn-secondary:hover,
+  a.p2p-btn-secondary:hover {
     background-color: var(--color-paper-3);
+    color: var(--color-ink);
+    text-decoration: none;
   }
 
   .p2p-btn-secondary:active {
@@ -111,37 +123,45 @@
     cursor: not-allowed;
   }
 
-  .p2p-chip {
+  .p2p-chip,
+  a.p2p-chip,
+  a.p2p-chip:visited {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-2xs);
     border-radius: var(--radius-pill);
     padding: var(--space-2xs) var(--space-sm);
-    min-height: 34px;
+    min-height: 36px;
     font-size: var(--text-sm);
     font-weight: 500;
+    text-decoration: none;
     white-space: nowrap;
     border: 1px solid var(--color-rule-strong);
     background-color: var(--color-paper-2);
-    color: var(--color-ink-2);
+    color: var(--color-ink);
     cursor: pointer;
     transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
   }
 
-  .p2p-chip:hover {
+  .p2p-chip:hover,
+  a.p2p-chip:hover {
     background-color: var(--color-paper-3);
     color: var(--color-ink);
+    text-decoration: none;
   }
 
-  .p2p-chip-active {
+  .p2p-chip-active,
+  a.p2p-chip-active,
+  a.p2p-chip-active:visited {
     background-color: var(--color-accent);
     border-color: var(--color-accent);
     color: var(--color-accent-ink);
     font-weight: 600;
   }
 
-  .p2p-chip-active:hover {
+  .p2p-chip-active:hover,
+  a.p2p-chip-active:hover {
     background-color: var(--color-accent-hover);
     color: var(--color-accent-ink);
   }
@@ -153,7 +173,7 @@
     border: 1px solid var(--color-rule-strong);
     border-radius: var(--radius-control);
     padding: var(--space-xs) var(--space-sm);
-    min-height: 38px;
+    min-height: 40px;
     font-size: var(--text-sm);
   }
 

@@ -55,9 +55,9 @@ export default function Layout() {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap ${
+                  `rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap no-underline ${
                     isActive
-                      ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-semibold'
+                      ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]'
                       : 'text-[var(--color-ink-2)] hover:bg-[var(--color-paper-3)] hover:text-[var(--color-ink)]'
                   }`
                 }

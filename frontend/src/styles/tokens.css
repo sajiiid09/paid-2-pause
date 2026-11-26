@@ -30,51 +30,54 @@
   --dur-short: 180ms;
   --dur-long: 320ms;
 
-  --color-paper: oklch(98.2% 0.004 250);
-  --color-paper-2: oklch(99.6% 0.002 250);
-  --color-paper-3: oklch(95.2% 0.007 250);
-  --color-overlay: oklch(18% 0.015 255 / 0.48);
-  --color-glass: oklch(99.4% 0.003 250 / 0.94);
+  --color-paper: oklch(98% 0.004 250);
+  --color-paper-2: oklch(99.8% 0.001 250);
+  --color-paper-3: oklch(94.5% 0.007 250);
+  --color-overlay: oklch(16% 0.015 255 / 0.54);
+  --color-glass: oklch(99.6% 0.002 250 / 0.96);
 
-  --color-ink: oklch(19% 0.018 255);
-  --color-ink-2: oklch(38% 0.018 255);
-  --color-muted: oklch(50% 0.016 255);
-  --color-rule: oklch(88% 0.01 255);
-  --color-rule-strong: oklch(78% 0.014 255);
+  /* High-contrast WCAG AAA ink scale */
+  --color-ink: oklch(14% 0.018 255);
+  --color-ink-2: oklch(27% 0.018 255);
+  --color-muted: oklch(39% 0.016 255);
+  --color-rule: oklch(86% 0.01 255);
+  --color-rule-strong: oklch(72% 0.015 255);
 
-  --color-accent: oklch(47% 0.135 154);
-  --color-accent-hover: oklch(41% 0.13 154);
-  --color-accent-soft: oklch(94.5% 0.032 154);
-  --color-accent-border: oklch(83% 0.065 154);
-  --color-accent-ink: oklch(99% 0.003 154);
-  --color-focus: oklch(47% 0.135 154);
+  /* Deep emerald fill + pure bright white button ink (>8:1 contrast) */
+  --color-accent: oklch(40% 0.13 154);
+  --color-accent-hover: oklch(34% 0.12 154);
+  --color-accent-soft: oklch(94% 0.034 154);
+  --color-accent-strong-ink: oklch(26% 0.095 154);
+  --color-accent-border: oklch(80% 0.07 154);
+  --color-accent-ink: oklch(99.8% 0.001 154);
+  --color-focus: oklch(40% 0.13 154);
 
-  --color-error: oklch(50% 0.18 27);
+  --color-error: oklch(44% 0.18 27);
   --color-error-soft: oklch(95% 0.03 27);
-  --color-success: oklch(47% 0.135 154);
+  --color-success: oklch(40% 0.13 154);
 
-  --status-verified-bg: oklch(94.5% 0.032 154);
-  --status-verified-ink: oklch(36% 0.11 154);
-  --status-verified-border: oklch(83% 0.065 154);
+  --status-verified-bg: oklch(94% 0.034 154);
+  --status-verified-ink: oklch(26% 0.095 154);
+  --status-verified-border: oklch(80% 0.07 154);
 
-  --status-published-bg: oklch(94.5% 0.028 245);
-  --status-published-ink: oklch(38% 0.105 245);
-  --status-published-border: oklch(84% 0.055 245);
+  --status-published-bg: oklch(94% 0.03 245);
+  --status-published-ink: oklch(27% 0.1 245);
+  --status-published-border: oklch(81% 0.06 245);
 
-  --status-estimated-bg: oklch(95.5% 0.04 80);
-  --status-estimated-ink: oklch(42% 0.11 65);
-  --status-estimated-border: oklch(86% 0.075 80);
+  --status-estimated-bg: oklch(95% 0.045 80);
+  --status-estimated-ink: oklch(29% 0.095 65);
+  --status-estimated-border: oklch(83% 0.08 80);
 
-  --status-unknown-bg: oklch(94.5% 0.007 255);
-  --status-unknown-ink: oklch(42% 0.016 255);
-  --status-unknown-border: oklch(86% 0.012 255);
+  --status-unknown-bg: oklch(93.5% 0.008 255);
+  --status-unknown-ink: oklch(27% 0.018 255);
+  --status-unknown-border: oklch(82% 0.014 255);
 
-  --color-pin-origin: oklch(46% 0.16 250);
-  --color-pin-verified: oklch(47% 0.135 154);
-  --color-pin-free: oklch(45% 0.14 195);
-  --color-pin-unknown: oklch(50% 0.02 255);
+  --color-pin-origin: oklch(44% 0.16 250);
+  --color-pin-verified: oklch(40% 0.13 154);
+  --color-pin-free: oklch(42% 0.13 195);
+  --color-pin-unknown: oklch(45% 0.02 255);
 
-  /* Legacy alias mappings so admin/shared components stay clean */
+  /* Shared aliases */
   --bg-paper: var(--color-paper);
   --bg-surface: var(--color-paper-2);
   --bg-subtle: var(--color-paper-3);
@@ -115,7 +118,7 @@
   --radius-control: 10px;
   --radius-pill: 999px;
   --rule-hair: 1px;
-  --shadow-card: 0 2px 10px oklch(19% 0.018 255 / 0.05);
-  --shadow-float: 0 12px 32px oklch(19% 0.018 255 / 0.12);
+  --shadow-card: 0 2px 10px oklch(14% 0.018 255 / 0.06);
+  --shadow-float: 0 14px 34px oklch(14% 0.018 255 / 0.16);
   --tracking-display: -0.02em;
 }

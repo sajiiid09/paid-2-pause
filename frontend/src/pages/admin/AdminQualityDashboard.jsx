@@ -145,12 +145,7 @@ export default function AdminQualityDashboard() {
               key={t.id}
               type="button"
               onClick={() => setActiveFlag(t.id)}
-              className="rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer"
-              style={{
-                backgroundColor: activeFlag === t.id ? 'var(--accent-primary)' : 'var(--bg-surface)',
-                color: activeFlag === t.id ? '#ffffff' : 'var(--ink-secondary)',
-                border: '1px solid var(--border-subtle)',
-              }}
+              className={`p2p-chip text-xs ${activeFlag === t.id ? 'p2p-chip-active' : ''}`}
             >
               {t.label}
             </button>
