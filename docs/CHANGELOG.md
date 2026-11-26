@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1] — 2026-11-26
+
+### Fixed & Added
+- **WCAG AAA Button & Screen Readability**: Wrapped `base.css` inside `@layer base` and added explicit high-contrast rules on `a.p2p-btn-primary`, `a.p2p-chip-active`, status badges, and secondary text so `<Link>` buttons (`Details`, active chips, nav tabs) always render bright white text on deep emerald green (>8:1 contrast).
+- **Automated `main` → Production CI/CD**: Added `.github/workflows/deploy.yml` and documented Cloudflare Workers Git Integration for automatic production updates on every `main` push.
+
 ## [1.1.0] — 2026-11-26
 
 ### Changed

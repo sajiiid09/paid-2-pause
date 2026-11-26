@@ -145,4 +145,24 @@ curl -s https://paid2pause.sajiid.me/sitemap.xml | head -n 20
 
 - **Admin Studio URL**: `https://paid2pause.sajiid.me/admin`
 - **Worker Version Rollback**: Run `npx wrangler deployments list` followed by `npx wrangler rollback` to revert to the previous Worker + Static Assets deployment immediately.
-- **Database Backup / Export**: Run `npx wrangler d1 export paid-to-pause-db --remote --output=./data/exports/backup.sql` or export CSVs directly from `/admin/csv`.
+## Step 7 — Automatic Production Deployment on Every Push to `main`
+
+Your repository includes **`.github/workflows/deploy.yml`** and is pushed to `git@github.com:sajiiid09/paid-2-pause`. You can keep `https://paid2pause.sajiid.me` auto-deploying on every `main` branch update using **either** of these 1-minute setups:
+
+### Option 1 (Zero-Token — Native Cloudflare Workers Git Integration)
+1. Open **Cloudflare Dashboard → Compute (Workers) → Workers & Pages → `paid-to-pause` → Settings → Build**.
+2. Click **Connect** under **Git Repository** and choose **`sajiiid09/paid-2-pause`** (`main` branch).
+3. Set:
+   - **Build command**: `npm run setup && npm run build`
+   - **Deploy command**: `npx wrangler deploy`
+4. Click **Save**. Every commit pushed or merged to `main` will automatically build and deploy live to `https://paid2pause.sajiid.me`.
+
+### Option 2 (GitHub Actions CI/CD — `.github/workflows/deploy.yml`)
+`CLOUDFLARE_ACCOUNT_ID` (`0d52490c0c1248469e185afbf4b996d5`) is already configured in your GitHub repository secrets. Simply add one Cloudflare API Token:
+1. In **Cloudflare Dashboard → My Profile → API Tokens → Create Token**, choose **Edit Cloudflare Workers** template (include **D1 Edit** permission) and copy the token.
+2. Run once in terminal (or paste in GitHub **Settings → Secrets and variables → Actions**):
+   ```bash
+   gh secret set CLOUDFLARE_API_TOKEN
+   ```
+3. Every `git push origin main` will automatically run `npm test`, apply any new D1 migrations, build `frontend/dist`, and deploy to `https://paid2pause.sajiid.me`.
+
