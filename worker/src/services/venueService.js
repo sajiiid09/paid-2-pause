@@ -83,6 +83,10 @@ export function hydrateVenueSummary(row, originCoords = null) {
     longitude: row.longitude,
     coord_precision: row.coord_precision,
     google_place_id: row.google_place_id || '',
+    google_rating: row.google_rating ?? null,
+    google_reviews: row.google_reviews ?? null,
+    google_maps_url: row.google_maps_url || '',
+    google_price_range: row.google_price_range || '',
     indoor_outdoor: row.indoor_outdoor,
     suitable_group_min: row.suitable_group_min,
     suitable_group_max: row.suitable_group_max,
@@ -294,6 +298,9 @@ export async function queryPublicVenues(db, params = {}) {
       return (a.effective_budget_bdt ?? 99999) - (b.effective_budget_bdt ?? 99999);
     }
     if (sort === 'best_rated') {
+      const ra = Number(a.google_rating) || 0;
+      const rb = Number(b.google_rating) || 0;
+      if (ra !== rb) return rb - ra;
       return b.curated_score - a.curated_score;
     }
     if (sort === 'recently_verified') {

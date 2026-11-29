@@ -1,6 +1,7 @@
 import { handlePublicRoutes } from './routes/public.js';
 import { handleGeoRoutes } from './routes/geo.js';
 import { handleAdminRoutes } from './routes/admin.js';
+import { handleMapTileRoutes } from './routes/mapTiles.js';
 import {
   generateRobotsTxt,
   generateSitemapXml,
@@ -11,7 +12,7 @@ import { errorResponse, getCorsHeaders } from './utils/http.js';
 import { withSecurityHeaders } from './middleware/securityHeaders.js';
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const { pathname, searchParams } = url;
     const baseUrl = env.PUBLIC_SITE_URL || `${url.protocol}//${url.host}`;
@@ -64,6 +65,9 @@ export default {
       }
       if (pathname.startsWith('/api/geo/')) {
         return await handleGeoRoutes(request, env, pathname);
+      }
+      if (pathname.startsWith('/api/map/')) {
+        return await handleMapTileRoutes(request, env, pathname, ctx);
       }
       if (pathname.startsWith('/api/admin/')) {
         return await handleAdminRoutes(request, env, pathname, searchParams);

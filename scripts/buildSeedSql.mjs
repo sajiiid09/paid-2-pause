@@ -1097,6 +1097,19 @@ function mapSeedPriceUnit(unitStr) {
   return 'per_person';
 }
 
+function gmapsItemRole(item) {
+  // Role from category + name only: descriptions like "burger with fries & 250ml beverage" must stay meals.
+  const label = `${item.category} ${item.name}`.toLowerCase();
+  const full = `${label} ${item.description}`.toLowerCase();
+  const ratio = full.match(/\b1\s*:\s*(\d{1,2})\b/);
+  const forN = full.match(/\b(?:for|serves)\s*(\d{1,2})\b/) || full.match(/\b(\d{1,2})\s*(?:person|persons|people|pax)\b/);
+  const people = Math.min(10, Math.max(1, Number((ratio && ratio[1]) || (forN && forN[1]) || 1)));
+  if (people > 1 || /\b(platter|family|sharing|bucket)\b|combo for/.test(label)) return { role: 'sharing_platter', people: Math.max(people, 2) };
+  if (/\b(drinks?|beverages?|shakes?|milk ?shakes?|coffee|latte|cappuccino|espresso|americano|mocha|tea|lassi|juices?|soda|mojitos?|smoothies?|water|borhani|sorbot|sharbat|frappe|faluda)\b/.test(label)) return { role: 'beverage', people: 1 };
+  if (/\b(desserts?|cakes?|ice ?cream|brownies?|pastr(y|ies)|firni|sides?|fries|sauces?|dips?|extras?|add[- ]?ons?|salads?|soups?|chatni|chutney|naan|paratha|roti|starters?|appetizers?|toppings?|raita)\b/.test(label)) return { role: 'light_bite', people: 1 };
+  return { role: 'primary_meal', people: 1 };
+}
+
 function main() {
   const seedPackDir = path.join(ROOT, 'dataset', 'paid_to_pause_research_pack');
   const venuesSeedCsv = fs.readFileSync(path.join(seedPackDir, 'venues_seed.csv'), 'utf8');
@@ -1349,6 +1362,82 @@ function main() {
     });
   }
 
+  // 3b. Merge polite Google Maps scrape (exact coords, rating, crowd "price per person", listed menu)
+  const gmapsPath = path.join(seedPackDir, 'gmaps_listings.csv');
+  const gmapsMenuPath = path.join(seedPackDir, 'gmaps_menu_items.csv');
+  if (fs.existsSync(gmapsPath)) {
+    const num = (x) => (x === '' || x === undefined || x === null ? null : Number(x));
+    const menuByVenue = new Map();
+    if (fs.existsSync(gmapsMenuPath)) {
+      for (const { data: m } of parseCsv(fs.readFileSync(gmapsMenuPath, 'utf8')).rows) {
+        if (!menuByVenue.has(m.venue_id)) menuByVenue.set(m.venue_id, []);
+        menuByVenue.get(m.venue_id).push({ category: m.menu_category, name: m.item_name, description: m.description || '', price: num(m.price_bdt) });
+      }
+    }
+    const listings = parseCsv(fs.readFileSync(gmapsPath, 'utf8')).rows.map(({ data: r }) => ({
+      venue_id: r.venue_id,
+      address: r.address,
+      lat: num(r.latitude),
+      lng: num(r.longitude),
+      rating: num(r.rating),
+      reviews: num(r.reviews),
+      url: r.gmaps_url,
+      scraped_at: r.scraped_at,
+      price: r.price_min_bdt !== '' ? { label: r.price_range_label, min: num(r.price_min_bdt), max: num(r.price_max_bdt) } : null,
+      menu: menuByVenue.get(r.venue_id) || [],
+    }));
+    for (const g of listings) {
+      const venue = venuesMap.get(g.venue_id);
+      if (!venue) continue;
+      if (Number.isFinite(g.lat) && Number.isFinite(g.lng)) {
+        venue.latitude = g.lat;
+        venue.longitude = g.lng;
+        venue.coord_precision = 'exact';
+      }
+      if (g.address && (!venue.address || /^[^,]+, Dhaka$/.test(venue.address))) venue.address = g.address;
+      venue.google_rating = g.rating ?? null;
+      venue.google_reviews = g.reviews ?? null;
+      venue.google_maps_url = g.url || '';
+      if (g.price) {
+        venue.google_price_range = g.price.label;
+        if (venue.indicative_min_bdt == null) {
+          // Google's lowest bucket is "৳1–200" (= under ৳200); budget-first, so use the conservative upper bound.
+          venue.indicative_min_bdt = g.price.min <= 1 && g.price.max ? g.price.max : g.price.min;
+          venue.indicative_max_bdt = g.price.max ?? null;
+        }
+      }
+
+      const hasResearchedMenu = allMenuItems.some((m) => m.venue_id === g.venue_id);
+      if (hasResearchedMenu || !g.menu?.length) continue;
+      const roles = g.menu.map((m) => gmapsItemRole(m));
+      const hasMeal = roles.some((r) => r.role === 'primary_meal' || r.role === 'sharing_platter');
+      g.menu.forEach((m, idx) => {
+        let { role, people } = roles[idx];
+        // In restaurants, drinks/desserts/sides must not define the "from ৳X" floor.
+        if (hasMeal && (role === 'beverage' || role === 'light_bite')) role = 'addon_only';
+        // Sanity floor: anything far below the crowd-reported per-person minimum is not a realistic visit cost.
+        const floor = Math.max(hasMeal ? 120 : 60, 0.4 * (g.price?.min || 0));
+        if (m.price / people < floor) role = 'addon_only';
+        const generic = m.name.length <= 12 && !/[a-z]{4,}\s+[a-z]{3,}/i.test(m.name);
+        allMenuItems.push({
+          item_id: `MENU-GM-${g.venue_id.replace('PTP-', '')}-${String(idx + 1).padStart(2, '0')}`,
+          venue_id: g.venue_id,
+          item_name: generic ? `${m.category} – ${m.name}` : m.name,
+          category: m.category,
+          item_role: role,
+          price: m.price,
+          serving_size: people > 1 ? `${people} persons` : '1 person',
+          included_people: people,
+          vat_included: 1,
+          description: [m.description, 'Listed on Google Maps menu; may reflect delivery-app pricing'].filter(Boolean).join(' · ').slice(0, 300),
+          price_status: PRICE_STATUSES.PUBLISHED,
+          source: g.url || 'Google Maps',
+          last_verified: g.scraped_at.slice(0, 10),
+        });
+      });
+    }
+  }
+
   // 4. Recompute every venue's realistic minimum spend deterministically using shared pricingEngine!
   for (const venue of venuesMap.values()) {
     const vMenus = allMenuItems.filter((m) => m.venue_id === venue.venue_id);
@@ -1458,7 +1547,7 @@ function main() {
 
   for (const v of allVenuesList) {
     sqlLines.push(
-      `INSERT INTO venues (venue_id, slug, name, category, subcategory, category_tags_json, area_id, area, address, latitude, longitude, coord_precision, google_place_id, phone, website, opening_hours, opening_hours_source, description, indoor_outdoor, suitable_group_min, suitable_group_max, estimated_duration_min, student_friendly, student_discount_verified, price_status, is_genuinely_free, entry_fee_bdt, computed_min_spend_bdt, indicative_min_bdt, indicative_max_bdt, price_unit_label, vat_percent, vat_included, service_charge_percent, price_notes, source, source_url, source_type, last_verified, curated_score, popularity_score, operating_status, publication_status, manual_verification_required, manual_fields_needed) VALUES (${sqlVal(v.venue_id)}, ${sqlVal(v.slug)}, ${sqlVal(v.name)}, ${sqlVal(v.category)}, ${sqlVal(v.subcategory)}, ${sqlVal(v.category_tags_json)}, ${sqlVal(v.area_id)}, ${sqlVal(v.area)}, ${sqlVal(v.address)}, ${sqlVal(v.latitude)}, ${sqlVal(v.longitude)}, ${sqlVal(v.coord_precision)}, ${sqlVal(v.google_place_id)}, ${sqlVal(v.phone)}, ${sqlVal(v.website)}, ${sqlVal(v.opening_hours)}, ${sqlVal(v.opening_hours_source)}, ${sqlVal(v.description)}, ${sqlVal(v.indoor_outdoor)}, ${v.suitable_group_min}, ${v.suitable_group_max}, ${v.estimated_duration_min}, ${v.student_friendly}, ${v.student_discount_verified}, ${sqlVal(v.price_status)}, ${v.is_genuinely_free}, ${sqlVal(v.entry_fee_bdt)}, ${sqlVal(v.computed_min_spend_bdt)}, ${sqlVal(v.indicative_min_bdt)}, ${sqlVal(v.indicative_max_bdt)}, ${sqlVal(v.price_unit_label)}, ${v.vat_percent}, ${v.vat_included}, ${v.service_charge_percent}, ${sqlVal(v.price_notes)}, ${sqlVal(v.source)}, ${sqlVal(v.source_url)}, ${sqlVal(v.source_type)}, ${sqlVal(v.last_verified)}, ${v.curated_score}, ${v.popularity_score}, ${sqlVal(v.operating_status)}, ${sqlVal(v.publication_status)}, ${v.manual_verification_required}, ${sqlVal(v.manual_fields_needed)});`
+      `INSERT INTO venues (venue_id, slug, name, category, subcategory, category_tags_json, area_id, area, address, latitude, longitude, coord_precision, google_place_id, phone, website, opening_hours, opening_hours_source, description, indoor_outdoor, suitable_group_min, suitable_group_max, estimated_duration_min, student_friendly, student_discount_verified, price_status, is_genuinely_free, entry_fee_bdt, computed_min_spend_bdt, indicative_min_bdt, indicative_max_bdt, price_unit_label, vat_percent, vat_included, service_charge_percent, price_notes, source, source_url, source_type, last_verified, curated_score, popularity_score, operating_status, publication_status, manual_verification_required, manual_fields_needed, google_rating, google_reviews, google_maps_url, google_price_range) VALUES (${sqlVal(v.venue_id)}, ${sqlVal(v.slug)}, ${sqlVal(v.name)}, ${sqlVal(v.category)}, ${sqlVal(v.subcategory)}, ${sqlVal(v.category_tags_json)}, ${sqlVal(v.area_id)}, ${sqlVal(v.area)}, ${sqlVal(v.address)}, ${sqlVal(v.latitude)}, ${sqlVal(v.longitude)}, ${sqlVal(v.coord_precision)}, ${sqlVal(v.google_place_id)}, ${sqlVal(v.phone)}, ${sqlVal(v.website)}, ${sqlVal(v.opening_hours)}, ${sqlVal(v.opening_hours_source)}, ${sqlVal(v.description)}, ${sqlVal(v.indoor_outdoor)}, ${v.suitable_group_min}, ${v.suitable_group_max}, ${v.estimated_duration_min}, ${v.student_friendly}, ${v.student_discount_verified}, ${sqlVal(v.price_status)}, ${v.is_genuinely_free}, ${sqlVal(v.entry_fee_bdt)}, ${sqlVal(v.computed_min_spend_bdt)}, ${sqlVal(v.indicative_min_bdt)}, ${sqlVal(v.indicative_max_bdt)}, ${sqlVal(v.price_unit_label)}, ${v.vat_percent}, ${v.vat_included}, ${v.service_charge_percent}, ${sqlVal(v.price_notes)}, ${sqlVal(v.source)}, ${sqlVal(v.source_url)}, ${sqlVal(v.source_type)}, ${sqlVal(v.last_verified)}, ${v.curated_score}, ${v.popularity_score}, ${sqlVal(v.operating_status)}, ${sqlVal(v.publication_status)}, ${v.manual_verification_required}, ${sqlVal(v.manual_fields_needed)}, ${sqlVal(v.google_rating)}, ${sqlVal(v.google_reviews)}, ${sqlVal(v.google_maps_url)}, ${sqlVal(v.google_price_range)});`
     );
   }
 

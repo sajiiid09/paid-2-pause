@@ -32,7 +32,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'map-vendor': ['leaflet'],
+          'map-vendor': ['maplibre-gl'],
         },
       },
     },

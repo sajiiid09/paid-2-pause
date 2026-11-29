@@ -12,10 +12,10 @@ const ROOT = path.resolve(__dirname, '..', '..');
  */
 export function createInMemoryD1(withSeed = true) {
   const sqlite = new DatabaseSync(':memory:');
-  const mig1 = fs.readFileSync(path.join(ROOT, 'database/migrations/0001_initial_schema.sql'), 'utf8');
-  const mig2 = fs.readFileSync(path.join(ROOT, 'database/migrations/0002_indexes_and_views.sql'), 'utf8');
-  sqlite.exec(mig1);
-  sqlite.exec(mig2);
+  const migDir = path.join(ROOT, 'database/migrations');
+  for (const file of fs.readdirSync(migDir).filter((f) => f.endsWith('.sql')).sort()) {
+    sqlite.exec(fs.readFileSync(path.join(migDir, file), 'utf8'));
+  }
 
   if (withSeed) {
     const seed = fs.readFileSync(path.join(ROOT, 'database/seed/seed.sql'), 'utf8');

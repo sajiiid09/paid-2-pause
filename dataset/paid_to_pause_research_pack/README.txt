@@ -19,3 +19,10 @@ Rules:
 10. Sicho Arena was excluded: its official page identifies its location as Chattogram, not Dhaka.
 11. Seasonal offers must not be treated as regular menu prices.
 12. All candidate records require human review before publication.
+
+Google Maps listing data (scraped 2026-11-28, signed-in polite scrape, 3-8s delays):
+- gmaps_listings.csv   : one row per matched venue (venue_id, exact lat/lng, rating, reviews,
+                         crowd-reported "price per person" range, listed menu item count, Maps URL)
+- gmaps_menu_items.csv : one row per menu item listed on the venue's Google Maps Menu tab
+                         (prices may reflect delivery-app pricing)
+Both are merged by scripts/buildSeedSql.mjs (npm run seed:compile).

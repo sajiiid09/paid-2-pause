@@ -66,6 +66,9 @@ openssl rand -hex 32 | npx wrangler secret put SESSION_SECRET
 
 # 3. (Optional) Set your restricted server-side Google Maps Places/Routes key
 npx wrangler secret put GOOGLE_MAPS_SERVER_KEY
+
+# MapTiler basemap key (used only by the Worker's cached /api/map proxy)
+npx wrangler secret put MAPTILER_KEY
 ```
 
 *(Optional Frontend Google Maps Browser Key)*: If you have an HTTP-referrer-restricted Google Maps JavaScript API key (restricted to `https://paid2pause.sajiid.me/*`), create `frontend/.env.production`:

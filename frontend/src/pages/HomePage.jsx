@@ -1,16 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LocateFixed, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowUpDown, Check, ChevronDown, LocateFixed, Search, SlidersHorizontal, Star, X } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import { apiFetch } from '../services/api.js';
-import {
-  formatNum,
-  formatTaka,
-  translateArea,
-  translateCategory,
-} from '../i18n/translations.js';
-import InteractiveMap from '../components/InteractiveMap.jsx';
-import VenueCard from '../components/VenueCard.jsx';
+import { formatNum, formatTaka, translateArea, translateCategory } from '../i18n/translations.js';
+import InteractiveMap, { venuePriceLabel } from '../components/InteractiveMap.jsx';
 
 const QUICK_BUDGETS = [
   { id: 'any', value: null, free: false },
@@ -20,18 +14,165 @@ const QUICK_BUDGETS = [
   { id: '1000', value: 1000, free: false },
   { id: '2000', value: 2000, free: false },
 ];
-
 const QUICK_CATS = ['all', 'food', 'gaming', 'sports', 'creative', 'outdoor'];
+const SORTS = [
+  { id: 'best_value', en: 'Best value', bn: 'সেরা মূল্য' },
+  { id: 'cheapest', en: 'Cheapest first', bn: 'কম দাম আগে' },
+  { id: 'best_rated', en: 'Top rated', bn: 'সেরা রেটিং' },
+  { id: 'closest', en: 'Closest', bn: 'কাছের আগে' },
+];
+const CAT_TINT = {
+  food: ['oklch(93% 0.05 45)', 'oklch(55% 0.17 40)'],
+  gaming: ['oklch(93% 0.04 285)', 'oklch(50% 0.17 285)'],
+  sports: ['oklch(93% 0.05 170)', 'oklch(48% 0.12 170)'],
+  creative: ['oklch(93% 0.045 350)', 'oklch(52% 0.17 355)'],
+  outdoor: ['oklch(93% 0.05 140)', 'oklch(48% 0.13 145)'],
+};
+
+function useOutsideClose(ref, open, close) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) close();
+    };
+    const onKey = (e) => e.key === 'Escape' && close();
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open, close, ref]);
+}
+
+function Dropdown({ label, count = 0, active = false, options, value, onChange, align = 'left' }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useOutsideClose(ref, open, () => setOpen(false));
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        className={`p2p-filter-btn ${active ? 'is-on' : ''}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span>{label}</span>
+        {count > 0 ? <span className="p2p-filter-count">{count}</span> : null}
+        <ChevronDown className="h-4 w-4" aria-hidden="true" />
+      </button>
+      {open ? (
+        <div className="p2p-menu" role="menu" style={align === 'right' ? { left: 'auto', right: 0 } : undefined}>
+          {options.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              role="menuitemradio"
+              aria-checked={value === o.id}
+              onClick={() => {
+                onChange(o.id);
+                setOpen(false);
+              }}
+            >
+              <span>{o.label}</span>
+              {value === o.id ? <Check className="h-4 w-4" aria-hidden="true" /> : null}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function VenueThumb({ venue }) {
+  const [bg, fg] = CAT_TINT[venue.category] || CAT_TINT.food;
+  if (venue.cover_image_url) {
+    return (
+      <div
+        className="h-[104px] w-[128px] sm:h-[128px] sm:w-[168px] shrink-0 rounded-xl bg-cover bg-center"
+        style={{ backgroundImage: `url('${venue.cover_image_url}')` }}
+        role="img"
+        aria-label={venue.name}
+      />
+    );
+  }
+  return (
+    <div
+      className="h-[104px] w-[128px] sm:h-[128px] sm:w-[168px] shrink-0 rounded-xl flex items-end p-3"
+      style={{ background: `linear-gradient(150deg, ${bg}, oklch(98% 0.01 90))` }}
+      aria-hidden="true"
+    >
+      <span className="text-[34px] font-bold leading-none tracking-tight" style={{ color: fg, opacity: 0.85 }}>
+        {venue.name.replace(/[^A-Za-z0-9ঀ-৿]/g, '').slice(0, 2).toUpperCase()}
+      </span>
+    </div>
+  );
+}
+
+function VenueRow({ venue, active, onSelect, lang }) {
+  const price = venuePriceLabel(venue, lang);
+  const max = venue.indicative_max_bdt;
+  const showRange = price && !venue.is_genuinely_free && venue.computed_min_spend_bdt == null && max && max > venue.indicative_min_bdt;
+  return (
+    <article
+      onMouseEnter={() => onSelect(venue, 'hover')}
+      onClick={() => onSelect(venue, 'click')}
+      className={`p2p-list-row cursor-pointer flex gap-4 px-4 sm:px-6 py-4 ${active ? 'is-active' : ''}`}
+      style={{ borderBottom: '1px solid var(--color-rule)' }}
+    >
+      <VenueThumb venue={venue} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <p className="text-[13px]" style={{ color: 'var(--color-muted)' }}>
+          {translateCategory(venue.category, lang)} · {translateArea(venue.area, lang)}
+          {venue.distance_km != null ? ` · ${formatNum(venue.distance_km, lang)} km` : ''}
+        </p>
+        <h3 className="mt-0.5 text-[17px] font-bold leading-snug truncate">
+          <Link to={`/venues/${venue.slug}`} onClick={(e) => e.stopPropagation()} className="hover:underline">
+            {venue.name}
+          </Link>
+        </h3>
+        {venue.description ? (
+          <p className="mt-1 text-[13px] line-clamp-1" style={{ color: 'var(--color-ink-2)' }}>
+            {venue.description}
+          </p>
+        ) : null}
+        <div className="mt-auto flex items-end justify-between gap-3 pt-2">
+          <span className="inline-flex items-center gap-1 text-[13px]">
+            {venue.google_rating ? (
+              <>
+                <Star className="h-3.5 w-3.5" fill="#f59e0b" stroke="#f59e0b" aria-hidden="true" />
+                <span className="font-semibold">{Number(venue.google_rating).toFixed(1)}</span>
+                {venue.google_reviews ? (
+                  <span style={{ color: 'var(--color-muted)' }}>({formatNum(venue.google_reviews, lang)})</span>
+                ) : null}
+              </>
+            ) : null}
+          </span>
+          <span className="text-right font-taka">
+            {price ? (
+              <>
+                <strong className="text-[17px]">{showRange ? `${price}–${formatTaka(max, lang)}` : price}</strong>
+                {!venue.is_genuinely_free ? (
+                  <span className="text-[14px]" style={{ color: 'var(--color-muted)' }}>
+                    {' '}/ {lang === 'bn' ? 'জন' : 'person'}
+                  </span>
+                ) : null}
+              </>
+            ) : (
+              <span className="text-[13px]" style={{ color: 'var(--color-muted)' }}>
+                {lang === 'bn' ? 'দাম যাচাই বাকি' : 'Price pending'}
+              </span>
+            )}
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function HomePage() {
-  const {
-    meta,
-    lang,
-    t,
-    origin,
-    setOrigin,
-    setLocationModalOpen,
-  } = useApp();
+  const { meta, lang, t, origin, setOrigin, setLocationModalOpen } = useApp();
 
   const [onboardingOpen, setOnboardingOpen] = useState(() => {
     try {
@@ -41,10 +182,13 @@ export default function HomePage() {
     }
   });
 
-  const [budgetChoice, setBudgetChoice] = useState('500');
+  const [budgetChoice, setBudgetChoice] = useState('any');
   const [category, setCategory] = useState('all');
   const [searchQ, setSearchQ] = useState('');
   const [includeUnknown, setIncludeUnknown] = useState(true);
+  const [sort, setSort] = useState('best_value');
+  const [searchAsMove, setSearchAsMove] = useState(true);
+  const [mapBounds, setMapBounds] = useState(null);
 
   const [venues, setVenues] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -52,59 +196,53 @@ export default function HomePage() {
   const [gpsBusy, setGpsBusy] = useState(false);
 
   useEffect(() => {
-    document.title = lang === 'bn'
-      ? 'পেইড টু পজ - ঢাকা ম্যাপ ও বাজেট গাইড'
-      : 'Paid to Pause - Dhaka Hangout Map';
+    document.title = lang === 'bn' ? 'পেইড টু পজ - ঢাকা ম্যাপ ও বাজেট গাইড' : 'Paid to Pause - Dhaka Hangout Map';
   }, [lang]);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
-
-    const activeBudgetObj = QUICK_BUDGETS.find((b) => b.id === budgetChoice) || QUICK_BUDGETS[0];
+    const b = QUICK_BUDGETS.find((x) => x.id === budgetChoice) || QUICK_BUDGETS[0];
     const params = new URLSearchParams({
-      limit: '150',
-      sort: origin ? 'closest' : 'best_value',
+      limit: '200',
+      sort: sort === 'closest' && !origin ? 'best_value' : sort,
       include_unknown: includeUnknown ? 'true' : 'false',
     });
-
-    if (activeBudgetObj.free) {
-      params.set('free_only', 'true');
-    } else if (activeBudgetObj.value !== null) {
-      params.set('max_cost', String(activeBudgetObj.value));
-    }
-
-    if (category !== 'all') {
-      params.set('category', category);
-    }
-    if (searchQ.trim()) {
-      params.set('q', searchQ.trim());
-    }
+    if (b.free) params.set('free_only', 'true');
+    else if (b.value !== null) params.set('max_cost', String(b.value));
+    if (category !== 'all') params.set('category', category);
+    if (searchQ.trim()) params.set('q', searchQ.trim());
     if (origin) {
       params.set('lat', String(origin.lat));
       params.set('lng', String(origin.lng));
     }
-
     apiFetch(`/api/public/venues?${params.toString()}`)
-      .then((res) => {
-        if (!active) return;
-        setVenues(res.items || []);
-      })
+      .then((res) => active && setVenues(res.items || []))
       .catch(() => {})
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
+      .finally(() => active && setLoading(false));
     return () => {
       active = false;
     };
-  }, [budgetChoice, category, searchQ, includeUnknown, origin]);
+  }, [budgetChoice, category, searchQ, includeUnknown, origin, sort]);
+
+  // List shows only what's inside the map viewport when "Search as I move the map" is on.
+  const listed = useMemo(() => {
+    if (!searchAsMove || !mapBounds) return venues;
+    return venues.filter((v) => {
+      const lat = Number(v.latitude);
+      const lng = Number(v.longitude);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || v.latitude === null) return false;
+      return lat >= mapBounds.south && lat <= mapBounds.north && lng >= mapBounds.west && lng <= mapBounds.east;
+    });
+  }, [venues, mapBounds, searchAsMove]);
 
   const finishOnboarding = () => {
     setOnboardingOpen(false);
     try {
       sessionStorage.setItem('p2p_onboarded', '1');
-    } catch {}
+    } catch {
+      /* private mode */
+    }
   };
 
   const handleQuickGps = () => {
@@ -132,315 +270,246 @@ export default function HomePage() {
   };
 
   const quickSpots = [
-    ...meta.campuses.slice(0, 4).map((c) => ({
-      key: c.campus_id,
-      label: c.short_name,
-      lat: c.latitude,
-      lng: c.longitude,
-      rawLabel: c.short_name,
-    })),
+    ...meta.campuses.slice(0, 4).map((c) => ({ key: c.campus_id, label: c.short_name, lat: c.latitude, lng: c.longitude, rawLabel: c.short_name })),
     ...['Dhanmondi', 'Gulshan 2', 'Uttara']
       .map((name) => meta.areas.find((a) => a.name === name))
       .filter(Boolean)
-      .map((a) => ({
-        key: a.area_id,
-        label: translateArea(a.name, lang),
-        lat: a.center_lat,
-        lng: a.center_lng,
-        rawLabel: a.name,
-      })),
+      .map((a) => ({ key: a.area_id, label: translateArea(a.name, lang), lat: a.center_lat, lng: a.center_lng, rawLabel: a.name })),
   ];
 
+  const budgetLabel = (id) => {
+    const b = QUICK_BUDGETS.find((x) => x.id === id);
+    if (!b || b.id === 'any') return t.anyBudget;
+    if (b.free) return t.freeOnly;
+    return lang === 'bn' ? `${formatTaka(b.value, lang)} পর্যন্ত` : `Up to ${formatTaka(b.value, lang)}`;
+  };
+  const filtersOn = (budgetChoice !== 'any') + (category !== 'all') + !includeUnknown + Boolean(searchQ.trim());
+  const clearAll = () => {
+    setBudgetChoice('any');
+    setCategory('all');
+    setIncludeUnknown(true);
+    setSearchQ('');
+  };
+
   return (
-    <div className="relative flex flex-col lg:flex-row" style={{ height: 'calc(100dvh - 56px)' }}>
-      {/* Desktop Left Sidebar + Mobile Bottom Rail */}
-      <aside
-        className="order-2 lg:order-1 flex flex-col h-[38dvh] lg:h-full w-full lg:w-[370px] shrink-0 overflow-hidden"
-        style={{
-          backgroundColor: 'var(--color-paper-2)',
-          borderRight: '1px solid var(--color-rule)',
-          borderTop: '1px solid var(--color-rule)',
-        }}
+    <div className="flex flex-col" style={{ height: 'calc(100dvh - 56px)' }}>
+      {/* Search + filter bar */}
+      <div
+        className="shrink-0 px-4 sm:px-6 py-3 flex items-center gap-2.5 overflow-x-auto"
+        style={{ backgroundColor: 'var(--color-paper-2)', borderBottom: '1px solid var(--color-rule)', boxShadow: '0 4px 14px oklch(14% 0.018 255 / 0.04)' }}
       >
-        <div className="p-3 space-y-2.5" style={{ borderBottom: '1px solid var(--color-rule)' }}>
-          <div className="flex items-center gap-2">
-            <div className="relative flex-1">
-              <Search
-                className="pointer-events-none absolute left-3 top-2.5 h-4 w-4"
-                style={{ color: 'var(--color-muted)' }}
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={searchQ}
-                onChange={(e) => setSearchQ(e.target.value)}
-                placeholder={t.searchPlaceholder}
-                className="p2p-input pl-9 text-sm"
-              />
-            </div>
-            <button
-              type="button"
-              onClick={() => setOnboardingOpen(true)}
-              className="p2p-btn-secondary text-xs px-2.5"
-              title={t.setupBtn}
-            >
-              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-              <span>{t.setupBtn}</span>
-            </button>
-          </div>
-
-          <div className="flex items-center justify-between text-xs" style={{ color: 'var(--color-ink-2)' }}>
-            <span className="font-semibold font-taka">
-              {loading ? '...' : `${formatNum(venues.length, lang)} ${t.placesCount}`}
-            </span>
-            <label className="inline-flex items-center gap-1.5 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={includeUnknown}
-                onChange={(e) => setIncludeUnknown(e.target.checked)}
-              />
-              <span>{t.includeUnverified}</span>
-            </label>
-          </div>
+        <div className="relative w-[240px] sm:w-[300px] shrink-0">
+          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: 'var(--color-muted)' }} aria-hidden="true" />
+          <input
+            type="search"
+            value={searchQ}
+            onChange={(e) => setSearchQ(e.target.value)}
+            placeholder={t.searchPlaceholder}
+            aria-label={t.searchPlaceholder}
+            className="h-10 w-full rounded-[10px] pl-9 pr-3 text-sm"
+            style={{ backgroundColor: 'var(--color-paper-3)', border: '1px solid transparent', color: 'var(--color-ink)' }}
+          />
         </div>
-
-        <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
-          {loading ? (
-            [1, 2, 3].map((n) => (
-              <div key={n} className="p2p-card h-28 animate-pulse p-3.5" />
-            ))
-          ) : venues.length === 0 ? (
-            <div className="p-6 text-center text-sm space-y-3" style={{ color: 'var(--color-ink-2)' }}>
-              <p>{t.noMatches}</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setBudgetChoice('any');
-                  setCategory('all');
-                  setIncludeUnknown(true);
-                  setSearchQ('');
-                }}
-                className="p2p-btn-secondary text-xs"
-              >
-                {t.resetFilters}
-              </button>
-            </div>
-          ) : (
-            venues.slice(0, 60).map((v) => (
-              <VenueCard
-                key={v.venue_id}
-                venue={v}
-                compact
-                active={selectedVenueId === v.venue_id}
-                onSelect={(picked) => setSelectedVenueId(picked.venue_id)}
-              />
-            ))
-          )}
-          {venues.length > 60 ? (
-            <Link to="/explore" className="p2p-btn-secondary w-full text-xs">
-              {t.navList} ({formatNum(venues.length, lang)})
-            </Link>
-          ) : null}
-        </div>
-      </aside>
-
-      {/* Main Full-Bleed Map Canvas */}
-      <div className="order-1 lg:order-2 relative flex-1 h-[62dvh] lg:h-full">
-        <InteractiveMap
-          venues={venues}
-          origin={origin}
-          height="100%"
-          rounded={false}
-          hideLegendBar
-          selectedVenueId={selectedVenueId}
-          onSelectVenue={(v) => setSelectedVenueId(v.venue_id)}
+        <Dropdown
+          label={budgetLabel(budgetChoice)}
+          active={budgetChoice !== 'any'}
+          value={budgetChoice}
+          onChange={setBudgetChoice}
+          options={QUICK_BUDGETS.map((b) => ({ id: b.id, label: budgetLabel(b.id) }))}
         />
+        <Dropdown
+          label={category === 'all' ? (lang === 'bn' ? 'ধরন' : 'Category') : translateCategory(category, lang)}
+          count={category === 'all' ? 0 : 1}
+          active={category !== 'all'}
+          value={category}
+          onChange={setCategory}
+          options={QUICK_CATS.map((c) => ({ id: c, label: translateCategory(c, lang) }))}
+        />
+        <button type="button" className={`p2p-filter-btn ${!includeUnknown ? 'is-on' : ''}`} onClick={() => setIncludeUnknown((v) => !v)} aria-pressed={!includeUnknown}>
+          <span>{lang === 'bn' ? 'শুধু দামসহ' : 'Priced only'}</span>
+        </button>
+        <span className="hidden sm:block h-6 w-px shrink-0" style={{ backgroundColor: 'var(--color-rule)' }} />
+        <button type="button" className="p2p-filter-btn" onClick={() => setOnboardingOpen(true)}>
+          <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+          <span>{t.setupBtn}</span>
+        </button>
+        {filtersOn > 0 ? (
+          <button type="button" onClick={clearAll} className="shrink-0 px-2 text-sm font-semibold hover:underline">
+            {lang === 'bn' ? 'সব মুছুন' : 'Clear all'}
+          </button>
+        ) : null}
+      </div>
 
-        {/* Top Floating Quick Filter Strip on Map */}
-        <div className="pointer-events-none absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center gap-1.5">
-          <div
-            className="pointer-events-auto flex items-center gap-1 overflow-x-auto rounded-full p-1 max-w-full"
-            style={{
-              backgroundColor: 'var(--color-glass)',
-              backdropFilter: 'blur(8px)',
-              border: '1px solid var(--color-rule)',
-              boxShadow: 'var(--shadow-card)',
-            }}
-          >
-            {QUICK_BUDGETS.map((b) => {
-              const active = budgetChoice === b.id;
-              const label =
-                b.id === 'any'
-                  ? t.anyBudget
-                  : b.id === 'free'
-                    ? t.freeOnly
-                    : `≤ ${formatTaka(b.value, lang)}`;
-              return (
-                <button
-                  key={b.id}
-                  type="button"
-                  onClick={() => setBudgetChoice(b.id)}
-                  className={`p2p-chip text-xs py-1 px-2.5 min-h-[30px] border-0 ${active ? 'p2p-chip-active' : ''}`}
-                >
-                  {label}
-                </button>
-              );
-            })}
+      <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row">
+        {/* List */}
+        <section className="order-2 lg:order-1 flex min-h-0 flex-1 lg:flex-none lg:w-[52%] xl:w-[48%] flex-col" style={{ backgroundColor: 'var(--color-paper-2)' }}>
+          <div className="flex items-center justify-between gap-3 px-4 sm:px-6 pt-4 pb-3">
+            <h1 className="text-[15px] font-semibold">
+              {loading ? '…' : `${formatNum(listed.length, lang)} ${t.placesCount}`}
+              <span className="font-normal" style={{ color: 'var(--color-muted)' }}>
+                {' '}
+                {lang === 'bn' ? 'ঢাকায়' : 'in Dhaka'}
+              </span>
+            </h1>
+            <Dropdown
+              align="right"
+              label={
+                <span className="inline-flex items-center gap-1.5">
+                  <ArrowUpDown className="h-4 w-4" aria-hidden="true" />
+                  {SORTS.find((s) => s.id === sort)?.[lang === 'bn' ? 'bn' : 'en']}
+                </span>
+              }
+              value={sort}
+              onChange={(id) => (id === 'closest' && !origin ? setLocationModalOpen(true) : setSort(id))}
+              options={SORTS.map((s) => ({ id: s.id, label: s[lang === 'bn' ? 'bn' : 'en'] }))}
+            />
           </div>
-
-          <div
-            className="pointer-events-auto hidden sm:flex items-center gap-1 overflow-x-auto rounded-full p-1"
-            style={{
-              backgroundColor: 'var(--color-glass)',
-              backdropFilter: 'blur(8px)',
-              border: '1px solid var(--color-rule)',
-              boxShadow: 'var(--shadow-card)',
-            }}
-          >
-            {QUICK_CATS.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setCategory(c)}
-                className={`p2p-chip text-xs py-1 px-2.5 min-h-[30px] border-0 ${category === c ? 'p2p-chip-active' : ''}`}
-              >
-                {translateCategory(c, lang)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Clean 3-Step Onboarding Sheet Over the Map */}
-        {onboardingOpen ? (
-          <div
-            className="absolute inset-0 z-30 flex items-center justify-center p-4"
-            style={{ backgroundColor: 'var(--color-overlay)' }}
-          >
-            <div
-              className="p2p-card w-full max-w-md p-5 sm:p-6 space-y-4 max-h-full overflow-y-auto"
-              style={{ boxShadow: 'var(--shadow-float)' }}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <span className="brand-wordmark text-2xl block" style={{ color: 'var(--color-accent)' }}>
-                    {t.brandName}
-                  </span>
-                  <h1 className="mt-1 text-xl font-bold">{t.onboardingTitle}</h1>
-                  <p className="text-xs mt-0.5" style={{ color: 'var(--color-ink-2)' }}>
-                    {t.onboardingSub}
-                  </p>
+          <div className="min-h-0 flex-1 overflow-y-auto" style={{ borderTop: '1px solid var(--color-rule)' }}>
+            {loading ? (
+              [1, 2, 3, 4].map((n) => (
+                <div key={n} className="flex gap-4 px-6 py-4" style={{ borderBottom: '1px solid var(--color-rule)' }}>
+                  <div className="h-[128px] w-[168px] rounded-xl animate-pulse" style={{ backgroundColor: 'var(--color-paper-3)' }} />
+                  <div className="flex-1 space-y-2 pt-1">
+                    <div className="h-3 w-1/3 rounded animate-pulse" style={{ backgroundColor: 'var(--color-paper-3)' }} />
+                    <div className="h-4 w-2/3 rounded animate-pulse" style={{ backgroundColor: 'var(--color-paper-3)' }} />
+                  </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={finishOnboarding}
-                  className="p2p-btn-secondary text-xs py-1 px-2.5"
-                >
-                  <span>{t.skipToMap}</span>
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+              ))
+            ) : listed.length === 0 ? (
+              <div className="p-10 text-center text-sm space-y-3" style={{ color: 'var(--color-ink-2)' }}>
+                <p>{venues.length && searchAsMove ? (lang === 'bn' ? 'এই ম্যাপ এলাকায় কিছু নেই। ম্যাপ সরান বা জুম আউট করুন।' : 'Nothing in this map area. Pan or zoom out.') : t.noMatches}</p>
+                <button type="button" onClick={clearAll} className="p2p-btn-secondary text-xs">
+                  {t.resetFilters}
                 </button>
               </div>
+            ) : (
+              listed.slice(0, 80).map((v) => (
+                <VenueRow
+                  key={v.venue_id}
+                  venue={v}
+                  lang={lang}
+                  active={selectedVenueId === v.venue_id}
+                  onSelect={(picked, how) => how === 'click' && setSelectedVenueId(picked.venue_id)}
+                />
+              ))
+            )}
+            {listed.length > 80 ? (
+              <div className="p-4">
+                <Link to="/explore" className="p2p-btn-secondary w-full text-xs">
+                  {t.navList} ({formatNum(listed.length, lang)})
+                </Link>
+              </div>
+            ) : null}
+          </div>
+        </section>
 
-              {/* Step 1: Location */}
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold" style={{ color: 'var(--color-ink-2)' }}>
-                  {t.stepWhere}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={handleQuickGps}
-                    className={`p2p-chip text-xs ${origin?.type === 'gps' ? 'p2p-chip-active' : ''}`}
-                  >
-                    <LocateFixed className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{gpsBusy ? t.detectingGps : t.useGps}</span>
+        {/* Map */}
+        <div className="order-1 lg:order-2 relative h-[42dvh] lg:h-auto lg:flex-1">
+          <InteractiveMap
+            venues={venues}
+            origin={origin}
+            height="100%"
+            rounded={false}
+            hideLegendBar
+            selectedVenueId={selectedVenueId}
+            onSelectVenue={(v) => setSelectedVenueId(v.venue_id)}
+            onBoundsChange={setMapBounds}
+          />
+          <label
+            className="absolute left-1/2 top-3 z-10 -translate-x-1/2 inline-flex cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium select-none"
+            style={{ backgroundColor: 'var(--color-paper-2)', boxShadow: '0 2px 10px oklch(14% 0.018 255 / 0.14)' }}
+          >
+            <input
+              type="checkbox"
+              checked={searchAsMove}
+              onChange={(e) => setSearchAsMove(e.target.checked)}
+              className="h-4 w-4"
+              style={{ accentColor: 'var(--color-ink)' }}
+            />
+            <span>{lang === 'bn' ? 'ম্যাপ সরালে খুঁজুন' : 'Search as I move the map'}</span>
+          </label>
+
+          {onboardingOpen ? (
+            <div className="absolute inset-0 z-30 flex items-center justify-center p-4" style={{ backgroundColor: 'var(--color-overlay)' }}>
+              <div className="p2p-card w-full max-w-md p-5 sm:p-6 space-y-4 max-h-full overflow-y-auto" style={{ boxShadow: 'var(--shadow-float)' }}>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="brand-wordmark text-2xl block" style={{ color: 'var(--color-accent)' }}>
+                      {t.brandName}
+                    </span>
+                    <h2 className="mt-1 text-xl font-bold">{t.onboardingTitle}</h2>
+                    <p className="text-xs mt-0.5" style={{ color: 'var(--color-ink-2)' }}>
+                      {t.onboardingSub}
+                    </p>
+                  </div>
+                  <button type="button" onClick={finishOnboarding} className="p2p-btn-secondary text-xs py-1 px-2.5">
+                    <span>{t.skipToMap}</span>
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
-                  {quickSpots.map((sp) => {
-                    const isPicked = origin?.label === sp.rawLabel;
-                    return (
+                </div>
+
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold" style={{ color: 'var(--color-ink-2)' }}>{t.stepWhere}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    <button type="button" onClick={handleQuickGps} className={`p2p-chip text-xs ${origin?.type === 'gps' ? 'p2p-chip-active' : ''}`}>
+                      <LocateFixed className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{gpsBusy ? t.detectingGps : t.useGps}</span>
+                    </button>
+                    {quickSpots.map((sp) => (
                       <button
                         key={sp.key}
                         type="button"
-                        onClick={() =>
-                          setOrigin({
-                            type: 'quick',
-                            label: sp.rawLabel,
-                            lat: sp.lat,
-                            lng: sp.lng,
-                          })
-                        }
-                        className={`p2p-chip text-xs ${isPicked ? 'p2p-chip-active' : ''}`}
+                        onClick={() => setOrigin({ type: 'quick', label: sp.rawLabel, lat: sp.lat, lng: sp.lng })}
+                        className={`p2p-chip text-xs ${origin?.label === sp.rawLabel ? 'p2p-chip-active' : ''}`}
                       >
                         {sp.label}
                       </button>
-                    );
-                  })}
-                  <button
-                    type="button"
-                    onClick={() => setLocationModalOpen(true)}
-                    className="p2p-chip text-xs"
-                  >
-                    {t.moreAreas}
-                  </button>
+                    ))}
+                    <button type="button" onClick={() => setLocationModalOpen(true)} className="p2p-chip text-xs">
+                      {t.moreAreas}
+                    </button>
+                  </div>
                 </div>
-              </div>
 
-              {/* Step 2: Budget */}
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold" style={{ color: 'var(--color-ink-2)' }}>
-                  {t.stepBudget}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {QUICK_BUDGETS.map((b) => {
-                    const active = budgetChoice === b.id;
-                    const label =
-                      b.id === 'any'
-                        ? t.anyBudget
-                        : b.id === 'free'
-                          ? t.freeOnly
-                          : formatTaka(b.value, lang);
-                    return (
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold" style={{ color: 'var(--color-ink-2)' }}>{t.stepBudget}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {QUICK_BUDGETS.map((b) => (
                       <button
                         key={b.id}
                         type="button"
                         onClick={() => setBudgetChoice(b.id)}
-                        className={`p2p-chip font-taka text-xs ${active ? 'p2p-chip-active' : ''}`}
+                        className={`p2p-chip font-taka text-xs ${budgetChoice === b.id ? 'p2p-chip-active' : ''}`}
                       >
-                        {label}
+                        {b.id === 'any' ? t.anyBudget : b.free ? t.freeOnly : formatTaka(b.value, lang)}
                       </button>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Step 3: Category */}
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold" style={{ color: 'var(--color-ink-2)' }}>
-                  {t.stepVibe}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {QUICK_CATS.map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => setCategory(c)}
-                      className={`p2p-chip text-xs ${category === c ? 'p2p-chip-active' : ''}`}
-                    >
-                      {translateCategory(c, lang)}
-                    </button>
-                  ))}
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold" style={{ color: 'var(--color-ink-2)' }}>{t.stepVibe}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {QUICK_CATS.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => setCategory(c)}
+                        className={`p2p-chip text-xs ${category === c ? 'p2p-chip-active' : ''}`}
+                      >
+                        {translateCategory(c, lang)}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              <button
-                type="button"
-                onClick={finishOnboarding}
-                className="p2p-btn-primary w-full py-2.5 text-sm"
-              >
-                {t.showOnMap} ({formatNum(venues.length, lang)})
-              </button>
+                <button type="button" onClick={finishOnboarding} className="p2p-btn-primary w-full py-2.5 text-sm">
+                  {t.showOnMap} ({formatNum(venues.length, lang)})
+                </button>
+              </div>
             </div>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
       </div>
     </div>
   );

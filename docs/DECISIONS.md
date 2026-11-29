@@ -25,3 +25,11 @@
 ## ADR-006: Row-Level Snapshot Rollback & Non-Destructive CSV Merge
 - **Decision**: Store pre-mutation JSON snapshots in `import_snapshots` per `batch_id` and ignore blank incoming CSV cells during updates.
 - **Rationale**: Allows ongoing partial menu/hours CSV uploads over time without accidentally wiping previously verified phone numbers, coordinates, or prices, with instant 1-click undo if an import sheet had mistakes.
+
+## ADR-007: MapLibre + MapTiler Streets Through a Cached, Rate-Limited Worker Proxy
+- **Decision**: Replace Leaflet/OSM raster tiles with MapLibre GL rendering MapTiler `streets-v2` vector tiles (restyled: green parks, yellow arterial roads, noisy POI layers hidden). The browser only ever calls `/api/map/*`; the Worker holds `MAPTILER_KEY`, strips it from style/tile JSON, edge-caches every asset (30 days tiles/glyphs/sprites, 1 day JSON), serves tiles only inside the Dhaka bounding box, refuses cross-site requests, and rate-limits cache misses (400/IP/10 min, 3,000/day globally).
+- **Rationale**: The basemap is static, so each tile should be paid for once and then served from Cloudflare cache. The daily miss cap keeps usage inside MapTiler's free tier even under abuse.
+
+## ADR-008: Google Maps Listing Signals (`gmaps_listings.csv` + `gmaps_menu_items.csv`)
+- **Decision**: A polite, signed-in Google Maps scrape (3–8 s delays, CAPTCHA abort) captures exact coordinates, rating, review count, the crowd-reported "price per person" range and the listed menu for each venue. `scripts/buildSeedSql.mjs` merges it: coordinates become `exact`, the per-person range fills `indicative_min/max_bdt` only when empty, and menu items are added only for venues without researched menus. Drinks/desserts/sides become `addon_only` in restaurants so they never set the "From ৳X" floor.
+- **Rationale**: Fixes clumped area-centroid pins and gives price signals to venues that had none, while keeping hand-researched data authoritative.
