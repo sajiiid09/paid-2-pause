@@ -90,7 +90,7 @@ function VenueThumb({ venue }) {
   if (venue.cover_image_url) {
     return (
       <div
-        className="h-[104px] w-[128px] sm:h-[128px] sm:w-[168px] shrink-0 rounded-xl bg-cover bg-center"
+        className="h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] shrink-0 rounded-xl bg-cover bg-center"
         style={{ backgroundImage: `url('${venue.cover_image_url}')` }}
         role="img"
         aria-label={venue.name}
@@ -99,11 +99,11 @@ function VenueThumb({ venue }) {
   }
   return (
     <div
-      className="h-[104px] w-[128px] sm:h-[128px] sm:w-[168px] shrink-0 rounded-xl flex items-end p-3"
+      className="h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] shrink-0 rounded-xl flex items-end p-2"
       style={{ background: `linear-gradient(150deg, ${bg}, oklch(98% 0.01 90))` }}
       aria-hidden="true"
     >
-      <span className="text-[34px] font-bold leading-none tracking-tight" style={{ color: fg, opacity: 0.85 }}>
+      <span className="text-[22px] font-bold leading-none tracking-tight" style={{ color: fg, opacity: 0.85 }}>
         {venue.name.replace(/[^A-Za-z0-9ঀ-৿]/g, '').slice(0, 2).toUpperCase()}
       </span>
     </div>
@@ -118,30 +118,30 @@ function VenueRow({ venue, active, onSelect, lang }) {
     <article
       onMouseEnter={() => onSelect(venue, 'hover')}
       onClick={() => onSelect(venue, 'click')}
-      className={`p2p-list-row cursor-pointer flex gap-4 px-4 sm:px-6 py-4 ${active ? 'is-active' : ''}`}
+      className={`p2p-list-row cursor-pointer flex gap-3 px-4 py-3.5 ${active ? 'is-active' : ''}`}
       style={{ borderBottom: '1px solid var(--color-rule)' }}
     >
       <VenueThumb venue={venue} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <p className="text-[13px]" style={{ color: 'var(--color-muted)' }}>
+        <p className="text-[12px] truncate" style={{ color: 'var(--color-muted)' }}>
           {translateCategory(venue.category, lang)} · {translateArea(venue.area, lang)}
           {venue.distance_km != null ? ` · ${formatNum(venue.distance_km, lang)} km` : ''}
         </p>
-        <h3 className="mt-0.5 text-[17px] font-bold leading-snug truncate">
+        <h3 className="mt-0.5 text-[15px] font-bold leading-snug truncate">
           <Link to={`/venues/${venue.slug}`} onClick={(e) => e.stopPropagation()} className="hover:underline">
             {venue.name}
           </Link>
         </h3>
         {venue.description ? (
-          <p className="mt-1 text-[13px] line-clamp-1" style={{ color: 'var(--color-ink-2)' }}>
+          <p className="mt-0.5 text-[12px] line-clamp-1" style={{ color: 'var(--color-ink-2)' }}>
             {venue.description}
           </p>
         ) : null}
-        <div className="mt-auto flex items-end justify-between gap-3 pt-2">
-          <span className="inline-flex items-center gap-1 text-[13px]">
+        <div className="mt-auto flex items-end justify-between gap-2 pt-1.5">
+          <span className="inline-flex items-center gap-1 text-[12px] min-w-0 truncate">
             {venue.google_rating ? (
               <>
-                <Star className="h-3.5 w-3.5" fill="#f59e0b" stroke="#f59e0b" aria-hidden="true" />
+                <Star className="h-3.5 w-3.5 shrink-0" fill="#f59e0b" stroke="#f59e0b" aria-hidden="true" />
                 <span className="font-semibold">{Number(venue.google_rating).toFixed(1)}</span>
                 {venue.google_reviews ? (
                   <span style={{ color: 'var(--color-muted)' }}>({formatNum(venue.google_reviews, lang)})</span>
@@ -149,18 +149,18 @@ function VenueRow({ venue, active, onSelect, lang }) {
               </>
             ) : null}
           </span>
-          <span className="text-right font-taka">
+          <span className="text-right font-taka shrink-0">
             {price ? (
               <>
-                <strong className="text-[17px]">{showRange ? `${price}–${formatTaka(max, lang)}` : price}</strong>
+                <strong className="text-[14px]">{showRange ? `${price}–${formatTaka(max, lang)}` : price}</strong>
                 {!venue.is_genuinely_free ? (
-                  <span className="text-[14px]" style={{ color: 'var(--color-muted)' }}>
+                  <span className="text-[12px]" style={{ color: 'var(--color-muted)' }}>
                     {' '}/ {lang === 'bn' ? 'জন' : 'person'}
                   </span>
                 ) : null}
               </>
             ) : (
-              <span className="text-[13px]" style={{ color: 'var(--color-muted)' }}>
+              <span className="text-[12px]" style={{ color: 'var(--color-muted)' }}>
                 {lang === 'bn' ? 'দাম যাচাই বাকি' : 'Price pending'}
               </span>
             )}
@@ -342,9 +342,12 @@ export default function HomePage() {
 
       <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* List */}
-        <section className="order-2 lg:order-1 flex min-h-0 flex-1 lg:flex-none lg:w-[52%] xl:w-[48%] flex-col" style={{ backgroundColor: 'var(--color-paper-2)' }}>
-          <div className="flex items-center justify-between gap-3 px-4 sm:px-6 pt-4 pb-3">
-            <h1 className="text-[15px] font-semibold">
+        <section
+          className="order-2 lg:order-1 flex min-h-0 flex-1 lg:flex-none lg:w-1/4 lg:min-w-[320px] flex-col lg:border-r"
+          style={{ backgroundColor: 'var(--color-paper-2)', borderColor: 'var(--color-rule)' }}
+        >
+          <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5">
+            <h1 className="text-[14px] font-semibold truncate">
               {loading ? '…' : `${formatNum(listed.length, lang)} ${t.placesCount}`}
               <span className="font-normal" style={{ color: 'var(--color-muted)' }}>
                 {' '}
@@ -367,8 +370,8 @@ export default function HomePage() {
           <div className="min-h-0 flex-1 overflow-y-auto" style={{ borderTop: '1px solid var(--color-rule)' }}>
             {loading ? (
               [1, 2, 3, 4].map((n) => (
-                <div key={n} className="flex gap-4 px-6 py-4" style={{ borderBottom: '1px solid var(--color-rule)' }}>
-                  <div className="h-[128px] w-[168px] rounded-xl animate-pulse" style={{ backgroundColor: 'var(--color-paper-3)' }} />
+                <div key={n} className="flex gap-3 px-4 py-3.5" style={{ borderBottom: '1px solid var(--color-rule)' }}>
+                  <div className="h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] shrink-0 rounded-xl animate-pulse" style={{ backgroundColor: 'var(--color-paper-3)' }} />
                   <div className="flex-1 space-y-2 pt-1">
                     <div className="h-3 w-1/3 rounded animate-pulse" style={{ backgroundColor: 'var(--color-paper-3)' }} />
                     <div className="h-4 w-2/3 rounded animate-pulse" style={{ backgroundColor: 'var(--color-paper-3)' }} />
