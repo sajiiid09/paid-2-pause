@@ -127,6 +127,8 @@ export function translatePriceHeadline(venue, lang = 'en') {
 export const UI_STRINGS = {
   en: {
     brandName: 'Paid 2 Pause',
+    creditPrefix: 'Research, concept, data & curation by',
+    creditName: 'Mastuba Tabassum Sijdah',
     navMap: 'Map',
     navList: 'Browse',
     navCalc: 'Split Bill',
@@ -216,6 +218,8 @@ export const UI_STRINGS = {
   },
   bn: {
     brandName: 'পেইড টু পজ',
+    creditPrefix: 'গবেষণা, ধারণা, ডেটা ও কিউরেশন:',
+    creditName: 'মাস্তুবা তাবাসসুম সিজদাহ',
     navMap: 'ম্যাপ',
     navList: 'তালিকা',
     navCalc: 'বিল হিসাব',

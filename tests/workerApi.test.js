@@ -207,3 +207,36 @@ test('Admin Security blocks unauthenticated access, enforces CSRF, and performs 
   const qual = await qualRes.json();
   assert.equal(qual.metrics.totalVenues, 156);
 });
+
+test('BRACU and EWU campus queries restrict venues to their nearby corridor areas', async () => {
+  const env = createTestEnv();
+  const allowed = new Set([
+    'Rampura',
+    'Hatirjheel',
+    'Badda',
+    'Merul Badda',
+    'Aftabnagar',
+    'Banasree',
+    'Gulshan 1',
+    'Gulshan 2',
+    'Banani',
+  ]);
+
+  for (const campusSlug of ['brac-university', 'ewu']) {
+    const res = await worker.fetch(
+      new Request(
+        `https://paid2pause.sajiid.me/api/public/venues?campus=${campusSlug}&radius_km=8&include_unknown=true&limit=100`
+      ),
+      env
+    );
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.ok(data.items.length > 0, `Expected venues near ${campusSlug}`);
+    for (const v of data.items) {
+      assert.ok(
+        allowed.has(v.area),
+        `Unexpected area "${v.area}" for campus ${campusSlug} (${v.name})`
+      );
+    }
+  }
+});
