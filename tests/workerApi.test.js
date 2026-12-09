@@ -46,14 +46,53 @@ test('Public Discovery, Free Filter, SQLi safety, Sitemap, and Dynamic SEO Metad
     assert.equal(item.computed_min_spend_bdt, 0);
   }
 
-  // 3. Unknown price venue (The Checkpoint) never fabricates a "Starting from ৳200" headline
+  // 3. Zero published venues have UNKNOWN/UNVERIFIED prices and all have cover_image_url
+  const allRes = await worker.fetch(
+    new Request('https://paid2pause.sajiid.me/api/public/venues?limit=200'),
+    env
+  );
+  const allData = await allRes.json();
+  assert.ok(allData.items.length >= 150);
+  for (const item of allData.items) {
+    assert.notEqual(item.price_status, 'UNKNOWN');
+    assert.notEqual(item.price_status, 'UNVERIFIED');
+    assert.ok(item.cover_image_url && item.cover_image_url.startsWith('http'), `Missing photo for ${item.venue_id}`);
+  }
+
+  // 3b. No-login community spend & review submission works and computes average
+  const badReviewRes = await worker.fetch(
+    new Request('https://paid2pause.sajiid.me/api/public/venues/the-checkpoint/reviews', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ first_name: 'Two Words', spend_bdt: 400 }),
+    }),
+    env
+  );
+  assert.equal(badReviewRes.status, 400);
+
+  const okReviewRes = await worker.fetch(
+    new Request('https://paid2pause.sajiid.me/api/public/venues/the-checkpoint/reviews', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ first_name: 'Sajid', spend_bdt: 450, rating: 5, comment: 'Great PS5 lounge' }),
+    }),
+    env
+  );
+  assert.equal(okReviewRes.status, 201);
+  const okReviewData = await okReviewRes.json();
+  assert.equal(okReviewData.ok, true);
+  assert.equal(okReviewData.review.first_name, 'Sajid');
+  assert.equal(okReviewData.review.spend_bdt, 450);
+  assert.equal(okReviewData.community_spend.avg_bdt, 450);
+
   const cpRes = await worker.fetch(
     new Request('https://paid2pause.sajiid.me/api/public/venues/the-checkpoint'),
     env
   );
   const cpData = await cpRes.json();
-  assert.equal(cpData.venue.price_status, 'UNKNOWN');
-  assert.equal(cpData.venue.price_headline, 'Price not verified');
+  assert.equal(cpData.venue.price_status, 'ESTIMATED');
+  assert.equal(cpData.venue.reviews.length, 1);
+  assert.equal(cpData.venue.community_spend.avg_bdt, 450);
 
   // 4. SQL injection attempt in search query is safely parameterized
   const sqliRes = await worker.fetch(
@@ -166,5 +205,5 @@ test('Admin Security blocks unauthenticated access, enforces CSRF, and performs 
   );
   assert.equal(qualRes.status, 200);
   const qual = await qualRes.json();
-  assert.equal(qual.metrics.totalVenues, 126);
+  assert.equal(qual.metrics.totalVenues, 156);
 });

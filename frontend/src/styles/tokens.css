@@ -17,9 +17,9 @@
   --text-xl: 1.35rem;
   --text-2xl: 1.6rem;
   --text-3xl: 1.95rem;
-  --text-display-s: 1.35rem;
-  --text-display: 1.65rem;
-  --text-section: 1.15rem;
+  --text-display-s: 1.4rem;
+  --text-display: 1.85rem;
+  --text-section: 1.2rem;
   --text-title: 1rem;
   --text-lead: 1rem;
 
@@ -30,52 +30,60 @@
   --dur-short: 180ms;
   --dur-long: 320ms;
 
-  --color-paper: oklch(98% 0.004 250);
-  --color-paper-2: oklch(99.8% 0.001 250);
-  --color-paper-3: oklch(94.5% 0.007 250);
-  --color-overlay: oklch(16% 0.015 255 / 0.54);
-  --color-glass: oklch(99.6% 0.002 250 / 0.96);
+  /* Sunlit Vice/San Andreas light paper palette — warm, crisp, non-black */
+  --color-paper: #faf7f0;
+  --color-paper-2: #fffdf9;
+  --color-paper-3: #f2ece0;
+  --color-overlay: rgba(20, 24, 31, 0.56);
+  --color-glass: rgba(255, 253, 249, 0.94);
 
-  /* High-contrast WCAG AAA ink scale */
-  --color-ink: oklch(14% 0.018 255);
-  --color-ink-2: oklch(27% 0.018 255);
-  --color-muted: oklch(39% 0.016 255);
-  --color-rule: oklch(86% 0.01 255);
-  --color-rule-strong: oklch(72% 0.015 255);
+  /* High-contrast editorial ink */
+  --color-ink: #14181f;
+  --color-ink-2: #343b46;
+  --color-muted: #5b6370;
+  --color-rule: #ded6c6;
+  --color-rule-strong: #14181f;
 
-  /* Deep emerald fill + pure bright white button ink (>8:1 contrast) */
-  --color-accent: oklch(40% 0.13 154);
-  --color-accent-hover: oklch(34% 0.12 154);
-  --color-accent-soft: oklch(94% 0.034 154);
-  --color-accent-strong-ink: oklch(26% 0.095 154);
-  --color-accent-border: oklch(80% 0.07 154);
-  --color-accent-ink: oklch(99.8% 0.001 154);
-  --color-focus: oklch(40% 0.13 154);
+  /* GTA Daylight Accents (flat, solid, WCAG-compliant) */
+  --color-accent: #1b7f4b;          /* San Andreas Cash Green */
+  --color-accent-hover: #14663b;
+  --color-accent-soft: #e6f5ec;
+  --color-accent-strong-ink: #0f4d2c;
+  --color-accent-border: #1b7f4b;
+  --color-accent-ink: #fffdf9;
+  --color-focus: #1b7f4b;
 
-  --color-error: oklch(44% 0.18 27);
-  --color-error-soft: oklch(95% 0.03 27);
-  --color-success: oklch(40% 0.13 154);
+  --color-gta-coral: #e04372;       /* Vice City Flamingo Coral */
+  --color-gta-coral-soft: #fdebf0;
+  --color-gta-gold: #e59f12;        /* Los Santos Sun Gold */
+  --color-gta-gold-soft: #fef6df;
+  --color-gta-teal: #0d8a9e;        /* Vice Palm Teal */
+  --color-gta-teal-soft: #e4f5f8;
 
-  --status-verified-bg: oklch(94% 0.034 154);
-  --status-verified-ink: oklch(26% 0.095 154);
-  --status-verified-border: oklch(80% 0.07 154);
+  --color-error: #c62828;
+  --color-error-soft: #fdecec;
+  --color-success: #1b7f4b;
 
-  --status-published-bg: oklch(94% 0.03 245);
-  --status-published-ink: oklch(27% 0.1 245);
-  --status-published-border: oklch(81% 0.06 245);
+  --status-verified-bg: #e6f5ec;
+  --status-verified-ink: #0f4d2c;
+  --status-verified-border: #8ad0a8;
 
-  --status-estimated-bg: oklch(95% 0.045 80);
-  --status-estimated-ink: oklch(29% 0.095 65);
-  --status-estimated-border: oklch(83% 0.08 80);
+  --status-published-bg: #e4f5f8;
+  --status-published-ink: #095663;
+  --status-published-border: #87ceda;
 
-  --status-unknown-bg: oklch(93.5% 0.008 255);
-  --status-unknown-ink: oklch(27% 0.018 255);
-  --status-unknown-border: oklch(82% 0.014 255);
+  --status-estimated-bg: #fef6df;
+  --status-estimated-ink: #704a00;
+  --status-estimated-border: #ecd084;
 
-  --color-pin-origin: oklch(44% 0.16 250);
-  --color-pin-verified: oklch(40% 0.13 154);
-  --color-pin-free: oklch(42% 0.13 195);
-  --color-pin-unknown: oklch(45% 0.02 255);
+  --status-unknown-bg: #f2ece0;
+  --status-unknown-ink: #343b46;
+  --status-unknown-border: #d0c6b2;
+
+  --color-pin-origin: #0d8a9e;
+  --color-pin-verified: #1b7f4b;
+  --color-pin-free: #0d8a9e;
+  --color-pin-unknown: #5b6370;
 
   /* Shared aliases */
   --bg-paper: var(--color-paper);
@@ -114,11 +122,13 @@
   --z-toast: 500;
   --z-tooltip: 600;
 
-  --radius-card: 14px;
-  --radius-control: 10px;
+  --radius-card: 12px;
+  --radius-control: 9px;
   --radius-pill: 999px;
   --rule-hair: 1px;
-  --shadow-card: 0 2px 10px oklch(14% 0.018 255 / 0.06);
-  --shadow-float: 0 14px 34px oklch(14% 0.018 255 / 0.16);
-  --tracking-display: -0.02em;
+  --shadow-card: 2px 2px 0 rgba(20, 24, 31, 0.08);
+  --shadow-poster: 3px 3px 0 #14181f;
+  --shadow-poster-sm: 2px 2px 0 #14181f;
+  --shadow-float: 4px 4px 0 rgba(20, 24, 31, 0.18);
+  --tracking-display: -0.015em;
 }

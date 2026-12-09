@@ -27,23 +27,23 @@ export default function Layout() {
         style={{
           backgroundColor: 'var(--color-glass)',
           backdropFilter: 'blur(10px)',
-          borderBottom: '1px solid var(--color-rule)',
+          borderBottom: '2px solid var(--color-ink)',
         }}
       >
         <div className="p2p-container flex h-14 items-center justify-between gap-2">
           <Link to="/" className="flex items-center gap-2 shrink-0">
             <svg
-              width="28"
-              height="28"
+              width="30"
+              height="30"
               viewBox="0 0 32 32"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="8" fill="var(--color-accent)" />
-              <rect x="10" y="9" width="4" height="14" rx="2" fill="var(--color-accent-ink)" />
-              <rect x="18" y="9" width="4" height="14" rx="2" fill="var(--color-accent-ink)" />
+              <rect x="1" y="1" width="30" height="30" rx="8" fill="#1B7F4B" stroke="#14181F" strokeWidth="2" />
+              <rect x="10" y="9" width="4" height="14" rx="1.5" fill="#FEF6DF" />
+              <rect x="18" y="9" width="4" height="14" rx="1.5" fill="#E59F12" />
             </svg>
-            <span className="brand-wordmark text-xl whitespace-nowrap">
+            <span className="brand-wordmark text-2xl whitespace-nowrap">
               {t.brandName}
             </span>
           </Link>

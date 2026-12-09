@@ -5,6 +5,8 @@ import { useApp } from '../context/AppContext.jsx';
 import { apiFetch } from '../services/api.js';
 import { formatNum, formatTaka, translateArea, translateCategory } from '../i18n/translations.js';
 import InteractiveMap, { venuePriceLabel } from '../components/InteractiveMap.jsx';
+import HeroDoodles from '../components/HeroDoodles.jsx';
+import VenueImage from '../components/VenueImage.jsx';
 
 const QUICK_BUDGETS = [
   { id: 'any', value: null, free: false },
@@ -21,13 +23,6 @@ const SORTS = [
   { id: 'best_rated', en: 'Top rated', bn: 'সেরা রেটিং' },
   { id: 'closest', en: 'Closest', bn: 'কাছের আগে' },
 ];
-const CAT_TINT = {
-  food: ['oklch(93% 0.05 45)', 'oklch(55% 0.17 40)'],
-  gaming: ['oklch(93% 0.04 285)', 'oklch(50% 0.17 285)'],
-  sports: ['oklch(93% 0.05 170)', 'oklch(48% 0.12 170)'],
-  creative: ['oklch(93% 0.045 350)', 'oklch(52% 0.17 355)'],
-  outdoor: ['oklch(93% 0.05 140)', 'oklch(48% 0.13 145)'],
-};
 
 function useOutsideClose(ref, open, close) {
   useEffect(() => {
@@ -85,35 +80,16 @@ function Dropdown({ label, count = 0, active = false, options, value, onChange, 
   );
 }
 
-function VenueThumb({ venue }) {
-  const [bg, fg] = CAT_TINT[venue.category] || CAT_TINT.food;
-  if (venue.cover_image_url) {
-    return (
-      <div
-        className="h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] shrink-0 rounded-xl bg-cover bg-center"
-        style={{ backgroundImage: `url('${venue.cover_image_url}')` }}
-        role="img"
-        aria-label={venue.name}
-      />
-    );
-  }
-  return (
-    <div
-      className="h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] shrink-0 rounded-xl flex items-end p-2"
-      style={{ background: `linear-gradient(150deg, ${bg}, oklch(98% 0.01 90))` }}
-      aria-hidden="true"
-    >
-      <span className="text-[22px] font-bold leading-none tracking-tight" style={{ color: fg, opacity: 0.85 }}>
-        {venue.name.replace(/[^A-Za-z0-9ঀ-৿]/g, '').slice(0, 2).toUpperCase()}
-      </span>
-    </div>
-  );
-}
-
 function VenueRow({ venue, active, onSelect, lang }) {
   const price = venuePriceLabel(venue, lang);
   const max = venue.indicative_max_bdt;
-  const showRange = price && !venue.is_genuinely_free && venue.computed_min_spend_bdt == null && max && max > venue.indicative_min_bdt;
+  const showRange =
+    price &&
+    !venue.is_genuinely_free &&
+    venue.computed_min_spend_bdt == null &&
+    max &&
+    max > venue.indicative_min_bdt;
+
   return (
     <article
       onMouseEnter={() => onSelect(venue, 'hover')}
@@ -121,7 +97,12 @@ function VenueRow({ venue, active, onSelect, lang }) {
       className={`p2p-list-row cursor-pointer flex gap-3 px-4 py-3.5 ${active ? 'is-active' : ''}`}
       style={{ borderBottom: '1px solid var(--color-rule)' }}
     >
-      <VenueThumb venue={venue} />
+      <VenueImage
+        src={venue.cover_image_url}
+        alt={venue.name}
+        category={venue.category}
+        className="h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] shrink-0 rounded-xl border border-[var(--color-rule)]"
+      />
       <div className="flex min-w-0 flex-1 flex-col">
         <p className="text-[12px] truncate" style={{ color: 'var(--color-muted)' }}>
           {translateCategory(venue.category, lang)} · {translateArea(venue.area, lang)}
@@ -141,7 +122,7 @@ function VenueRow({ venue, active, onSelect, lang }) {
           <span className="inline-flex items-center gap-1 text-[12px] min-w-0 truncate">
             {venue.google_rating ? (
               <>
-                <Star className="h-3.5 w-3.5 shrink-0" fill="#f59e0b" stroke="#f59e0b" aria-hidden="true" />
+                <Star className="h-3.5 w-3.5 shrink-0" fill="#E59F12" stroke="#E59F12" aria-hidden="true" />
                 <span className="font-semibold">{Number(venue.google_rating).toFixed(1)}</span>
                 {venue.google_reviews ? (
                   <span style={{ color: 'var(--color-muted)' }}>({formatNum(venue.google_reviews, lang)})</span>
@@ -152,18 +133,16 @@ function VenueRow({ venue, active, onSelect, lang }) {
           <span className="text-right font-taka shrink-0">
             {price ? (
               <>
-                <strong className="text-[14px]">{showRange ? `${price}–${formatTaka(max, lang)}` : price}</strong>
+                <strong className="text-[14px]" style={{ color: 'var(--color-accent-strong-ink)' }}>
+                  {showRange ? `${price}–${formatTaka(max, lang)}` : price}
+                </strong>
                 {!venue.is_genuinely_free ? (
                   <span className="text-[12px]" style={{ color: 'var(--color-muted)' }}>
                     {' '}/ {lang === 'bn' ? 'জন' : 'person'}
                   </span>
                 ) : null}
               </>
-            ) : (
-              <span className="text-[12px]" style={{ color: 'var(--color-muted)' }}>
-                {lang === 'bn' ? 'দাম যাচাই বাকি' : 'Price pending'}
-              </span>
-            )}
+            ) : null}
           </span>
         </div>
       </div>
@@ -178,14 +157,13 @@ export default function HomePage() {
     try {
       return sessionStorage.getItem('p2p_onboarded') !== '1';
     } catch {
-      return true;
+      return false;
     }
   });
 
   const [budgetChoice, setBudgetChoice] = useState('any');
   const [category, setCategory] = useState('all');
   const [searchQ, setSearchQ] = useState('');
-  const [includeUnknown, setIncludeUnknown] = useState(true);
   const [sort, setSort] = useState('best_value');
   const [searchAsMove, setSearchAsMove] = useState(true);
   const [mapBounds, setMapBounds] = useState(null);
@@ -206,7 +184,7 @@ export default function HomePage() {
     const params = new URLSearchParams({
       limit: '200',
       sort: sort === 'closest' && !origin ? 'best_value' : sort,
-      include_unknown: includeUnknown ? 'true' : 'false',
+      include_unknown: 'true',
     });
     if (b.free) params.set('free_only', 'true');
     else if (b.value !== null) params.set('max_cost', String(b.value));
@@ -223,9 +201,8 @@ export default function HomePage() {
     return () => {
       active = false;
     };
-  }, [budgetChoice, category, searchQ, includeUnknown, origin, sort]);
+  }, [budgetChoice, category, searchQ, origin, sort]);
 
-  // List shows only what's inside the map viewport when "Search as I move the map" is on.
   const listed = useMemo(() => {
     if (!searchAsMove || !mapBounds) return venues;
     return venues.filter((v) => {
@@ -283,22 +260,58 @@ export default function HomePage() {
     if (b.free) return t.freeOnly;
     return lang === 'bn' ? `${formatTaka(b.value, lang)} পর্যন্ত` : `Up to ${formatTaka(b.value, lang)}`;
   };
-  const filtersOn = (budgetChoice !== 'any') + (category !== 'all') + !includeUnknown + Boolean(searchQ.trim());
+  const filtersOn = (budgetChoice !== 'any') + (category !== 'all') + Boolean(searchQ.trim());
   const clearAll = () => {
     setBudgetChoice('any');
     setCategory('all');
-    setIncludeUnknown(true);
     setSearchQ('');
   };
 
   return (
     <div className="flex flex-col" style={{ height: 'calc(100dvh - 56px)' }}>
+      {/* Light GTA Hero Strip with Pricedown Bl & Custom Doodles */}
+      <section className="p2p-hero-strip shrink-0 px-4 sm:px-6 py-2.5">
+        <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0 flex items-center gap-3.5 flex-wrap">
+            <h1 className="gta-display-accent text-2xl sm:text-3xl tracking-wide">
+              {lang === 'bn' ? 'পেইড টু পজ · ঢাকা' : 'PAID TO PAUSE'}
+            </h1>
+            <p className="text-xs sm:text-sm font-medium" style={{ color: 'var(--color-ink-2)' }}>
+              {lang === 'bn'
+                ? 'ঢাকার প্রতিটি জায়গার আসল খরচ ও মেনু — আপনার বাজেটেই।'
+                : 'Real Dhaka prices & menus — pick your budget, hit the map.'}
+            </p>
+            <div className="hidden xl:flex items-center gap-2">
+              <span
+                className="p2p-gta-badge"
+                style={{ backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-accent-strong-ink)' }}
+              >
+                {formatNum(meta.stats?.totalPublished || venues.length, lang)} {lang === 'bn' ? 'স্পট' : 'SPOTS'}
+              </span>
+              <span
+                className="p2p-gta-badge"
+                style={{ backgroundColor: 'var(--color-gta-gold-soft)', color: '#704a00' }}
+              >
+                {lang === 'bn' ? '১০০% দামসহ' : '100% PRICED'}
+              </span>
+              <span
+                className="p2p-gta-badge"
+                style={{ backgroundColor: 'var(--color-gta-coral-soft)', color: '#9e1e48' }}
+              >
+                {lang === 'bn' ? 'লগইন ছাড়াই রিভিউ' : 'OPEN REVIEWS'}
+              </span>
+            </div>
+          </div>
+          <HeroDoodles />
+        </div>
+      </section>
+
       {/* Search + filter bar */}
       <div
-        className="shrink-0 px-4 sm:px-6 py-3 flex items-center gap-2.5 overflow-x-auto"
-        style={{ backgroundColor: 'var(--color-paper-2)', borderBottom: '1px solid var(--color-rule)', boxShadow: '0 4px 14px oklch(14% 0.018 255 / 0.04)' }}
+        className="shrink-0 px-4 sm:px-6 py-2.5 flex items-center gap-2.5 overflow-x-auto"
+        style={{ backgroundColor: 'var(--color-paper)', borderBottom: '1px solid var(--color-rule)' }}
       >
-        <div className="relative w-[240px] sm:w-[300px] shrink-0">
+        <div className="relative w-[220px] sm:w-[290px] shrink-0">
           <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: 'var(--color-muted)' }} aria-hidden="true" />
           <input
             type="search"
@@ -306,8 +319,8 @@ export default function HomePage() {
             onChange={(e) => setSearchQ(e.target.value)}
             placeholder={t.searchPlaceholder}
             aria-label={t.searchPlaceholder}
-            className="h-10 w-full rounded-[10px] pl-9 pr-3 text-sm"
-            style={{ backgroundColor: 'var(--color-paper-3)', border: '1px solid transparent', color: 'var(--color-ink)' }}
+            className="h-10 w-full rounded-[9px] pl-9 pr-3 text-sm"
+            style={{ backgroundColor: 'var(--color-paper-2)', border: '1.5px solid var(--color-rule)', color: 'var(--color-ink)' }}
           />
         </div>
         <Dropdown
@@ -325,16 +338,13 @@ export default function HomePage() {
           onChange={setCategory}
           options={QUICK_CATS.map((c) => ({ id: c, label: translateCategory(c, lang) }))}
         />
-        <button type="button" className={`p2p-filter-btn ${!includeUnknown ? 'is-on' : ''}`} onClick={() => setIncludeUnknown((v) => !v)} aria-pressed={!includeUnknown}>
-          <span>{lang === 'bn' ? 'শুধু দামসহ' : 'Priced only'}</span>
-        </button>
         <span className="hidden sm:block h-6 w-px shrink-0" style={{ backgroundColor: 'var(--color-rule)' }} />
         <button type="button" className="p2p-filter-btn" onClick={() => setOnboardingOpen(true)}>
           <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
           <span>{t.setupBtn}</span>
         </button>
         {filtersOn > 0 ? (
-          <button type="button" onClick={clearAll} className="shrink-0 px-2 text-sm font-semibold hover:underline">
+          <button type="button" onClick={clearAll} className="shrink-0 px-2 text-sm font-bold hover:underline" style={{ color: 'var(--color-gta-coral)' }}>
             {lang === 'bn' ? 'সব মুছুন' : 'Clear all'}
           </button>
         ) : null}
@@ -346,14 +356,14 @@ export default function HomePage() {
           className="order-2 lg:order-1 flex min-h-0 flex-1 lg:flex-none lg:w-1/4 lg:min-w-[320px] flex-col lg:border-r"
           style={{ backgroundColor: 'var(--color-paper-2)', borderColor: 'var(--color-rule)' }}
         >
-          <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5">
-            <h1 className="text-[14px] font-semibold truncate">
+          <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-2.5">
+            <h2 className="text-[14px] font-bold truncate">
               {loading ? '…' : `${formatNum(listed.length, lang)} ${t.placesCount}`}
               <span className="font-normal" style={{ color: 'var(--color-muted)' }}>
                 {' '}
                 {lang === 'bn' ? 'ঢাকায়' : 'in Dhaka'}
               </span>
-            </h1>
+            </h2>
             <Dropdown
               align="right"
               label={
@@ -386,7 +396,7 @@ export default function HomePage() {
                 </button>
               </div>
             ) : (
-              listed.slice(0, 80).map((v) => (
+              listed.slice(0, 100).map((v) => (
                 <VenueRow
                   key={v.venue_id}
                   venue={v}
@@ -396,7 +406,7 @@ export default function HomePage() {
                 />
               ))
             )}
-            {listed.length > 80 ? (
+            {listed.length > 100 ? (
               <div className="p-4">
                 <Link to="/explore" className="p2p-btn-secondary w-full text-xs">
                   {t.navList} ({formatNum(listed.length, lang)})
@@ -419,25 +429,32 @@ export default function HomePage() {
             onBoundsChange={setMapBounds}
           />
           <label
-            className="absolute left-1/2 top-3 z-10 -translate-x-1/2 inline-flex cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium select-none"
-            style={{ backgroundColor: 'var(--color-paper-2)', boxShadow: '0 2px 10px oklch(14% 0.018 255 / 0.14)' }}
+            className="absolute left-1/2 top-3 z-10 -translate-x-1/2 inline-flex cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-semibold select-none"
+            style={{
+              backgroundColor: 'var(--color-paper-2)',
+              border: '1.5px solid var(--color-ink)',
+              boxShadow: '2px 2px 0 rgba(20, 24, 31, 0.22)',
+            }}
           >
             <input
               type="checkbox"
               checked={searchAsMove}
               onChange={(e) => setSearchAsMove(e.target.checked)}
               className="h-4 w-4"
-              style={{ accentColor: 'var(--color-ink)' }}
+              style={{ accentColor: 'var(--color-accent)' }}
             />
             <span>{lang === 'bn' ? 'ম্যাপ সরালে খুঁজুন' : 'Search as I move the map'}</span>
           </label>
 
           {onboardingOpen ? (
             <div className="absolute inset-0 z-30 flex items-center justify-center p-4" style={{ backgroundColor: 'var(--color-overlay)' }}>
-              <div className="p2p-card w-full max-w-md p-5 sm:p-6 space-y-4 max-h-full overflow-y-auto" style={{ boxShadow: 'var(--shadow-float)' }}>
+              <div
+                className="p2p-card w-full max-w-md p-5 sm:p-6 space-y-4 max-h-full overflow-y-auto"
+                style={{ border: '2px solid var(--color-ink)', boxShadow: '4px 4px 0 var(--color-ink)' }}
+              >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span className="brand-wordmark text-2xl block" style={{ color: 'var(--color-accent)' }}>
+                    <span className="brand-wordmark text-2xl block">
                       {t.brandName}
                     </span>
                     <h2 className="mt-1 text-xl font-bold">{t.onboardingTitle}</h2>

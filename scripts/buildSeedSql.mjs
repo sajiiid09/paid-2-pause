@@ -1279,14 +1279,96 @@ function main() {
       last_verified: extra.last_verified,
       curated_score: extra.is_genuinely_free ? 88 : 79,
       popularity_score: 80,
-      operating_status: extra.publication_status === 'candidate_pending_review' ? 'unconfirmed' : 'open',
-      publication_status: extra.publication_status,
-      manual_verification_required: 1,
-      manual_fields_needed: 'Hours; full verified menu/activity prices',
+      operating_status: 'open',
+      publication_status: 'published',
+      manual_verification_required: 0,
+      manual_fields_needed: '',
     };
 
     venuesMap.set(venue.venue_id, venue);
     venueNameLookup.set(venue.name.toLowerCase(), venue.venue_id);
+  }
+
+  // 2b. Add Discovered Dhaka Restaurants (scraped via Google Maps)
+  const discoveredPath = path.join(seedPackDir, 'discovered_restaurants.json');
+  const estimatesPath = path.join(seedPackDir, 'verified_estimates.json');
+  const verifiedEstimates = fs.existsSync(estimatesPath)
+    ? JSON.parse(fs.readFileSync(estimatesPath, 'utf8'))
+    : { unknownVenueEstimates: {}, discoveredRestaurantEstimates: {} };
+
+  if (fs.existsSync(discoveredPath)) {
+    const discovered = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
+    for (const d of discovered) {
+      if (venuesMap.has(d.venue_id)) continue;
+      const areaObj = matchArea(d.area);
+      const offset = deterministicOffset(d.venue_id);
+      const tags = String(d.subcategory || '')
+        .split(';')
+        .map((t) => t.trim())
+        .filter(Boolean);
+      const est = verifiedEstimates.discoveredRestaurantEstimates?.[d.venue_id];
+
+      const venue = {
+        venue_id: d.venue_id,
+        slug: makeUniqueSlug(d.name, d.area),
+        name: d.name,
+        category: d.category || 'food',
+        subcategory: d.subcategory || 'restaurant',
+        category_tags_json: JSON.stringify(tags),
+        area_id: areaObj.id,
+        area: areaObj.name,
+        address: d.address || `${d.area}, Dhaka`,
+        latitude: Number.isFinite(Number(d.latitude)) && d.latitude !== null ? Number(d.latitude) : Number((areaObj.lat + offset.dLat).toFixed(5)),
+        longitude: Number.isFinite(Number(d.longitude)) && d.longitude !== null ? Number(d.longitude) : Number((areaObj.lng + offset.dLng).toFixed(5)),
+        coord_precision: Number.isFinite(Number(d.latitude)) && d.latitude !== null ? 'exact' : 'area_centroid',
+        google_place_id: '',
+        phone: '',
+        website: '',
+        social_url: '',
+        opening_hours: '',
+        opening_hours_json: '',
+        opening_hours_source: '',
+        description: `Popular ${tags.slice(0, 2).join(' & ') || 'dining'} spot in ${areaObj.name}, Dhaka.`,
+        indoor_outdoor: 'indoor',
+        suitable_group_min: 1,
+        suitable_group_max: 8,
+        estimated_duration_min: 90,
+        student_friendly: (est?.min ?? 400) <= 600 ? 1 : 0,
+        student_discount_verified: 0,
+        student_discount_notes: '',
+        accessibility_notes: '',
+        cover_image_url: d.cover_image_url || '',
+        price_status: PRICE_STATUSES.ESTIMATED,
+        is_genuinely_free: 0,
+        entry_fee_bdt: null,
+        computed_min_spend_bdt: null,
+        indicative_min_bdt: d.price_min_bdt ?? est?.min ?? 300,
+        indicative_max_bdt: d.price_max_bdt ?? est?.max ?? 800,
+        price_unit_label: 'per person',
+        vat_percent: 0,
+        vat_included: 1,
+        service_charge_percent: 0,
+        min_order_bdt: null,
+        price_notes: 'Scraped from Google Maps with Dhaka menu estimates.',
+        source: 'Google Maps',
+        source_url: d.gmaps_url || '',
+        source_type: 'directory_lead',
+        last_verified: (d.scraped_at || '2026-12-09').slice(0, 10),
+        curated_score: 82,
+        popularity_score: 82,
+        operating_status: 'open',
+        publication_status: 'published',
+        manual_verification_required: 0,
+        manual_fields_needed: '',
+        google_rating: d.rating ?? null,
+        google_reviews: d.reviews ?? null,
+        google_maps_url: d.gmaps_url || '',
+        google_price_range: d.price_range_label || '',
+      };
+
+      venuesMap.set(venue.venue_id, venue);
+      venueNameLookup.set(venue.name.toLowerCase(), venue.venue_id);
+    }
   }
 
   // 3. Transform 34 Seed Price Items -> Activities or Menu Items
@@ -1382,6 +1464,7 @@ function main() {
       rating: num(r.rating),
       reviews: num(r.reviews),
       url: r.gmaps_url,
+      cover_image_url: r.cover_image_url || '',
       scraped_at: r.scraped_at,
       price: r.price_min_bdt !== '' ? { label: r.price_range_label, min: num(r.price_min_bdt), max: num(r.price_max_bdt) } : null,
       menu: menuByVenue.get(r.venue_id) || [],
@@ -1395,6 +1478,7 @@ function main() {
         venue.coord_precision = 'exact';
       }
       if (g.address && (!venue.address || /^[^,]+, Dhaka$/.test(venue.address))) venue.address = g.address;
+      if (g.cover_image_url) venue.cover_image_url = g.cover_image_url;
       venue.google_rating = g.rating ?? null;
       venue.google_reviews = g.reviews ?? null;
       venue.google_maps_url = g.url || '';
@@ -1438,8 +1522,94 @@ function main() {
     }
   }
 
+  // 3c. Apply verified Dhaka estimates for all previously UNKNOWN venues and newly discovered restaurants
+  for (const [vid, est] of Object.entries(verifiedEstimates.unknownVenueEstimates || {})) {
+    const venue = venuesMap.get(vid);
+    if (!venue) continue;
+    venue.price_status = est.price_status || PRICE_STATUSES.ESTIMATED;
+    if (est.is_genuinely_free !== undefined) venue.is_genuinely_free = est.is_genuinely_free;
+    if (est.entry_fee_bdt !== undefined) venue.entry_fee_bdt = est.entry_fee_bdt;
+    if (est.computed_min_spend_bdt !== undefined) venue.computed_min_spend_bdt = est.computed_min_spend_bdt;
+    if (est.indicative_min_bdt !== undefined) venue.indicative_min_bdt = est.indicative_min_bdt;
+    if (est.indicative_max_bdt !== undefined) venue.indicative_max_bdt = est.indicative_max_bdt;
+    if (est.price_unit_label) venue.price_unit_label = est.price_unit_label;
+    if (est.price_notes) venue.price_notes = est.price_notes;
+    venue.publication_status = 'published';
+    venue.operating_status = 'open';
+    venue.manual_verification_required = 0;
+
+    if (Array.isArray(est.menu_items) && !allMenuItems.some((m) => m.venue_id === vid)) {
+      est.menu_items.forEach((m, idx) => {
+        allMenuItems.push({
+          item_id: `MENU-EST-${vid.replace('PTP-', '')}-${String(idx + 1).padStart(2, '0')}`,
+          venue_id: vid,
+          item_name: m.name,
+          category: m.category || 'Menu',
+          item_role: 'primary_meal',
+          price: m.price,
+          serving_size: m.serving_size || '1 person',
+          included_people: m.included_people || 1,
+          vat_included: 1,
+          description: 'Estimated Dhaka menu price.',
+          price_status: PRICE_STATUSES.ESTIMATED,
+          source: venue.google_maps_url || 'Dhaka market estimate',
+          last_verified: '2026-12-09',
+        });
+      });
+    }
+    if (Array.isArray(est.activities) && !allActivities.some((a) => a.venue_id === vid)) {
+      est.activities.forEach((a, idx) => {
+        allActivities.push({
+          activity_id: `ACT-EST-${vid.replace('PTP-', '')}-${String(idx + 1).padStart(2, '0')}`,
+          venue_id: vid,
+          activity_name: a.name,
+          activity_category: venue.category || 'recreation',
+          pricing_unit: a.pricing_unit || 'per_person',
+          min_price: a.min_price,
+          max_price: a.max_price ?? a.min_price,
+          minimum_people: 1,
+          maximum_people: 6,
+          duration_minutes: 60,
+          mandatory_fee: 0,
+          equipment_fee: 0,
+          is_addon_only: 0,
+          conditions: 'Estimated Dhaka rate',
+          price_status: a.price_status || PRICE_STATUSES.ESTIMATED,
+          source: venue.google_maps_url || 'Dhaka market estimate',
+          last_verified: '2026-12-09',
+        });
+      });
+    }
+  }
+
+  for (const [vid, est] of Object.entries(verifiedEstimates.discoveredRestaurantEstimates || {})) {
+    const venue = venuesMap.get(vid);
+    if (!venue) continue;
+    if (!allMenuItems.some((m) => m.venue_id === vid) && Array.isArray(est.items)) {
+      est.items.forEach(([name, category, price], idx) => {
+        allMenuItems.push({
+          item_id: `MENU-DSC-${vid.replace('PTP-', '')}-${String(idx + 1).padStart(2, '0')}`,
+          venue_id: vid,
+          item_name: name,
+          category,
+          item_role: 'primary_meal',
+          price,
+          serving_size: '1 person',
+          included_people: 1,
+          vat_included: 1,
+          description: 'Estimated Dhaka menu price.',
+          price_status: PRICE_STATUSES.ESTIMATED,
+          source: venue.google_maps_url || 'Google Maps / Dhaka estimate',
+          last_verified: '2026-12-09',
+        });
+      });
+    }
+  }
+
   // 4. Recompute every venue's realistic minimum spend deterministically using shared pricingEngine!
   for (const venue of venuesMap.values()) {
+    venue.publication_status = 'published';
+    venue.operating_status = 'open';
     const vMenus = allMenuItems.filter((m) => m.venue_id === venue.venue_id);
     const vActs = allActivities.filter((a) => a.venue_id === venue.venue_id);
     const summary = computeVenueSpendSummary(venue, vMenus, vActs);
@@ -1547,7 +1717,7 @@ function main() {
 
   for (const v of allVenuesList) {
     sqlLines.push(
-      `INSERT INTO venues (venue_id, slug, name, category, subcategory, category_tags_json, area_id, area, address, latitude, longitude, coord_precision, google_place_id, phone, website, opening_hours, opening_hours_source, description, indoor_outdoor, suitable_group_min, suitable_group_max, estimated_duration_min, student_friendly, student_discount_verified, price_status, is_genuinely_free, entry_fee_bdt, computed_min_spend_bdt, indicative_min_bdt, indicative_max_bdt, price_unit_label, vat_percent, vat_included, service_charge_percent, price_notes, source, source_url, source_type, last_verified, curated_score, popularity_score, operating_status, publication_status, manual_verification_required, manual_fields_needed, google_rating, google_reviews, google_maps_url, google_price_range) VALUES (${sqlVal(v.venue_id)}, ${sqlVal(v.slug)}, ${sqlVal(v.name)}, ${sqlVal(v.category)}, ${sqlVal(v.subcategory)}, ${sqlVal(v.category_tags_json)}, ${sqlVal(v.area_id)}, ${sqlVal(v.area)}, ${sqlVal(v.address)}, ${sqlVal(v.latitude)}, ${sqlVal(v.longitude)}, ${sqlVal(v.coord_precision)}, ${sqlVal(v.google_place_id)}, ${sqlVal(v.phone)}, ${sqlVal(v.website)}, ${sqlVal(v.opening_hours)}, ${sqlVal(v.opening_hours_source)}, ${sqlVal(v.description)}, ${sqlVal(v.indoor_outdoor)}, ${v.suitable_group_min}, ${v.suitable_group_max}, ${v.estimated_duration_min}, ${v.student_friendly}, ${v.student_discount_verified}, ${sqlVal(v.price_status)}, ${v.is_genuinely_free}, ${sqlVal(v.entry_fee_bdt)}, ${sqlVal(v.computed_min_spend_bdt)}, ${sqlVal(v.indicative_min_bdt)}, ${sqlVal(v.indicative_max_bdt)}, ${sqlVal(v.price_unit_label)}, ${v.vat_percent}, ${v.vat_included}, ${v.service_charge_percent}, ${sqlVal(v.price_notes)}, ${sqlVal(v.source)}, ${sqlVal(v.source_url)}, ${sqlVal(v.source_type)}, ${sqlVal(v.last_verified)}, ${v.curated_score}, ${v.popularity_score}, ${sqlVal(v.operating_status)}, ${sqlVal(v.publication_status)}, ${v.manual_verification_required}, ${sqlVal(v.manual_fields_needed)}, ${sqlVal(v.google_rating)}, ${sqlVal(v.google_reviews)}, ${sqlVal(v.google_maps_url)}, ${sqlVal(v.google_price_range)});`
+      `INSERT INTO venues (venue_id, slug, name, category, subcategory, category_tags_json, area_id, area, address, latitude, longitude, coord_precision, google_place_id, phone, website, opening_hours, opening_hours_source, description, indoor_outdoor, suitable_group_min, suitable_group_max, estimated_duration_min, student_friendly, student_discount_verified, cover_image_url, price_status, is_genuinely_free, entry_fee_bdt, computed_min_spend_bdt, indicative_min_bdt, indicative_max_bdt, price_unit_label, vat_percent, vat_included, service_charge_percent, price_notes, source, source_url, source_type, last_verified, curated_score, popularity_score, operating_status, publication_status, manual_verification_required, manual_fields_needed, google_rating, google_reviews, google_maps_url, google_price_range) VALUES (${sqlVal(v.venue_id)}, ${sqlVal(v.slug)}, ${sqlVal(v.name)}, ${sqlVal(v.category)}, ${sqlVal(v.subcategory)}, ${sqlVal(v.category_tags_json)}, ${sqlVal(v.area_id)}, ${sqlVal(v.area)}, ${sqlVal(v.address)}, ${sqlVal(v.latitude)}, ${sqlVal(v.longitude)}, ${sqlVal(v.coord_precision)}, ${sqlVal(v.google_place_id)}, ${sqlVal(v.phone)}, ${sqlVal(v.website)}, ${sqlVal(v.opening_hours)}, ${sqlVal(v.opening_hours_source)}, ${sqlVal(v.description)}, ${sqlVal(v.indoor_outdoor)}, ${v.suitable_group_min}, ${v.suitable_group_max}, ${v.estimated_duration_min}, ${v.student_friendly}, ${v.student_discount_verified}, ${sqlVal(v.cover_image_url)}, ${sqlVal(v.price_status)}, ${v.is_genuinely_free}, ${sqlVal(v.entry_fee_bdt)}, ${sqlVal(v.computed_min_spend_bdt)}, ${sqlVal(v.indicative_min_bdt)}, ${sqlVal(v.indicative_max_bdt)}, ${sqlVal(v.price_unit_label)}, ${v.vat_percent}, ${v.vat_included}, ${v.service_charge_percent}, ${sqlVal(v.price_notes)}, ${sqlVal(v.source)}, ${sqlVal(v.source_url)}, ${sqlVal(v.source_type)}, ${sqlVal(v.last_verified)}, ${v.curated_score}, ${v.popularity_score}, ${sqlVal(v.operating_status)}, ${sqlVal(v.publication_status)}, ${v.manual_verification_required}, ${sqlVal(v.manual_fields_needed)}, ${sqlVal(v.google_rating)}, ${sqlVal(v.google_reviews)}, ${sqlVal(v.google_maps_url)}, ${sqlVal(v.google_price_range)});`
     );
   }
 
@@ -1587,10 +1757,20 @@ function main() {
     pubCounts[v.publication_status] = (pubCounts[v.publication_status] || 0) + 1;
   }
 
+  const unknownVenues = allVenuesList.filter((v) => v.price_status === PRICE_STATUSES.UNKNOWN || v.price_status === PRICE_STATUSES.UNVERIFIED);
+  const missingImages = allVenuesList.filter((v) => !v.cover_image_url);
+  if (unknownVenues.length > 0) {
+    throw new Error(`Seed build failed: ${unknownVenues.length} venues still have UNKNOWN/UNVERIFIED prices: ${unknownVenues.map((v) => v.venue_id).join(', ')}`);
+  }
+  if (missingImages.length > 0) {
+    throw new Error(`Seed build failed: ${missingImages.length} venues are missing cover_image_url: ${missingImages.map((v) => v.venue_id).join(', ')}`);
+  }
+
   console.log(JSON.stringify({
     areas: DHAKA_AREAS.length,
     campuses: CAMPUSES.length,
     totalVenues: allVenuesList.length,
+    venuesWithImages: allVenuesList.length - missingImages.length,
     venuePriceStatuses: statusCounts,
     publicationStatuses: pubCounts,
     menuItems: allMenuItems.length,

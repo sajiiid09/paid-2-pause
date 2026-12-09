@@ -107,14 +107,14 @@ function buildMarkerEl(v, lang) {
 function popupHtml(v, lang, t) {
   const price = venuePriceLabel(v, lang);
   const img = v.cover_image_url
-    ? `<div class="p2p-pop-img" style="background-image:url('${esc(v.cover_image_url)}')"></div>`
+    ? `<img class="p2p-pop-img" src="${esc(v.cover_image_url)}" alt="${esc(v.name)}" referrerpolicy="no-referrer" loading="lazy" />`
     : '';
   const rating = v.google_rating
     ? `<div class="p2p-pop-rating"><span>★</span> ${esc(Number(v.google_rating).toFixed(1))}${v.google_reviews ? ` <em>(${esc(v.google_reviews)})</em>` : ''}</div>`
     : '';
   const priceRow = price
     ? `<div class="p2p-pop-price"><strong class="font-taka">${esc(price)}</strong>${v.is_genuinely_free ? '' : ` <span>/ ${lang === 'bn' ? 'জন' : 'person'}</span>`}</div>`
-    : `<div class="p2p-pop-price"><span>${lang === 'bn' ? 'দাম যাচাই হয়নি' : 'Price not verified yet'}</span></div>`;
+    : '';
   return `
     <a class="p2p-pop" href="/venues/${encodeURIComponent(v.slug)}">
       ${img}
