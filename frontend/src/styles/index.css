@@ -247,6 +247,9 @@
 
 
 /* ---------- Navbar (single header) ---------- */
+:root {
+  --p2p-header-h: 82px;
+}
 .p2p-navbar {
   background:
     radial-gradient(circle at 1.5px 1.5px, rgba(255, 46, 136, 0.13) 1.2px, transparent 1.6px) 0 0 / 9px 9px,
@@ -254,6 +257,17 @@
   backdrop-filter: blur(10px);
   border-bottom: 2px solid var(--color-ink);
   box-shadow: 0 3px 0 var(--color-sun);
+}
+.p2p-credit-bar {
+  background: var(--color-sun-soft);
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-ink-2);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+.p2p-credit-bar strong {
+  color: var(--color-ink);
+  font-weight: 700;
 }
 .p2p-logo { position: relative; text-decoration: none; }
 .p2p-logo:hover { text-decoration: none; }

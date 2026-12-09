@@ -5,6 +5,31 @@ import {
 } from '../../../shared/pricingEngine.js';
 import { PRICE_STATUSES } from '../../../shared/constants.js';
 
+const CAMPUS_CORRIDOR_AREAS = {
+  'brac-university': new Set([
+    'rampura',
+    'hatirjheel',
+    'badda',
+    'merul badda',
+    'aftabnagar',
+    'banasree',
+    'gulshan 1',
+    'gulshan 2',
+    'banani',
+  ]),
+  ewu: new Set([
+    'rampura',
+    'hatirjheel',
+    'badda',
+    'merul badda',
+    'aftabnagar',
+    'banasree',
+    'gulshan 1',
+    'gulshan 2',
+    'banani',
+  ]),
+};
+
 function safeParseJson(str, fallback) {
   if (!str) return fallback;
   try {
@@ -233,6 +258,7 @@ export async function queryPublicVenues(db, params = {}) {
   const { results } = await db.prepare(sql).bind(...bindings).all();
 
   let originCoords = null;
+  let campusAllowedAreas = null;
   if (params.campus) {
     const campusRow = await db
       .prepare('SELECT * FROM campuses WHERE slug = ? OR campus_id = ?')
@@ -241,6 +267,7 @@ export async function queryPublicVenues(db, params = {}) {
     if (campusRow) {
       originCoords = { lat: campusRow.latitude, lng: campusRow.longitude };
       if (!params.radius_km) params.radius_km = campusRow.default_radius_km;
+      campusAllowedAreas = CAMPUS_CORRIDOR_AREAS[campusRow.slug] || null;
     }
   } else if (
     params.lat !== undefined &&
@@ -269,6 +296,10 @@ export async function queryPublicVenues(db, params = {}) {
     items = items.filter((v) =>
       v.effective_budget_bdt !== null ? v.effective_budget_bdt <= maxCost : includeUnknown
     );
+  }
+
+  if (campusAllowedAreas) {
+    items = items.filter((v) => campusAllowedAreas.has(String(v.area || '').trim().toLowerCase()));
   }
 
   if (params.radius_km !== undefined && params.radius_km !== '' && originCoords) {

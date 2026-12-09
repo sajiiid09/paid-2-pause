@@ -23,6 +23,14 @@ export default function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="p2p-navbar sticky top-0 z-30">
+        <div className="p2p-credit-bar">
+          <div className="p2p-container flex min-h-[26px] items-center justify-end py-1 text-right">
+            <p className="m-0">
+              <span>{t.creditPrefix}</span>{' '}
+              <strong>{t.creditName}</strong>
+            </p>
+          </div>
+        </div>
         <div className="p2p-container relative flex h-14 items-center justify-between gap-2">
           <Link to="/" className="p2p-logo group flex items-center gap-2 shrink-0" aria-label={t.brandName}>
             <span className="p2p-logo-splash" aria-hidden="true" />

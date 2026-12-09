@@ -334,7 +334,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex flex-col" style={{ height: 'calc(100dvh - 56px)' }}>
+    <div className="flex flex-col" style={{ height: 'calc(100dvh - var(--p2p-header-h, 82px))' }}>
       {/* Search + filter bar */}
       <div
         className="shrink-0 px-4 sm:px-6 py-3 flex items-center gap-2.5 overflow-x-auto"
