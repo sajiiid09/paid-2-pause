@@ -172,7 +172,7 @@ function PreviewCard({ venue, lang, onClose }) {
         />
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1 text-[12px] font-semibold truncate" style={{ color: 'var(--color-muted)' }}>
-            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full p-[3px]" style={{ backgroundColor: CATEGORY_META[categoryKey(venue)].color }} aria-hidden="true">
+            <span className="p2p-ico-fit inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full p-[3px]" style={{ backgroundColor: CATEGORY_META[categoryKey(venue)].color }} aria-hidden="true">
               <CatIcon k={categoryKey(venue)} />
             </span>
             {translateCategory(venue.category, lang)} · {translateArea(venue.area, lang)}
@@ -469,18 +469,15 @@ export default function HomePage() {
                   className="p2p-map-chip-ico"
                   style={c === 'all' ? undefined : { backgroundColor: CATEGORY_META[c].color }}
                 >
-                  {c === 'all' ? (
-                    <Star className="h-3 w-3" fill="#FFD23F" stroke="#14181F" strokeWidth={2} aria-hidden="true" />
-                  ) : (
-                    <CatIcon k={c} />
-                  )}
+                  <CatIcon k={c === 'all' ? 'star' : c} fill={c === 'all' ? '#e0a800' : '#fff'} />
                 </span>
                 {c === 'all' ? (lang === 'bn' ? 'সব' : 'All') : translateCategory(c, lang)}
               </button>
             ))}
           </div>
 
-          <label className={`p2p-float absolute left-3 bottom-8 ${selectedVenue ? 'hidden' : ''} z-10 inline-flex cursor-pointer items-center gap-2 px-3 py-1.5 text-[12.5px] font-bold select-none`}>
+          {!selectedVenue ? (
+          <label className={`p2p-float absolute left-3 bottom-8 z-10 inline-flex cursor-pointer items-center gap-2 px-3 py-1.5 text-[12.5px] font-bold select-none`}>
             <input
               type="checkbox"
               checked={searchAsMove}
@@ -490,6 +487,7 @@ export default function HomePage() {
             <span className="p2p-switch" aria-hidden="true" />
             <span>{lang === 'bn' ? 'ম্যাপ সরালে খুঁজুন' : 'Search as I move'}</span>
           </label>
+          ) : null}
 
           {selectedVenue ? <PreviewCard venue={selectedVenue} lang={lang} onClose={() => setSelectedVenueId(null)} /> : null}
 

@@ -319,7 +319,8 @@
 .p2p-map-chip:hover { transform: translateY(-1px) rotate(-1deg); background: var(--color-sun); }
 .p2p-map-chip.is-active { background: var(--color-pop-deep); color: #fffdf9; transform: rotate(-2deg); }
 .p2p-map-chip-ico { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 999px; background: #fffdf9; border: 1.5px solid var(--color-ink); }
-.p2p-map-chip-ico svg { width: 13px; height: 13px; }
+.p2p-map-chip-ico svg { width: 14px; height: 14px; }
+.p2p-ico-fit svg { display: block; width: 100%; height: 100%; }
 
 .p2p-float {
   background: #fffdf9; border: 1.5px solid var(--color-ink); border-radius: 999px;
@@ -361,7 +362,7 @@
   border: 2.5px solid #fffdf9;
   box-shadow: 0 0 0 1.5px var(--color-ink), 2px 3px 0 1.5px rgba(20, 24, 31, 0.85);
 }
-.p2p-mk-badge svg { width: 19px; height: 19px; }
+.p2p-mk-badge svg { width: 20px; height: 20px; filter: drop-shadow(0 1px 0 rgba(20, 24, 31, 0.28)); }
 .p2p-mk-tag {
   position: absolute; z-index: 1; left: 29px; top: 7px; padding: 3px 8px 3px 10px;
   border-radius: 0 999px 999px 0; background: #fffdf9; color: var(--color-ink);
@@ -470,7 +471,7 @@
   position: absolute; left: -4px; bottom: -5px; display: flex; width: 26px; height: 26px; align-items: center; justify-content: center;
   border-radius: 999px; border: 2px solid #fffdf9; box-shadow: 0 0 0 1.5px var(--color-ink);
 }
-.p2p-row-cat svg { width: 14px; height: 14px; }
+.p2p-row-cat svg { width: 15px; height: 15px; }
 
 .p2p-switch { position: relative; width: 34px; height: 20px; border-radius: 999px; background: #d6cfbf; border: 1.5px solid var(--color-ink); transition: background-color var(--dur-micro); flex-shrink: 0; }
 .p2p-switch::after { content: ""; position: absolute; top: 1.5px; left: 2px; width: 14px; height: 14px; border-radius: 999px; background: #fffdf9; border: 1.5px solid var(--color-ink); transition: transform var(--dur-short) var(--ease-out); }
