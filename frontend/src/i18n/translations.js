@@ -126,7 +126,7 @@ export function translatePriceHeadline(venue, lang = 'en') {
 
 export const UI_STRINGS = {
   en: {
-    brandName: 'Paid to Pause',
+    brandName: 'Paid 2 Pause',
     navMap: 'Map',
     navList: 'Browse',
     navCalc: 'Split Bill',
