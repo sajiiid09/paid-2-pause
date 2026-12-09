@@ -10,8 +10,9 @@ import {
   haversineKm,
 } from '../../../shared/pricingEngine.js';
 import { errorResponse, jsonResponse, readJsonBody } from '../utils/http.js';
-import { getVenueDetail, queryPublicVenues } from '../services/venueService.js';
+import { createVenueReview, getVenueDetail, queryPublicVenues } from '../services/venueService.js';
 import { CURATED_COLLECTIONS } from '../services/seoService.js';
+import { checkRateLimit, getClientIp } from '../middleware/rateLimit.js';
 
 export async function handlePublicRoutes(request, env, pathname, searchParams) {
   const method = request.method.toUpperCase();
@@ -62,6 +63,41 @@ export async function handlePublicRoutes(request, env, pathname, searchParams) {
     const params = Object.fromEntries(searchParams.entries());
     const result = await queryPublicVenues(env.DB, params);
     return jsonResponse({ ok: true, ...result }, 200, {}, request, env);
+  }
+
+  // POST /api/public/venues/:slug/reviews (No-login community spend & review submission)
+  if (pathname.startsWith('/api/public/venues/') && pathname.endsWith('/reviews') && method === 'POST') {
+    const slug = decodeURIComponent(
+      pathname.slice('/api/public/venues/'.length, -'/reviews'.length)
+    );
+    const ip = getClientIp(request);
+    const limit = await checkRateLimit(env.DB, 'public_review', ip, 15, 600);
+    if (!limit.allowed) {
+      return errorResponse(
+        `Too many submissions. Please try again in ${limit.retryAfterSec}s.`,
+        429,
+        null,
+        request,
+        env
+      );
+    }
+
+    try {
+      const body = await readJsonBody(request);
+      const result = await createVenueReview(env.DB, slug, body);
+      if (result.error) {
+        return errorResponse(result.error, result.status || 400, null, request, env);
+      }
+      return jsonResponse(
+        { ok: true, review: result.review, community_spend: result.community_spend },
+        201,
+        {},
+        request,
+        env
+      );
+    } catch (err) {
+      return errorResponse(err.message || 'Invalid review submission', 400, null, request, env);
+    }
   }
 
   // GET /api/public/venues/:slug

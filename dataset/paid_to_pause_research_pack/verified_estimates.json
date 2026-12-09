@@ -1,0 +1,282 @@
+{
+  "unknownVenueEstimates": {
+    "PTP-016": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 300,
+      "indicative_max_bdt": 750,
+      "price_unit_label": "per person",
+      "price_notes": "Estimated Dhaka fast-food & grill meal spend (burgers/platters ৳300–৳750).",
+      "menu_items": [
+        { "name": "Crispy Chicken Burger", "category": "Burger", "price": 320, "serving_size": "1 person" },
+        { "name": "BBQ Chicken Rice Platter", "category": "Platter", "price": 450, "serving_size": "1 person" },
+        { "name": "Loaded Fries & Wings Combo", "category": "Combo", "price": 520, "serving_size": "2 persons", "included_people": 2 }
+      ]
+    },
+    "PTP-035": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 350,
+      "indicative_max_bdt": 900,
+      "price_unit_label": "per person",
+      "price_notes": "Typical Gulshan cafe visit: hot chocolate / espresso + pastry or chocolate.",
+      "menu_items": [
+        { "name": "Butlers Hot Chocolate", "category": "Coffee & Cocoa", "price": 420, "serving_size": "1 person" },
+        { "name": "Cappuccino / Cafe Latte", "category": "Coffee & Cocoa", "price": 360, "serving_size": "1 person" },
+        { "name": "Chocolate Fudge Cake Slice", "category": "Dessert", "price": 450, "serving_size": "1 person" }
+      ]
+    },
+    "PTP-046": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 950,
+      "indicative_max_bdt": 1450,
+      "price_unit_label": "per person",
+      "price_notes": "Estimated Banani multi-cuisine lunch/dinner buffet range.",
+      "menu_items": [
+        { "name": "Lunch Buffet (Estimated)", "category": "Buffet", "price": 999, "serving_size": "1 person" },
+        { "name": "Dinner Buffet (Estimated)", "category": "Buffet", "price": 1399, "serving_size": "1 person" }
+      ]
+    },
+    "PTP-049": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 350,
+      "indicative_max_bdt": 950,
+      "price_unit_label": "per person",
+      "price_notes": "Popular Banani coffee & continental cafe; coffee from ~৳280, mains ~৳550–৳950.",
+      "menu_items": [
+        { "name": "Iced Caramel Latte", "category": "Coffee", "price": 350, "serving_size": "1 person" },
+        { "name": "Creamy Alfredo Pasta", "category": "Mains", "price": 620, "serving_size": "1 person" },
+        { "name": "Grilled Chicken Sandwich", "category": "Light Meal", "price": 480, "serving_size": "1 person" }
+      ]
+    },
+    "PTP-056": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 500,
+      "indicative_max_bdt": 1200,
+      "price_unit_label": "per person",
+      "price_notes": "Estimated Banani dine-in multi-cuisine meal per person.",
+      "menu_items": [
+        { "name": "Chef's Set Lunch Platter", "category": "Set Menu", "price": 520, "serving_size": "1 person" },
+        { "name": "Grilled Chicken Steak", "category": "Mains", "price": 850, "serving_size": "1 person" }
+      ]
+    },
+    "PTP-067": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 300,
+      "indicative_max_bdt": 800,
+      "price_unit_label": "per hour / session",
+      "price_notes": "Bashundhara Block C recreation hub: PS5, billiards, table tennis, and cafe.",
+      "activities": [
+        { "name": "PS5 Console Gaming (1 hour)", "pricing_unit": "per_hour", "min_price": 300, "max_price": 450 },
+        { "name": "Billiards / Pool Table (1 hour)", "pricing_unit": "per_hour", "min_price": 400, "max_price": 600 },
+        { "name": "Table Tennis Session (1 hour)", "pricing_unit": "per_hour", "min_price": 300, "max_price": 400 }
+      ]
+    },
+    "PTP-070": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 450,
+      "indicative_max_bdt": 900,
+      "price_unit_label": "per session",
+      "price_notes": "Trampoline & indoor jump park at Madani Avenue / Courtside.",
+      "activities": [
+        { "name": "Trampoline Jump Session (30 min)", "pricing_unit": "per_session", "min_price": 450, "max_price": 550 },
+        { "name": "Trampoline Jump Session (60 min)", "pricing_unit": "per_session", "min_price": 750, "max_price": 900 }
+      ]
+    },
+    "PTP-075": {
+      "price_status": "ESTIMATED",
+      "entry_fee_bdt": 100,
+      "indicative_min_bdt": 200,
+      "indicative_max_bdt": 600,
+      "price_unit_label": "per person",
+      "price_notes": "Family amusement park in Satarkul: entry + individual ride tickets.",
+      "activities": [
+        { "name": "Park Entry + 2 Rides Estimate", "pricing_unit": "per_person", "min_price": 200, "max_price": 450 },
+        { "name": "All-Rides Family Package (Est.)", "pricing_unit": "per_person", "min_price": 500, "max_price": 600 }
+      ]
+    },
+    "PTP-086": {
+      "price_status": "ESTIMATED",
+      "entry_fee_bdt": 0,
+      "indicative_min_bdt": 250,
+      "indicative_max_bdt": 800,
+      "price_unit_label": "free entry · food court spend",
+      "price_notes": "Free mall entry; typical Level 8 food court meal or coffee hangout is ৳250–৳800.",
+      "activities": [
+        { "name": "Mall Hangout & Food Court Meal (Est.)", "pricing_unit": "per_person", "min_price": 250, "max_price": 600 }
+      ]
+    },
+    "PTP-087": {
+      "price_status": "ESTIMATED",
+      "entry_fee_bdt": 0,
+      "indicative_min_bdt": 250,
+      "indicative_max_bdt": 900,
+      "price_unit_label": "free entry · food court spend",
+      "price_notes": "Free mall entry; Level 5 food court & hangout spend typically ৳250–৳900.",
+      "activities": [
+        { "name": "Mall Hangout & Food Court Meal (Est.)", "pricing_unit": "per_person", "min_price": 250, "max_price": 650 }
+      ]
+    },
+    "PTP-088": {
+      "price_status": "ESTIMATED",
+      "entry_fee_bdt": 0,
+      "indicative_min_bdt": 300,
+      "indicative_max_bdt": 900,
+      "price_unit_label": "free entry · cafe/snack spend",
+      "price_notes": "Free mall entry in Gulshan 2; typical cafe or quick bite spend is ৳300–৳900.",
+      "activities": [
+        { "name": "Window Shopping & Cafe Stop (Est.)", "pricing_unit": "per_person", "min_price": 300, "max_price": 700 }
+      ]
+    },
+    "PTP-089": {
+      "price_status": "ESTIMATED",
+      "entry_fee_bdt": 0,
+      "indicative_min_bdt": 250,
+      "indicative_max_bdt": 800,
+      "price_unit_label": "free entry · lakeside food court",
+      "price_notes": "Free mall entry by Hatirjheel; food court & lakeside snacks ৳250–৳800.",
+      "activities": [
+        { "name": "Lakeside Mall Hangout & Snacks (Est.)", "pricing_unit": "per_person", "min_price": 250, "max_price": 600 }
+      ]
+    },
+    "PTP-090": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 400,
+      "indicative_max_bdt": 1000,
+      "price_unit_label": "per movie ticket",
+      "price_notes": "Star Cineplex SKS Tower Mohakhali: Regular 2D/3D ~৳400–৳600, VIP ~৳900–৳1,000.",
+      "activities": [
+        { "name": "Regular 2D Movie Ticket", "pricing_unit": "per_person", "min_price": 400, "max_price": 500 },
+        { "name": "Premium / VIP Seat Ticket", "pricing_unit": "per_person", "min_price": 750, "max_price": 1000 }
+      ]
+    },
+    "PTP-091": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 400,
+      "indicative_max_bdt": 1000,
+      "price_unit_label": "per movie ticket",
+      "price_notes": "Star Cineplex Bashundhara City: Regular 2D/3D ~৳400–৳600, VIP ~৳850–৳1,000.",
+      "activities": [
+        { "name": "Regular 2D Movie Ticket", "pricing_unit": "per_person", "min_price": 400, "max_price": 500 },
+        { "name": "Premium / 3D Seat Ticket", "pricing_unit": "per_person", "min_price": 600, "max_price": 950 }
+      ]
+    },
+    "PTP-092": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 400,
+      "indicative_max_bdt": 850,
+      "price_unit_label": "per movie ticket",
+      "price_notes": "Star Cineplex Shimanto Shambhar Dhanmondi: Regular 2D ~৳400–৳550, Premium ~৳700–৳850.",
+      "activities": [
+        { "name": "Regular 2D Movie Ticket", "pricing_unit": "per_person", "min_price": 400, "max_price": 550 },
+        { "name": "Premium Seat Ticket", "pricing_unit": "per_person", "min_price": 700, "max_price": 850 }
+      ]
+    },
+    "PTP-098": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 500,
+      "indicative_max_bdt": 1000,
+      "price_unit_label": "per session",
+      "price_notes": "Indoor play & activity arena in Gulshan 1; hourly play passes ~৳500–৳1,000.",
+      "activities": [
+        { "name": "Indoor Play Pass (1 hour)", "pricing_unit": "per_hour", "min_price": 500, "max_price": 800 }
+      ]
+    },
+    "PTP-099": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 150,
+      "indicative_max_bdt": 450,
+      "price_unit_label": "per hour",
+      "price_notes": "PC & console gaming cafe in Mirpur/Pallabi; hourly stations ~৳150–৳350.",
+      "activities": [
+        { "name": "PC Gaming Station (1 hour)", "pricing_unit": "per_hour", "min_price": 150, "max_price": 250 },
+        { "name": "PS5 Console Session (1 hour)", "pricing_unit": "per_hour", "min_price": 250, "max_price": 400 }
+      ]
+    },
+    "PTP-102": {
+      "price_status": "FREE",
+      "is_genuinely_free": 1,
+      "entry_fee_bdt": 0,
+      "computed_min_spend_bdt": 0,
+      "indicative_min_bdt": 0,
+      "indicative_max_bdt": 200,
+      "price_unit_label": "free grounds · optional theatre tickets",
+      "price_notes": "Public cultural complex & art gallery entry is free; stage theatre tickets are optional (৳100–৳300).",
+      "activities": [
+        { "name": "Gallery & Cultural Complex Visit", "pricing_unit": "free", "min_price": 0, "max_price": 0, "price_status": "FREE" }
+      ]
+    },
+    "PTP-116": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 200,
+      "indicative_max_bdt": 500,
+      "price_unit_label": "per hour",
+      "price_notes": "Console & board gaming hangout near Merul Badda / BRACU (~৳200–৳450/hr).",
+      "activities": [
+        { "name": "PS5 / Console Gaming (1 hour)", "pricing_unit": "per_hour", "min_price": 250, "max_price": 400 },
+        { "name": "Board Games Session", "pricing_unit": "per_hour", "min_price": 200, "max_price": 300 }
+      ]
+    },
+    "PTP-117": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 200,
+      "indicative_max_bdt": 500,
+      "price_unit_label": "per hour",
+      "price_notes": "Student-friendly gaming lounge in Bashundhara R/A (~৳200–৳450/hr).",
+      "activities": [
+        { "name": "PC / Console Gaming (1 hour)", "pricing_unit": "per_hour", "min_price": 200, "max_price": 400 }
+      ]
+    },
+    "PTP-118": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 200,
+      "indicative_max_bdt": 500,
+      "price_unit_label": "per hour",
+      "price_notes": "Dhanmondi console & multiplayer gaming lounge (~৳200–৳450/hr).",
+      "activities": [
+        { "name": "Console Gaming (1 hour)", "pricing_unit": "per_hour", "min_price": 200, "max_price": 400 }
+      ]
+    },
+    "PTP-119": {
+      "price_status": "ESTIMATED",
+      "indicative_min_bdt": 250,
+      "indicative_max_bdt": 600,
+      "price_unit_label": "per hour",
+      "price_notes": "Mirpur billiards & console gaming zone (~৳250–৳500/hr).",
+      "activities": [
+        { "name": "Billiards Table (1 hour)", "pricing_unit": "per_hour", "min_price": 300, "max_price": 500 },
+        { "name": "Console Gaming (1 hour)", "pricing_unit": "per_hour", "min_price": 250, "max_price": 350 }
+      ]
+    }
+  },
+  "discoveredRestaurantEstimates": {
+    "PTP-126": { "min": 350, "max": 850, "items": [["Voltage Iced Coffee", "Coffee", 420], ["Classic Cappuccino", "Coffee", 350], ["Chicken Panini", "Light Meal", 550]] },
+    "PTP-127": { "min": 320, "max": 800, "items": [["Signature Cold Brew", "Coffee", 340], ["Spanish Latte", "Coffee", 380], ["Croissant & Cheesecake", "Dessert", 460]] },
+    "PTP-128": { "min": 1800, "max": 3500, "items": [["Salmon Sashimi Set", "Sushi", 1850], ["Chicken Teriyaki Bento", "Mains", 1950], ["Spicy Tuna Roll", "Sushi", 1450]] },
+    "PTP-129": { "min": 350, "max": 750, "items": [["Grilled Chicken Wrap", "Wraps", 380], ["Peyala Power Bowl", "Bowls", 520], ["Iced Lemon Tea", "Drinks", 220]] },
+    "PTP-130": { "min": 550, "max": 1200, "items": [["Butter Chicken & Garlic Naan", "Mains", 680], ["Chicken Reshmi Kebab", "Kebab", 590], ["Mutton Rogan Josh", "Mains", 890]] },
+    "PTP-131": { "min": 900, "max": 2200, "items": [["Tonkotsu Ramen Bowl", "Ramen", 950], ["Dragon Maki Roll", "Sushi", 1150], ["Chicken Katsu Curry", "Mains", 890]] },
+    "PTP-132": { "min": 320, "max": 700, "items": [["Madame Lucy Burger", "Burger", 360], ["Smoky BBQ Beef Burger", "Burger", 390], ["Madchef Wings (6 pcs)", "Sides", 340]] },
+    "PTP-133": { "min": 650, "max": 1400, "items": [["Quarter Peri-Peri Chicken + 1 Side", "Grill", 695], ["Espetada Carnival", "Grill", 1250], ["Peri-Peri Chicken Burger", "Burger", 650]] },
+    "PTP-134": { "min": 299, "max": 750, "items": [["Basmati Kacchi (Half)", "Kacchi", 299], ["Basmati Kacchi + Borhani + Firni", "Platter", 450], ["Morog Polao", "Polao", 290]] },
+    "PTP-135": { "min": 320, "max": 800, "items": [["Kacchi Biryani (1:1)", "Kacchi", 330], ["Kacchi + Chicken Roast + Borhani", "Platter", 499], ["Beef Tehari", "Rice", 280]] },
+    "PTP-136": { "min": 450, "max": 1100, "items": [["All-Day Breakfast Platter", "Brunch", 650], ["Creamy Mushroom Pasta", "Pasta", 580], ["Iced Americano", "Coffee", 290]] },
+    "PTP-137": { "min": 350, "max": 850, "items": [["Meaty Cheese Pizza (9 inch)", "Pizza", 495], ["Baked Beef Pasta", "Pasta", 420], ["Garlic Cheese Bread", "Sides", 260]] },
+    "PTP-138": { "min": 350, "max": 800, "items": [["Bhorta & Steamed Rice Platter", "Bangladeshi", 380], ["Kala Bhuna & Polao", "Bangladeshi", 520], ["Shorshe Ilish", "Bangladeshi", 650]] },
+    "PTP-139": { "min": 320, "max": 700, "items": [["The Hawk Burger", "Burger", 350], ["Naga Blast Burger", "Burger", 370], ["Cheesy Fries Platter", "Sides", 290]] },
+    "PTP-140": { "min": 250, "max": 600, "items": [["2 Pc Crispy Chicken + Rice Meal", "Combo", 320], ["Spicy Chicken Burger Meal", "Combo", 360], ["Crispy Strips Box", "Snacks", 280]] },
+    "PTP-141": { "min": 320, "max": 800, "items": [["Kacchi Biryani (1:1)", "Kacchi", 330], ["Kacchi + Jali Kabab Combo", "Platter", 440], ["Shahi Firni", "Dessert", 90]] },
+    "PTP-142": { "min": 280, "max": 700, "items": [["Iced Caramel Macchiato", "Coffee", 340], ["Espresso / Americano", "Coffee", 260], ["Classic Cinnamon Roll", "Bakery", 280]] },
+    "PTP-143": { "min": 240, "max": 450, "items": [["Signature Mutton Biriyani (Half)", "Biriyani", 240], ["Signature Mutton Biriyani (Full)", "Biriyani", 450], ["Borhani Glass", "Drinks", 60]] },
+    "PTP-144": { "min": 250, "max": 500, "items": [["Shahi Morog Polao", "Polao", 270], ["Mutton Kacchi Biryani", "Biriyani", 340], ["Borhani", "Drinks", 60]] },
+    "PTP-145": { "min": 250, "max": 600, "items": [["Chicken Tikka + Butter Naan", "Kebab", 290], ["Mutton Leg Roast", "Mains", 480], ["Kacchi Biryani", "Biriyani", 320]] },
+    "PTP-146": { "min": 300, "max": 700, "items": [["Deshi Bhorta & Rice Meal", "Bangladeshi", 320], ["Beef Kala Bhuna", "Bangladeshi", 450], ["Rupchanda Fry", "Bangladeshi", 490]] },
+    "PTP-147": { "min": 320, "max": 750, "items": [["Fakruddin Mutton Kacchi (1:1)", "Kacchi", 360], ["Chicken Roast & Polao", "Polao", 340], ["Borhani & Jorda", "Sides", 140]] },
+    "PTP-148": { "min": 280, "max": 650, "items": [["BBQ Chicken Rice Platter", "Platter", 320], ["Double Patty Cheese Burger", "Burger", 290], ["Cold Coffee", "Drinks", 190]] },
+    "PTP-149": { "min": 300, "max": 750, "items": [["Tandoori Chicken Platter", "Kebab", 350], ["Beef Shik Kabab & Naan", "Kebab", 340], ["Special Mixed Platter", "Platter", 590]] },
+    "PTP-150": { "min": 250, "max": 750, "items": [["BBQ Chicken Burger", "Burger", 249], ["Meaty Onion Pizza (Medium)", "Pizza", 479], ["Set Menu Platter", "Set Menu", 319]] },
+    "PTP-151": { "min": 320, "max": 800, "items": [["Kacchi Biryani (1:1)", "Kacchi", 330], ["Kacchi + Roast + Borhani", "Platter", 499], ["Beef Tehari", "Rice", 280]] },
+    "PTP-152": { "min": 240, "max": 550, "items": [["Brown Sugar Boba Milk Tea", "Boba", 260], ["Matcha Latte with Pearls", "Boba", 310], ["Taro Milk Tea", "Boba", 270]] },
+    "PTP-153": { "min": 280, "max": 650, "items": [["Beef Cheese Delight Burger", "Burger", 320], ["Chicken Supreme Burger", "Burger", 290], ["Cheesy Wedges", "Sides", 210]] },
+    "PTP-154": { "min": 350, "max": 800, "items": [["Super Herfy Beef Combo", "Burger", 440], ["Crispy Chicken Fillet Meal", "Burger", 390], ["Chicken Tortilla Wrap", "Wraps", 350]] },
+    "PTP-155": { "min": 400, "max": 950, "items": [["Chocolate Indulgence Cake Slice", "Cake", 440], ["Tom Yum Noodle Soup", "Mains", 680], ["Iced Cappuccino", "Coffee", 340]] }
+  }
+}

@@ -176,14 +176,6 @@ export default function ExplorePage() {
           </div>
 
           <div className="flex items-center gap-3 text-xs">
-            <label className="inline-flex items-center gap-1.5 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={filters.include_unknown}
-                onChange={(e) => updateFilter('include_unknown', e.target.checked)}
-              />
-              <span>{t.includeUnverified}</span>
-            </label>
             <button
               type="button"
               onClick={() => setSearchParams(new URLSearchParams())}
@@ -197,7 +189,7 @@ export default function ExplorePage() {
       </div>
 
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-bold">
+        <h1 className="gta-display text-2xl sm:text-3xl tracking-wide">
           {loading ? '...' : `${formatNum(total, lang)} ${t.placesCount}`}
         </h1>
       </div>

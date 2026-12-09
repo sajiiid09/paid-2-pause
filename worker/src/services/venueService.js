@@ -352,12 +352,17 @@ export async function getVenueDetail(db, slugOrId, originCoords = null) {
 
   if (!row) return null;
 
-  const [menuRes, actRes, offerRes, srcRes, mediaRes, candidatesRes] = await Promise.all([
+  const [menuRes, actRes, offerRes, srcRes, mediaRes, reviewsRes, candidatesRes] = await Promise.all([
     db.prepare('SELECT * FROM menu_items WHERE venue_id = ? ORDER BY price IS NULL, price ASC').bind(row.venue_id).all(),
     db.prepare('SELECT * FROM activities WHERE venue_id = ? ORDER BY min_price IS NULL, min_price ASC').bind(row.venue_id).all(),
     db.prepare('SELECT * FROM offers WHERE venue_id = ? ORDER BY created_at DESC').bind(row.venue_id).all(),
     db.prepare("SELECT * FROM price_sources WHERE entity_type = 'venue' AND entity_id = ? ORDER BY checked_at DESC").bind(row.venue_id).all(),
     db.prepare('SELECT * FROM venue_media WHERE venue_id = ? ORDER BY created_at DESC').bind(row.venue_id).all(),
+    db
+      .prepare('SELECT review_id, venue_id, first_name, spend_bdt, rating, comment, created_at FROM venue_reviews WHERE venue_id = ? ORDER BY created_at DESC LIMIT 50')
+      .bind(row.venue_id)
+      .all()
+      .catch(() => ({ results: [] })),
     db
       .prepare(
         `SELECT * FROM venues
@@ -398,6 +403,9 @@ export async function getVenueDetail(db, slugOrId, originCoords = null) {
     .sort((a, b) => (a.effective_budget_bdt ?? 9999) - (b.effective_budget_bdt ?? 9999))
     .slice(0, 4);
 
+  const reviews = reviewsRes.results || [];
+  const communitySpend = summarizeCommunityReviews(reviews);
+
   return {
     ...baseHydrated,
     phone: row.phone || '',
@@ -417,7 +425,88 @@ export async function getVenueDetail(db, slugOrId, originCoords = null) {
     offers: offerRes.results || [],
     price_sources: srcRes.results || [],
     media: mediaRes.results || [],
+    reviews,
+    community_spend: communitySpend,
     nearby_attractions: nearbyAttractions,
     affordable_alternatives: affordableAlternatives,
+  };
+}
+
+export function summarizeCommunityReviews(reviews = []) {
+  if (!reviews.length) {
+    return { count: 0, avg_bdt: null, min_bdt: null, max_bdt: null };
+  }
+  const spends = reviews.map((r) => Number(r.spend_bdt)).filter((n) => Number.isFinite(n) && n >= 0);
+  if (!spends.length) {
+    return { count: reviews.length, avg_bdt: null, min_bdt: null, max_bdt: null };
+  }
+  const sum = spends.reduce((acc, n) => acc + n, 0);
+  return {
+    count: spends.length,
+    avg_bdt: Math.round(sum / spends.length),
+    min_bdt: Math.round(Math.min(...spends)),
+    max_bdt: Math.round(Math.max(...spends)),
+  };
+}
+
+export async function createVenueReview(db, slugOrId, payload = {}) {
+  const venue = await db
+    .prepare("SELECT venue_id, slug, name FROM venues WHERE (slug = ? OR venue_id = ?) AND publication_status = 'published'")
+    .bind(slugOrId, slugOrId)
+    .first();
+
+  if (!venue) {
+    return { error: 'Venue not found', status: 404 };
+  }
+
+  const rawName = String(payload.first_name ?? '').trim().replace(/\s+/g, ' ');
+  if (!rawName || rawName.length > 30) {
+    return { error: 'Please enter your first name (1 to 30 characters).', status: 400 };
+  }
+  if (rawName.includes(' ')) {
+    return { error: 'Please enter a single first name only.', status: 400 };
+  }
+
+  const rawSpend = payload.spend_bdt;
+  const spendNum = Number(rawSpend);
+  if (rawSpend === '' || rawSpend === null || rawSpend === undefined || !Number.isFinite(spendNum) || spendNum < 0 || spendNum > 100000) {
+    return { error: 'Please enter a valid spend amount in BDT (0 to 100,000).', status: 400 };
+  }
+  const spendBdt = Math.round(spendNum);
+
+  let rating = null;
+  if (payload.rating !== undefined && payload.rating !== null && payload.rating !== '') {
+    const r = Number(payload.rating);
+    if (!Number.isInteger(r) || r < 1 || r > 5) {
+      return { error: 'Rating must be between 1 and 5.', status: 400 };
+    }
+    rating = r;
+  }
+
+  const comment = String(payload.comment ?? '').trim().slice(0, 280);
+  const reviewId = `REV-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+  await db
+    .prepare(
+      `INSERT INTO venue_reviews (review_id, venue_id, first_name, spend_bdt, rating, comment)
+       VALUES (?, ?, ?, ?, ?, ?)`
+    )
+    .bind(reviewId, venue.venue_id, rawName, spendBdt, rating, comment)
+    .run();
+
+  const created = await db
+    .prepare('SELECT review_id, venue_id, first_name, spend_bdt, rating, comment, created_at FROM venue_reviews WHERE review_id = ?')
+    .bind(reviewId)
+    .first();
+
+  const { results: allReviews } = await db
+    .prepare('SELECT spend_bdt FROM venue_reviews WHERE venue_id = ?')
+    .bind(venue.venue_id)
+    .all();
+
+  return {
+    status: 201,
+    review: created,
+    community_spend: summarizeCommunityReviews(allReviews || []),
   };
 }
