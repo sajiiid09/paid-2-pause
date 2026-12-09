@@ -3,6 +3,13 @@ import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useApp } from '../context/AppContext.jsx';
 import { formatTaka, translateArea, translateCategory } from '../i18n/translations.js';
+import forkKnifeSvg from '@phosphor-icons/core/assets/fill/fork-knife-fill.svg?raw';
+import coffeeSvg from '@phosphor-icons/core/assets/fill/coffee-fill.svg?raw';
+import treeSvg from '@phosphor-icons/core/assets/fill/tree-fill.svg?raw';
+import gameControllerSvg from '@phosphor-icons/core/assets/fill/game-controller-fill.svg?raw';
+import soccerBallSvg from '@phosphor-icons/core/assets/fill/soccer-ball-fill.svg?raw';
+import paletteSvg from '@phosphor-icons/core/assets/fill/palette-fill.svg?raw';
+import starSvg from '@phosphor-icons/core/assets/fill/star-fill.svg?raw';
 
 // Basemap comes through the Worker's cached MapTiler proxy (key stays server-side).
 const MAP_ORIGIN = import.meta.env.VITE_API_BASE_URL || (typeof window !== 'undefined' ? window.location.origin : '');
@@ -59,33 +66,16 @@ const HIDDEN_LAYERS = [
   'Shopping', 'Food', 'Education', 'Sport', 'Culture', 'Station',
 ];
 
-// Shared category look: sticker colour + white glyph (24×24, even-odd).
+// Shared category look: sticker colour + Phosphor "fill" icon (rendered white on the sticker).
 export const CATEGORY_META = {
-  food: {
-    color: '#ff2e88',
-    glyph: 'M7 3v7a2 2 0 0 0 2 2v9h1.6v-9a2 2 0 0 0 2-2V3h-1.3v6h-1V3H9v6H8V3H7Zm9.5 0c-1.6 0-2.8 2.3-2.8 5.2 0 2 .8 3.4 1.9 3.9V21h1.7V3Z',
-  },
-  cafe: {
-    color: '#ff7a3d',
-    glyph: 'M3.5 7.5h13v4.2A6.3 6.3 0 0 1 10.2 18h-.4a6.3 6.3 0 0 1-6.3-6.3V7.5Zm13 1.2h1.3a3.2 3.2 0 1 1 0 6.4h-1.9c.3-.6.5-1.2.6-1.9h1.3a1.3 1.3 0 0 0 0-2.6h-1.3V8.7ZM3 19.4h14V21H3v-1.6ZM8 2.5h1.6v3.4H8V2.5Zm3.4 0H13v3.4h-1.6V2.5Z',
-  },
-  outdoor: {
-    color: '#2f9e4f',
-    glyph: 'M12 2a5.5 5.5 0 0 0-5.3 7A4.9 4.9 0 0 0 8 18.6h3.1V22h1.8v-3.4H16A4.9 4.9 0 0 0 17.3 9 5.5 5.5 0 0 0 12 2Z',
-  },
-  gaming: {
-    color: '#7b5cff',
-    glyph: 'M7 8h10a4 4 0 0 1 4 4l-.6 4.2a2.2 2.2 0 0 1-3.8 1.1L14.8 15H9.2l-1.8 2.3a2.2 2.2 0 0 1-3.8-1.1L3 12a4 4 0 0 1 4-4Zm0 2.6v1.2H5.8v1.4H7v1.2h1.4v-1.2h1.2v-1.4H8.4v-1.2H7Zm8.6.4a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Zm1.8 1.9a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Z',
-  },
-  sports: {
-    color: '#1f8fd1',
-    glyph: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2.2 2.4 1.7-.9 2.8h-3l-.9-2.8L12 5.2Zm-5.3 3.4 1.5.4 1 3-1.8 2.4-1.6-.1a7 7 0 0 1 .9-5.7Zm10.6 0a7 7 0 0 1 .9 5.7l-1.6.1-1.8-2.4 1-3 1.5-.4ZM10.2 13h3.6l1.6 2.2-.8 2.6a7 7 0 0 1-5.2 0l-.8-2.6 1.6-2.2Z',
-  },
-  creative: {
-    color: '#ef8a00',
-    glyph: 'M12 3a9 9 0 0 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.6 1.6-1.6h1.9A4.7 4.7 0 0 0 21 11c0-4.4-4-8-9-8Zm-5 9a1.4 1.4 0 1 1 0-2.8A1.4 1.4 0 0 1 7 12Zm2.6-3.6a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8Zm4.8 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8Zm2.6 3.6a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8Z',
-  },
+  food: { color: '#ff2e88', icon: forkKnifeSvg },
+  cafe: { color: '#ff7a3d', icon: coffeeSvg },
+  outdoor: { color: '#2f9e4f', icon: treeSvg },
+  gaming: { color: '#7b5cff', icon: gameControllerSvg },
+  sports: { color: '#1f8fd1', icon: soccerBallSvg },
+  creative: { color: '#ef8a00', icon: paletteSvg },
 };
+const EXTRA_ICONS = { star: starSvg };
 
 /** Category key for icon/colour: cafés get a cup instead of cutlery. */
 export function categoryKey(v) {
@@ -93,9 +83,10 @@ export function categoryKey(v) {
   return CATEGORY_META[v?.category] ? v.category : 'food';
 }
 
-export function categoryIconSvg(key, fill = '#fff') {
-  const m = CATEGORY_META[key] || CATEGORY_META.food;
-  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${m.glyph}" fill="${fill}" fill-rule="evenodd"/></svg>`;
+/** Trusted, bundled Phosphor SVG markup for a category (or 'star'), tinted via currentColor. */
+export function categoryIconSvg(key, color = '#fff') {
+  const svg = EXTRA_ICONS[key] || (CATEGORY_META[key] || CATEGORY_META.food).icon;
+  return svg.replace('<svg ', `<svg aria-hidden="true" focusable="false" style="color:${color}" `);
 }
 
 function esc(value) {
