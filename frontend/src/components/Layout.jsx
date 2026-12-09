@@ -22,30 +22,19 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header
-        className="sticky top-0 z-30"
-        style={{
-          backgroundColor: 'var(--color-glass)',
-          backdropFilter: 'blur(10px)',
-          borderBottom: '2px solid var(--color-ink)',
-        }}
-      >
-        <div className="p2p-container flex h-14 items-center justify-between gap-2">
-          <Link to="/" className="flex items-center gap-2 shrink-0">
-            <svg
-              width="30"
-              height="30"
-              viewBox="0 0 32 32"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect x="1" y="1" width="30" height="30" rx="8" fill="#1B7F4B" stroke="#14181F" strokeWidth="2" />
-              <rect x="10" y="9" width="4" height="14" rx="1.5" fill="#FEF6DF" />
-              <rect x="18" y="9" width="4" height="14" rx="1.5" fill="#E59F12" />
+      <header className="p2p-navbar sticky top-0 z-30">
+        <div className="p2p-container relative flex h-14 items-center justify-between gap-2">
+          <Link to="/" className="p2p-logo group flex items-center gap-2 shrink-0" aria-label={t.brandName}>
+            <span className="p2p-logo-splash" aria-hidden="true" />
+            <svg className="p2p-logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="9" fill="#FF2E88" stroke="#14181F" strokeWidth="2" />
+              <rect x="10" y="9" width="4.2" height="14" rx="2" fill="#FFFDF9" />
+              <rect x="17.8" y="9" width="4.2" height="14" rx="2" fill="#FFD23F" />
             </svg>
-            <span className="brand-wordmark text-2xl whitespace-nowrap">
-              {t.brandName}
-            </span>
+            <span className="brand-wordmark p2p-sticker-text text-[1.6rem] whitespace-nowrap">{t.brandName}</span>
+            <svg className="p2p-logo-star" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 1.8l2.9 6.6 7.2.6-5.5 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1.9 9l7.2-.6z" fill="#FFD23F" stroke="#14181F" strokeWidth="1.6" strokeLinejoin="round" />
+            </svg>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
@@ -54,13 +43,7 @@ export default function Layout() {
                 key={item.to}
                 to={item.to}
                 end={item.end}
-                className={({ isActive }) =>
-                  `rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap no-underline ${
-                    isActive
-                      ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]'
-                      : 'text-[var(--color-ink-2)] hover:bg-[var(--color-paper-3)] hover:text-[var(--color-ink)]'
-                  }`
-                }
+                className={({ isActive }) => `p2p-nav-pill ${isActive ? 'is-active' : ''}`}
               >
                 {item.label}
               </NavLink>
@@ -71,7 +54,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => setLocationModalOpen(true)}
-              className="p2p-btn-secondary text-xs py-1.5 px-2.5"
+              className="p2p-nav-btn"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--color-accent)' }} aria-hidden="true" />
               <span className="max-w-[110px] truncate">
@@ -82,7 +65,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}
-              className="p2p-btn-secondary text-xs font-semibold py-1.5 px-2.5"
+              className="p2p-nav-btn"
               aria-label="Switch language between English and Bangla"
             >
               {lang === 'en' ? 'বাংলা' : 'EN'}
@@ -91,7 +74,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="p2p-btn-secondary p-2 lg:hidden"
+              className="p2p-nav-btn lg:hidden"
               aria-label="Menu"
               aria-expanded={mobileMenuOpen}
             >

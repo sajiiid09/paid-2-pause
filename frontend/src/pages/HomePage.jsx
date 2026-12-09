@@ -1,11 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpDown, Check, ChevronDown, LocateFixed, Search, SlidersHorizontal, Star, X } from 'lucide-react';
+import { ArrowRight, ArrowUpDown, Check, ChevronDown, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import { apiFetch } from '../services/api.js';
 import { formatNum, formatTaka, translateArea, translateCategory } from '../i18n/translations.js';
-import InteractiveMap, { venuePriceLabel } from '../components/InteractiveMap.jsx';
-import HeroDoodles from '../components/HeroDoodles.jsx';
+import InteractiveMap, { CATEGORY_META, categoryIconSvg, categoryKey, venuePriceLabel } from '../components/InteractiveMap.jsx';
 import VenueImage from '../components/VenueImage.jsx';
 
 const QUICK_BUDGETS = [
@@ -80,6 +79,21 @@ function Dropdown({ label, count = 0, active = false, options, value, onChange, 
   );
 }
 
+function CatIcon({ k, fill = '#fff' }) {
+  // Static, trusted SVG markup from CATEGORY_META.
+  return <span className="contents" dangerouslySetInnerHTML={{ __html: categoryIconSvg(k, fill) }} />;
+}
+
+function PriceChip({ venue, lang, price, max }) {
+  if (!price) return null;
+  return (
+    <span className={`p2p-price-chip font-taka ${venue.is_genuinely_free ? 'is-free' : ''}`}>
+      {max ? `${price}–${formatTaka(max, lang)}` : price}
+      {!venue.is_genuinely_free ? <small>/{lang === 'bn' ? 'জন' : 'person'}</small> : null}
+    </span>
+  );
+}
+
 function VenueRow({ venue, active, onSelect, lang }) {
   const price = venuePriceLabel(venue, lang);
   const max = venue.indicative_max_bdt;
@@ -97,18 +111,23 @@ function VenueRow({ venue, active, onSelect, lang }) {
       className={`p2p-list-row cursor-pointer flex gap-3 px-4 py-3.5 ${active ? 'is-active' : ''}`}
       style={{ borderBottom: '1px solid var(--color-rule)' }}
     >
-      <VenueImage
-        src={venue.cover_image_url}
-        alt={venue.name}
-        category={venue.category}
-        className="h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] shrink-0 rounded-xl border border-[var(--color-rule)]"
-      />
+      <div className="relative shrink-0">
+        <VenueImage
+          src={venue.cover_image_url}
+          alt={venue.name}
+          category={venue.category}
+          className="p2p-row-img h-[76px] w-[76px] sm:h-[84px] sm:w-[84px]"
+        />
+        <span className="p2p-row-cat" style={{ backgroundColor: CATEGORY_META[categoryKey(venue)].color }} aria-hidden="true">
+          <CatIcon k={categoryKey(venue)} />
+        </span>
+      </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <p className="text-[12px] truncate" style={{ color: 'var(--color-muted)' }}>
           {translateCategory(venue.category, lang)} · {translateArea(venue.area, lang)}
           {venue.distance_km != null ? ` · ${formatNum(venue.distance_km, lang)} km` : ''}
         </p>
-        <h3 className="mt-0.5 text-[15px] font-bold leading-snug truncate">
+        <h3 className="mt-0.5 text-[15px] font-extrabold leading-snug truncate">
           <Link to={`/venues/${venue.slug}`} onClick={(e) => e.stopPropagation()} className="hover:underline">
             {venue.name}
           </Link>
@@ -122,7 +141,7 @@ function VenueRow({ venue, active, onSelect, lang }) {
           <span className="inline-flex items-center gap-1 text-[12px] min-w-0 truncate">
             {venue.google_rating ? (
               <>
-                <Star className="h-3.5 w-3.5 shrink-0" fill="#E59F12" stroke="#E59F12" aria-hidden="true" />
+                <Star className="h-3.5 w-3.5 shrink-0" fill="#FFD23F" stroke="#14181F" strokeWidth={1.5} aria-hidden="true" />
                 <span className="font-semibold">{Number(venue.google_rating).toFixed(1)}</span>
                 {venue.google_reviews ? (
                   <span style={{ color: 'var(--color-muted)' }}>({formatNum(venue.google_reviews, lang)})</span>
@@ -130,23 +149,65 @@ function VenueRow({ venue, active, onSelect, lang }) {
               </>
             ) : null}
           </span>
-          <span className="text-right font-taka shrink-0">
-            {price ? (
-              <>
-                <strong className="text-[14px]" style={{ color: 'var(--color-accent-strong-ink)' }}>
-                  {showRange ? `${price}–${formatTaka(max, lang)}` : price}
-                </strong>
-                {!venue.is_genuinely_free ? (
-                  <span className="text-[12px]" style={{ color: 'var(--color-muted)' }}>
-                    {' '}/ {lang === 'bn' ? 'জন' : 'person'}
-                  </span>
-                ) : null}
-              </>
-            ) : null}
+          <span className="shrink-0">
+            <PriceChip venue={venue} lang={lang} price={price} max={showRange ? max : null} />
           </span>
         </div>
       </div>
     </article>
+  );
+}
+
+function PreviewCard({ venue, lang, onClose }) {
+  const price = venuePriceLabel(venue, lang);
+  return (
+    <div className="absolute inset-x-3 bottom-8 z-20 flex justify-center pointer-events-none">
+      <article className="p2p-preview pointer-events-auto relative flex w-full max-w-[460px] items-center gap-3.5 p-3">
+        <VenueImage
+          src={venue.cover_image_url}
+          alt={venue.name}
+          category={venue.category}
+          eager
+          className="h-[88px] w-[104px] shrink-0 rounded-[14px] border-2 border-[var(--color-ink)]"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1 text-[12px] font-semibold truncate" style={{ color: 'var(--color-muted)' }}>
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full p-[3px]" style={{ backgroundColor: CATEGORY_META[categoryKey(venue)].color }} aria-hidden="true">
+              <CatIcon k={categoryKey(venue)} />
+            </span>
+            {translateCategory(venue.category, lang)} · {translateArea(venue.area, lang)}
+          </p>
+          <h3 className="mt-0.5 text-[16px] font-extrabold leading-tight line-clamp-2">{venue.name}</h3>
+          <div className="mt-1.5 flex items-center gap-2.5">
+            <PriceChip venue={venue} lang={lang} price={price} />
+            {venue.google_rating ? (
+              <span className="inline-flex items-center gap-1 text-[12.5px] font-bold">
+                <Star className="h-3.5 w-3.5" fill="#FFD23F" stroke="#14181F" strokeWidth={1.5} aria-hidden="true" />
+                {Number(venue.google_rating).toFixed(1)}
+              </span>
+            ) : null}
+            {venue.distance_km != null ? (
+              <span className="inline-flex items-center gap-0.5 text-[12px]" style={{ color: 'var(--color-muted)' }}>
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                {formatNum(venue.distance_km, lang)} km
+              </span>
+            ) : null}
+          </div>
+        </div>
+        <Link to={`/venues/${venue.slug}`} className="p2p-go" aria-label={`${venue.name}: details`}>
+          <ArrowRight className="h-5 w-5" aria-hidden="true" />
+        </Link>
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute -right-2.5 -top-2.5 flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-[var(--color-ink)] bg-[var(--color-sun)]"
+          style={{ boxShadow: '1.5px 1.5px 0 var(--color-ink)' }}
+          aria-label={lang === 'bn' ? 'বন্ধ করুন' : 'Close'}
+        >
+          <X className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </article>
+    </div>
   );
 }
 
@@ -213,6 +274,11 @@ export default function HomePage() {
     });
   }, [venues, mapBounds, searchAsMove]);
 
+  const selectedVenue = useMemo(
+    () => venues.find((v) => v.venue_id === selectedVenueId) || null,
+    [venues, selectedVenueId]
+  );
+
   const finishOnboarding = () => {
     setOnboardingOpen(false);
     try {
@@ -269,58 +335,20 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col" style={{ height: 'calc(100dvh - 56px)' }}>
-      {/* Light GTA Hero Strip with Pricedown Bl & Custom Doodles */}
-      <section className="p2p-hero-strip shrink-0 px-4 sm:px-6 py-2.5">
-        <div className="flex items-center justify-between gap-4">
-          <div className="min-w-0 flex items-center gap-3.5 flex-wrap">
-            <h1 className="gta-display-accent text-2xl sm:text-3xl tracking-wide">
-              {lang === 'bn' ? 'পেইড টু পজ · ঢাকা' : 'PAID TO PAUSE'}
-            </h1>
-            <p className="text-xs sm:text-sm font-medium" style={{ color: 'var(--color-ink-2)' }}>
-              {lang === 'bn'
-                ? 'ঢাকার প্রতিটি জায়গার আসল খরচ ও মেনু — আপনার বাজেটেই।'
-                : 'Real Dhaka prices & menus — pick your budget, hit the map.'}
-            </p>
-            <div className="hidden xl:flex items-center gap-2">
-              <span
-                className="p2p-gta-badge"
-                style={{ backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-accent-strong-ink)' }}
-              >
-                {formatNum(meta.stats?.totalPublished || venues.length, lang)} {lang === 'bn' ? 'স্পট' : 'SPOTS'}
-              </span>
-              <span
-                className="p2p-gta-badge"
-                style={{ backgroundColor: 'var(--color-gta-gold-soft)', color: '#704a00' }}
-              >
-                {lang === 'bn' ? '১০০% দামসহ' : '100% PRICED'}
-              </span>
-              <span
-                className="p2p-gta-badge"
-                style={{ backgroundColor: 'var(--color-gta-coral-soft)', color: '#9e1e48' }}
-              >
-                {lang === 'bn' ? 'লগইন ছাড়াই রিভিউ' : 'OPEN REVIEWS'}
-              </span>
-            </div>
-          </div>
-          <HeroDoodles />
-        </div>
-      </section>
-
       {/* Search + filter bar */}
       <div
-        className="shrink-0 px-4 sm:px-6 py-2.5 flex items-center gap-2.5 overflow-x-auto"
-        style={{ backgroundColor: 'var(--color-paper)', borderBottom: '1px solid var(--color-rule)' }}
+        className="shrink-0 px-4 sm:px-6 py-3 flex items-center gap-2.5 overflow-x-auto"
+        style={{ backgroundColor: 'var(--color-paper)', borderBottom: '2px solid var(--color-ink)' }}
       >
         <div className="relative w-[220px] sm:w-[290px] shrink-0">
-          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: 'var(--color-muted)' }} aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: 'var(--color-pop-ink)' }} aria-hidden="true" />
           <input
             type="search"
             value={searchQ}
             onChange={(e) => setSearchQ(e.target.value)}
             placeholder={t.searchPlaceholder}
             aria-label={t.searchPlaceholder}
-            className="h-10 w-full rounded-[9px] pl-9 pr-3 text-sm"
-            style={{ backgroundColor: 'var(--color-paper-2)', border: '1.5px solid var(--color-rule)', color: 'var(--color-ink)' }}
+            className="p2p-search"
           />
         </div>
         <Dropdown
@@ -329,14 +357,6 @@ export default function HomePage() {
           value={budgetChoice}
           onChange={setBudgetChoice}
           options={QUICK_BUDGETS.map((b) => ({ id: b.id, label: budgetLabel(b.id) }))}
-        />
-        <Dropdown
-          label={category === 'all' ? (lang === 'bn' ? 'ধরন' : 'Category') : translateCategory(category, lang)}
-          count={category === 'all' ? 0 : 1}
-          active={category !== 'all'}
-          value={category}
-          onChange={setCategory}
-          options={QUICK_CATS.map((c) => ({ id: c, label: translateCategory(c, lang) }))}
         />
         <span className="hidden sm:block h-6 w-px shrink-0" style={{ backgroundColor: 'var(--color-rule)' }} />
         <button type="button" className="p2p-filter-btn" onClick={() => setOnboardingOpen(true)}>
@@ -357,8 +377,14 @@ export default function HomePage() {
           style={{ backgroundColor: 'var(--color-paper-2)', borderColor: 'var(--color-rule)' }}
         >
           <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-2.5">
-            <h2 className="text-[14px] font-bold truncate">
-              {loading ? '…' : `${formatNum(listed.length, lang)} ${t.placesCount}`}
+            <h2 className="text-[15px] font-bold truncate inline-flex items-center gap-1.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
+                <path d="M12 1.8l2.9 6.6 7.2.6-5.5 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1.9 9l7.2-.6z" fill="#FFD23F" stroke="#14181F" strokeWidth="2" strokeLinejoin="round" />
+              </svg>
+              <span className="gta-display text-[19px] tracking-wide pt-0.5" style={{ color: 'var(--color-pop-ink)' }}>
+                {loading ? '…' : formatNum(listed.length, lang)}
+              </span>
+              <span>{t.placesCount}</span>
               <span className="font-normal" style={{ color: 'var(--color-muted)' }}>
                 {' '}
                 {lang === 'bn' ? 'ঢাকায়' : 'in Dhaka'}
@@ -424,27 +450,48 @@ export default function HomePage() {
             height="100%"
             rounded={false}
             hideLegendBar
+            showPopup={false}
             selectedVenueId={selectedVenueId}
             onSelectVenue={(v) => setSelectedVenueId(v.venue_id)}
             onBoundsChange={setMapBounds}
           />
-          <label
-            className="absolute left-1/2 top-3 z-10 -translate-x-1/2 inline-flex cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-semibold select-none"
-            style={{
-              backgroundColor: 'var(--color-paper-2)',
-              border: '1.5px solid var(--color-ink)',
-              boxShadow: '2px 2px 0 rgba(20, 24, 31, 0.22)',
-            }}
-          >
+          {/* Category chips floating over the map */}
+          <div className="absolute left-3 right-16 top-3 z-10 flex gap-2 overflow-x-auto pb-1.5 pl-0.5 pt-0.5" role="group" aria-label={lang === 'bn' ? 'ধরন' : 'Category'}>
+            {QUICK_CATS.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={category === c}
+                onClick={() => setCategory(c)}
+                className={`p2p-map-chip shrink-0 ${category === c ? 'is-active' : ''}`}
+              >
+                <span
+                  className="p2p-map-chip-ico"
+                  style={c === 'all' ? undefined : { backgroundColor: CATEGORY_META[c].color }}
+                >
+                  {c === 'all' ? (
+                    <Star className="h-3 w-3" fill="#FFD23F" stroke="#14181F" strokeWidth={2} aria-hidden="true" />
+                  ) : (
+                    <CatIcon k={c} />
+                  )}
+                </span>
+                {c === 'all' ? (lang === 'bn' ? 'সব' : 'All') : translateCategory(c, lang)}
+              </button>
+            ))}
+          </div>
+
+          <label className={`p2p-float absolute left-3 bottom-8 ${selectedVenue ? 'hidden' : ''} z-10 inline-flex cursor-pointer items-center gap-2 px-3 py-1.5 text-[12.5px] font-bold select-none`}>
             <input
               type="checkbox"
               checked={searchAsMove}
               onChange={(e) => setSearchAsMove(e.target.checked)}
-              className="h-4 w-4"
-              style={{ accentColor: 'var(--color-accent)' }}
+              className="sr-only"
             />
-            <span>{lang === 'bn' ? 'ম্যাপ সরালে খুঁজুন' : 'Search as I move the map'}</span>
+            <span className="p2p-switch" aria-hidden="true" />
+            <span>{lang === 'bn' ? 'ম্যাপ সরালে খুঁজুন' : 'Search as I move'}</span>
           </label>
+
+          {selectedVenue ? <PreviewCard venue={selectedVenue} lang={lang} onClose={() => setSelectedVenueId(null)} /> : null}
 
           {onboardingOpen ? (
             <div className="absolute inset-0 z-30 flex items-center justify-center p-4" style={{ backgroundColor: 'var(--color-overlay)' }}>

@@ -44,14 +44,26 @@
   --color-rule: #ded6c6;
   --color-rule-strong: #14181f;
 
-  /* GTA Daylight Accents (flat, solid, WCAG-compliant) */
-  --color-accent: #1b7f4b;          /* San Andreas Cash Green */
-  --color-accent-hover: #14663b;
-  --color-accent-soft: #e6f5ec;
-  --color-accent-strong-ink: #0f4d2c;
-  --color-accent-border: #1b7f4b;
+  /* Sticker-pop accents (Y2K pink + sun) with GTA ink */
+  --color-pop: #ff2e88;
+  --color-pop-deep: #d81b6a;        /* white text on this ≥ 4.5:1 */
+  --color-pop-ink: #a3104f;         /* pink text on paper ≥ 7:1 */
+  --color-pop-soft: #ffe3ef;
+  --color-sun: #ffd23f;
+  --color-sun-soft: #fff4c7;
+  --color-sky: #3fa9f5;
+  --color-navy: #1e2a5a;
+  --color-leaf: #2f9e4f;
+  --grad-pop: linear-gradient(135deg, #ff2e88 0%, #ff7a59 55%, #ffd23f 100%);
+  --grad-sun: linear-gradient(135deg, #ffd23f 0%, #ffb03f 100%);
+
+  --color-accent: #d81b6a;
+  --color-accent-hover: #b3125a;
+  --color-accent-soft: #ffe3ef;
+  --color-accent-strong-ink: #a3104f;
+  --color-accent-border: #d81b6a;
   --color-accent-ink: #fffdf9;
-  --color-focus: #1b7f4b;
+  --color-focus: #d81b6a;
 
   --color-gta-coral: #e04372;       /* Vice City Flamingo Coral */
   --color-gta-coral-soft: #fdebf0;
@@ -81,7 +93,7 @@
   --status-unknown-border: #d0c6b2;
 
   --color-pin-origin: #0d8a9e;
-  --color-pin-verified: #1b7f4b;
+  --color-pin-verified: #d81b6a;
   --color-pin-free: #0d8a9e;
   --color-pin-unknown: #5b6370;
 
