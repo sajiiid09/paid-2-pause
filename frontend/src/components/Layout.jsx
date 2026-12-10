@@ -58,14 +58,15 @@ export default function Layout() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={() => setLocationModalOpen(true)}
               className="p2p-nav-btn"
+              aria-label={origin ? translateArea(origin.label, lang) : t.setStart}
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--color-accent)' }} aria-hidden="true" />
-              <span className="max-w-[110px] truncate">
+              <span className="hidden sm:inline max-w-[110px] truncate">
                 {origin ? translateArea(origin.label, lang) : t.setStart}
               </span>
             </button>

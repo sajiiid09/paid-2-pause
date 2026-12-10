@@ -452,6 +452,12 @@
 }
 .p2p-filter-btn:hover { background: var(--color-sun-soft); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--color-ink); }
 .p2p-filter-btn.is-on { background: var(--color-sun); }
+.p2p-filter-btn.is-cta { background: var(--color-pop-deep); color: #fffdf9; text-decoration: none; }
+.p2p-filter-btn.is-cta:hover { background: var(--color-pop); color: #fffdf9; }
+
+/* Native app shell (Capacitor) */
+.p2p-native, .p2p-native body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+.p2p-native body { padding-bottom: env(safe-area-inset-bottom); }
 .p2p-filter-count {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;

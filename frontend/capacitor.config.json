@@ -1,0 +1,25 @@
+{
+  "appId": "me.sajiid.paid2pause",
+  "appName": "Paid2Pause",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#faf7f0"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "launchAutoHide": false,
+      "backgroundColor": "#faf7f0",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#faf7f0",
+      "overlaysWebView": false
+    }
+  }
+}

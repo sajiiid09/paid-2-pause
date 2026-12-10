@@ -36,3 +36,20 @@ npm run dev:frontend
 ```bash
 npm test
 ```
+
+## Android app (APK)
+
+The Android app is the same React frontend packaged with [Capacitor](https://capacitorjs.com) (`frontend/android/`). It talks to the production API at `https://paid2pause.sajiid.me` (`frontend/.env.mobile`), so the Worker's `ALLOWED_ORIGINS` must include `https://localhost` (the app's origin).
+
+The signed APK is served from `frontend/public/downloads/paid2pause.apk` and linked by the **Download APK** button on the Home page (hidden inside the app).
+
+Rebuild after changing the frontend:
+
+```bash
+cd frontend
+npm run apk   # mobile build → cap sync → gradle assembleRelease → copies APK into public/downloads/
+```
+
+Requirements: Android SDK (`~/Library/Android/sdk`) and JDK 21 (Android Studio's bundled JBR is used by default).
+
+Release signing uses `frontend/android/paid2pause-release.keystore` + `frontend/android/keystore.properties`. Both are gitignored. **Back them up**: Android only installs updates signed with the same key. Bump `versionCode`/`versionName` in `frontend/android/app/build.gradle` for each new release.

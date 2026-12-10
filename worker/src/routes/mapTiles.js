@@ -1,5 +1,6 @@
 import { checkRateLimit, getClientIp } from '../middleware/rateLimit.js';
 import { withSecurityHeaders } from '../middleware/securityHeaders.js';
+import { getCorsHeaders } from '../utils/http.js';
 
 /**
  * Cached MapTiler proxy: /api/map/<maptiler path>
@@ -58,10 +59,18 @@ export async function handleMapTileRoutes(request, env, pathname, ctx) {
   if (!env.MAPTILER_KEY) return plain(503, 'Map key not configured');
 
   // Block hotlinking from other sites (browsers always send Sec-Fetch-Site).
+  // The Android app (Capacitor, origin https://localhost) is cross-site but listed in ALLOWED_ORIGINS.
+  const cors = getCorsHeaders(request, env);
   const fetchSite = request.headers.get('Sec-Fetch-Site');
-  if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'none') {
+  if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'none' && !cors['Access-Control-Allow-Origin']) {
     return plain(403, 'Forbidden');
   }
+  const withCors = (res) => {
+    if (!cors['Access-Control-Allow-Origin']) return res;
+    const h = new Headers(res.headers);
+    for (const [k, v] of Object.entries(cors)) h.set(k, v);
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+  };
 
   const path = pathname.slice('/api/map/'.length);
   if (path.includes('..') || !ALLOWED_PREFIXES.some((p) => path.startsWith(p))) {
@@ -73,7 +82,7 @@ export async function handleMapTileRoutes(request, env, pathname, ctx) {
   const cacheKey = new Request(`${url.origin}/api/map/${path}`, { method: 'GET' });
   const cache = caches.default;
   const hit = await cache.match(cacheKey);
-  if (hit) return hit;
+  if (hit) return withCors(hit);
 
   // Cache miss: this is the only path that costs MapTiler quota.
   const ip = getClientIp(request);
@@ -107,5 +116,5 @@ export async function handleMapTileRoutes(request, env, pathname, ctx) {
   const store = cache.put(cacheKey, response.clone());
   if (ctx?.waitUntil) ctx.waitUntil(store);
   else await store;
-  return response;
+  return withCors(response);
 }
