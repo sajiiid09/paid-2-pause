@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { resolveApiUrl } from '../services/api.js';
 
 const CAT_FALLBACK = {
   food: ['#FEF6DF', '#704A00'],
@@ -24,7 +25,7 @@ export default function VenueImage({
   if (src && !failed) {
     return (
       <img
-        src={src}
+        src={src.startsWith('/api/') ? resolveApiUrl(src) : src}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"

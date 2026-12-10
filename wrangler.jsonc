@@ -18,7 +18,7 @@
   },
   "vars": {
     "PUBLIC_SITE_URL": "https://paid2pause.sajiid.me",
-    "ALLOWED_ORIGINS": "https://paid2pause.sajiid.me,http://localhost:5173,http://127.0.0.1:5173,http://localhost:8787,http://127.0.0.1:8787",
+    "ALLOWED_ORIGINS": "https://paid2pause.sajiid.me,https://localhost,http://localhost:5173,http://127.0.0.1:5173,http://localhost:8787,http://127.0.0.1:8787",
     "STALE_PRICE_DAYS": "30"
   },
   "d1_databases": [

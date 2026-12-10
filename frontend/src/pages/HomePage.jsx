@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpDown, Check, ChevronDown, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react';
+import { ArrowRight, ArrowUpDown, Check, ChevronDown, Download, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import { apiFetch } from '../services/api.js';
 import { formatNum, formatTaka, translateArea, translateCategory } from '../i18n/translations.js';
 import InteractiveMap, { CATEGORY_META, categoryIconSvg, categoryKey, venuePriceLabel } from '../components/InteractiveMap.jsx';
 import VenueImage from '../components/VenueImage.jsx';
+import { isNativeApp } from '../native.js';
 
 const QUICK_BUDGETS = [
   { id: 'any', value: null, free: false },
@@ -363,6 +364,12 @@ export default function HomePage() {
           <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
           <span>{t.setupBtn}</span>
         </button>
+        {!isNativeApp ? (
+          <a href="/downloads/paid2pause.apk" download="Paid2Pause.apk" className="p2p-filter-btn is-cta shrink-0 no-underline" aria-label={t.downloadApk}>
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>{t.downloadApk}</span>
+          </a>
+        ) : null}
         {filtersOn > 0 ? (
           <button type="button" onClick={clearAll} className="shrink-0 px-2 text-sm font-bold hover:underline" style={{ color: 'var(--color-gta-coral)' }}>
             {lang === 'bn' ? 'সব মুছুন' : 'Clear all'}
