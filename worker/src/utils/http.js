@@ -12,7 +12,7 @@ export function getCorsHeaders(request, env) {
       'Access-Control-Allow-Origin': origin,
       'Access-Control-Allow-Credentials': 'true',
       'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, X-CSRF-Token, Authorization',
+      'Access-Control-Allow-Headers': 'Content-Type, X-CSRF-Token, X-Install-Id, Authorization',
       Vary: 'Origin',
     };
   }

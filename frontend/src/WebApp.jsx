@@ -18,8 +18,9 @@ const AdminVenuesPage = lazy(() => import('./pages/admin/AdminVenuesPage.jsx'));
 const AdminVenueEditorPage = lazy(() => import('./pages/admin/AdminVenueEditorPage.jsx'));
 const AdminCsvCenterPage = lazy(() => import('./pages/admin/AdminCsvCenterPage.jsx'));
 const AdminAreasPage = lazy(() => import('./pages/admin/AdminAreasPage.jsx'));
+const AdminModerationPage = lazy(() => import('./pages/admin/AdminModerationPage.jsx'));
 
-export default function App() {
+export default function WebApp() {
   return (
     <AppProvider>
       <BrowserRouter>
@@ -51,6 +52,7 @@ export default function App() {
               <Route path="venues/:id" element={<AdminVenueEditorPage />} />
               <Route path="csv" element={<AdminCsvCenterPage />} />
               <Route path="areas" element={<AdminAreasPage />} />
+              <Route path="moderation" element={<AdminModerationPage />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />

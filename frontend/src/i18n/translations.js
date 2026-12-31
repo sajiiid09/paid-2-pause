@@ -1,3 +1,5 @@
+import { AREA_BN } from '@shared/areaNames.js';
+
 const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
 
 export function toBnDigits(input) {
@@ -15,53 +17,6 @@ export function formatTaka(amount, lang = 'en') {
   return `৳${formatNum(Math.round(Number(amount)), lang)}`;
 }
 
-const AREA_BN = {
-  'Gulshan 1': 'গুলশান ১',
-  'Gulshan 2': 'গুলশান ২',
-  Banani: 'বনানী',
-  Baridhara: 'বারিধারা',
-  'Bashundhara R/A': 'বসুন্ধরা আবাসিক',
-  Kuril: 'কুড়িল',
-  Badda: 'বাড্ডা',
-  'Merul Badda': 'মেরুল বাড্ডা',
-  Aftabnagar: 'আফতাবনগর',
-  Rampura: 'রামপুরা',
-  Mohakhali: 'মহাখালী',
-  Tejgaon: 'তেজগাঁও',
-  Uttara: 'উত্তরা',
-  Diabari: 'দিয়াবাড়ি',
-  'Airport / Kurmitola': 'এয়ারপোর্ট / কুর্মিটোলা',
-  Nikunja: 'নিকুঞ্জ',
-  Khilkhet: 'খিলক্ষেত',
-  'Madani Avenue': 'মাদানী এভিনিউ',
-  'United City': 'ইউনাইটেড সিটি',
-  'Satarkul / Vatara': 'সাতারকুল / ভাটারা',
-  Dhanmondi: 'ধানমন্ডি',
-  Shahbagh: 'শাহবাগ',
-  Farmgate: 'ফার্মগেট',
-  Panthapath: 'পান্থপথ',
-  'Kawran Bazar': 'কারওয়ান বাজার',
-  Hatirjheel: 'হাতিরঝিল',
-  Malibagh: 'মালিবাগ',
-  Moghbazar: 'মগবাজার',
-  'Baily Road': 'বেইলি রোড',
-  Segunbagicha: 'সেগুনবাগিচা',
-  Ramna: 'রমনা',
-  'New Market': 'নিউ মার্কেট',
-  Nilkhet: 'নীলক্ষেত',
-  'Bijoy Sarani': 'বিজয় সরণি',
-  Agargaon: 'আগারগাঁও',
-  Mirpur: 'মিরপুর',
-  'Pallabi / Mirpur 12': 'পল্লবী / মিরপুর ১২',
-  Mohammadpur: 'মোহাম্মদপুর',
-  Lalmatia: 'লালমাটিয়া',
-  Banasree: 'বনশ্রী',
-  Khilgaon: 'খিলগাঁও',
-  Wari: 'ওয়ারী',
-  'Old Dhaka': 'পুরান ঢাকা',
-  Motijheel: 'মতিঝিল',
-  Paltan: 'পল্টন',
-};
 
 export function translateArea(name, lang = 'en') {
   if (!name || lang !== 'bn') return name || '';

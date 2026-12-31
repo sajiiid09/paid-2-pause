@@ -18,7 +18,7 @@
     "preview": "npm run build && npx wrangler dev --port 8787 --local",
     "deploy": "npm run build && npx wrangler deploy",
     "deploy:option-a": "node scripts/deployOptionA.mjs",
-    "test": "node --test tests/pricingEngine.test.js tests/csvImport.test.js tests/workerApi.test.js",
+    "test": "node --test tests/pricingEngine.test.js tests/csvImport.test.js tests/workerApi.test.js tests/guide.test.js",
     "test:e2e": "npx playwright test --config=playwright.config.js"
   },
   "devDependencies": {

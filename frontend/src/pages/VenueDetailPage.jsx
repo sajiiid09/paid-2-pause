@@ -37,6 +37,8 @@ export default function VenueDetailPage() {
   const [spendBdt, setSpendBdt] = useState('');
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [reportedIds, setReportedIds] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [reviewError, setReviewError] = useState('');
   const [reviewSuccess, setReviewSuccess] = useState('');
@@ -132,10 +134,12 @@ export default function VenueDetailPage() {
           spend_bdt: Math.round(numSpend),
           rating: rating > 0 ? rating : null,
           comment: comment.trim(),
+          accepted_terms: acceptedTerms,
         },
       });
+      const isLive = res.review.status === 'published';
       setVenue((prev) =>
-        prev
+        prev && isLive
           ? {
               ...prev,
               reviews: [res.review, ...(prev.reviews || [])],
@@ -156,6 +160,18 @@ export default function VenueDetailPage() {
       setReviewError(err.message || 'Could not submit review');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const reportReview = async (reviewId) => {
+    try {
+      await apiFetch('/api/public/reports', {
+        method: 'POST',
+        body: { target_type: 'review', target_id: reviewId, reason: 'offensive' },
+      });
+      setReportedIds((prev) => [...prev, reviewId]);
+    } catch (err) {
+      setReviewError(err.message || 'Could not send the report');
     }
   };
 
@@ -240,10 +256,10 @@ export default function VenueDetailPage() {
               ) : null}
             </div>
 
-            <h1 className="gta-display text-3xl sm:text-4xl tracking-wide">{venue.name}</h1>
+            <h1 className="brand-display text-3xl sm:text-4xl tracking-wide">{venue.name}</h1>
 
             <p className="flex items-center gap-1.5 text-sm" style={{ color: 'var(--color-ink-2)' }}>
-              <MapPin className="h-4 w-4 shrink-0" style={{ color: 'var(--color-gta-coral)' }} aria-hidden="true" />
+              <MapPin className="h-4 w-4 shrink-0" style={{ color: 'var(--color-brand-coral)' }} aria-hidden="true" />
               <span>{venue.address || translateArea(venue.area, lang)}</span>
             </p>
 
@@ -288,7 +304,7 @@ export default function VenueDetailPage() {
                 {translatePriceHeadline(venue, lang)}
               </div>
               {community.count > 0 && community.avg_bdt !== null ? (
-                <p className="mt-1 text-xs font-semibold" style={{ color: 'var(--color-gta-coral)' }}>
+                <p className="mt-1 text-xs font-semibold" style={{ color: 'var(--color-brand-coral)' }}>
                   {lang === 'bn'
                     ? `ভিজিটর গড় খরচ: ${formatTaka(community.avg_bdt, lang)} / জন (${formatNum(community.count, lang)}টি রিপোর্ট)`
                     : `Community avg: ${formatTaka(community.avg_bdt, lang)} / person (${community.count} ${community.count === 1 ? 'report' : 'reports'})`}
@@ -370,7 +386,7 @@ export default function VenueDetailPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-bold flex items-center gap-2">
-              <MessageSquarePlus className="h-5 w-5" style={{ color: 'var(--color-gta-coral)' }} aria-hidden="true" />
+              <MessageSquarePlus className="h-5 w-5" style={{ color: 'var(--color-brand-coral)' }} aria-hidden="true" />
               <span>{lang === 'bn' ? 'আপনার কত খরচ হয়েছে? (লগইন লাগবে না)' : 'What did it cost you? (No login needed)'}</span>
             </h2>
             <p className="text-xs mt-0.5" style={{ color: 'var(--color-ink-2)' }}>
@@ -381,8 +397,8 @@ export default function VenueDetailPage() {
           </div>
           {community.count > 0 && community.avg_bdt !== null ? (
             <span
-              className="p2p-gta-badge font-taka"
-              style={{ backgroundColor: 'var(--color-gta-gold-soft)', color: '#704a00' }}
+              className="p2p-brand-badge font-taka"
+              style={{ backgroundColor: 'var(--color-brand-gold-soft)', color: '#704a00' }}
             >
               {lang === 'bn'
                 ? `গড় ${formatTaka(community.avg_bdt, lang)} · ${formatNum(community.count, lang)} জন`
@@ -453,6 +469,14 @@ export default function VenueDetailPage() {
             </button>
           </div>
 
+          <label className="sm:col-span-12 flex items-start gap-2 text-xs cursor-pointer">
+            <input type="checkbox" required checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-0.5" />
+            <span>
+              {lang === 'bn' ? 'আমি ' : 'I agree to the '}
+              <a href="/terms" target="_blank" rel="noopener" className="underline">{lang === 'bn' ? 'ব্যবহারের শর্ত' : 'terms and review rules'}</a>
+              {lang === 'bn' ? ' মেনে নিচ্ছি' : ''}
+            </span>
+          </label>
           <div className="sm:col-span-12 flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <div className="flex items-center gap-1 text-xs">
               <span className="font-semibold mr-1" style={{ color: 'var(--color-ink-2)' }}>
@@ -506,6 +530,17 @@ export default function VenueDetailPage() {
                     <span className="text-xs" style={{ color: 'var(--color-muted)' }}>
                       {String(rev.created_at || '').slice(0, 10)}
                     </span>
+                    <button
+                      type="button"
+                      disabled={reportedIds.includes(rev.review_id)}
+                      onClick={() => reportReview(rev.review_id)}
+                      className="text-xs underline cursor-pointer"
+                      style={{ color: 'var(--color-muted)' }}
+                    >
+                      {reportedIds.includes(rev.review_id)
+                        ? (lang === 'bn' ? 'রিপোর্ট করা হয়েছে' : 'Reported')
+                        : (lang === 'bn' ? 'রিপোর্ট' : 'Report')}
+                    </button>
                   </div>
                   {rev.comment ? (
                     <p className="text-xs" style={{ color: 'var(--color-ink-2)' }}>{rev.comment}</p>

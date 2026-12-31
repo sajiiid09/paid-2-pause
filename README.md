@@ -37,6 +37,10 @@ npm run dev:frontend
 npm test
 ```
 
+## Store apps
+
+`npm run aab` in `frontend/` builds the signed Google Play bundle. Steps, listing text and form answers for Google Play and Microsoft Store are in [docs/store/](docs/store/README.md). Open `/?app=1` on the local site to see the app screens in a browser. The AI guide needs `GEMINI_API_KEY` (see `.dev.vars.example`).
+
 ## Android app (APK)
 
 The Android app is the same React frontend packaged with [Capacitor](https://capacitorjs.com) (`frontend/android/`). It talks to the production API at `https://paid2pause.sajiid.me` (`frontend/.env.mobile`), so the Worker's `ALLOWED_ORIGINS` must include `https://localhost` (the app's origin).

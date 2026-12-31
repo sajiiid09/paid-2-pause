@@ -74,7 +74,7 @@ test('Public Discovery, Free Filter, SQLi safety, Sitemap, and Dynamic SEO Metad
     new Request('https://paid2pause.sajiid.me/api/public/venues/the-checkpoint/reviews', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ first_name: 'Sajid', spend_bdt: 450, rating: 5, comment: 'Great PS5 lounge' }),
+      body: JSON.stringify({ first_name: 'Sajid', spend_bdt: 450, rating: 5, comment: 'Great PS5 lounge', accepted_terms: true }),
     }),
     env
   );

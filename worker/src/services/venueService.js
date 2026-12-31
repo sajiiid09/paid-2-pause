@@ -4,6 +4,7 @@ import {
   haversineKm,
 } from '../../../shared/pricingEngine.js';
 import { PRICE_STATUSES } from '../../../shared/constants.js';
+import { reviewNeedsModeration } from './moderationService.js';
 
 const CAMPUS_CORRIDOR_AREAS = {
   'brac-university': new Set([
@@ -390,7 +391,7 @@ export async function getVenueDetail(db, slugOrId, originCoords = null) {
     db.prepare("SELECT * FROM price_sources WHERE entity_type = 'venue' AND entity_id = ? ORDER BY checked_at DESC").bind(row.venue_id).all(),
     db.prepare('SELECT * FROM venue_media WHERE venue_id = ? ORDER BY created_at DESC').bind(row.venue_id).all(),
     db
-      .prepare('SELECT review_id, venue_id, first_name, spend_bdt, rating, comment, created_at FROM venue_reviews WHERE venue_id = ? ORDER BY created_at DESC LIMIT 50')
+      .prepare("SELECT review_id, venue_id, first_name, spend_bdt, rating, comment, author_key, created_at FROM venue_reviews WHERE venue_id = ? AND status = 'published' ORDER BY created_at DESC LIMIT 50")
       .bind(row.venue_id)
       .all()
       .catch(() => ({ results: [] })),
@@ -480,7 +481,7 @@ export function summarizeCommunityReviews(reviews = []) {
   };
 }
 
-export async function createVenueReview(db, slugOrId, payload = {}) {
+export async function createVenueReview(db, slugOrId, payload = {}, authorKey = '') {
   const venue = await db
     .prepare("SELECT venue_id, slug, name FROM venues WHERE (slug = ? OR venue_id = ?) AND publication_status = 'published'")
     .bind(slugOrId, slugOrId)
@@ -517,21 +518,24 @@ export async function createVenueReview(db, slugOrId, payload = {}) {
   const comment = String(payload.comment ?? '').trim().slice(0, 280);
   const reviewId = `REV-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
+  const acceptedTerms = payload.accepted_terms === true;
+  const status = !acceptedTerms || reviewNeedsModeration(`${rawName} ${comment}`) ? 'pending' : 'published';
+
   await db
     .prepare(
-      `INSERT INTO venue_reviews (review_id, venue_id, first_name, spend_bdt, rating, comment)
-       VALUES (?, ?, ?, ?, ?, ?)`
+      `INSERT INTO venue_reviews (review_id, venue_id, first_name, spend_bdt, rating, comment, status, author_key, accepted_terms)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
-    .bind(reviewId, venue.venue_id, rawName, spendBdt, rating, comment)
+    .bind(reviewId, venue.venue_id, rawName, spendBdt, rating, comment, status, authorKey, acceptedTerms ? 1 : 0)
     .run();
 
   const created = await db
-    .prepare('SELECT review_id, venue_id, first_name, spend_bdt, rating, comment, created_at FROM venue_reviews WHERE review_id = ?')
+    .prepare('SELECT review_id, venue_id, first_name, spend_bdt, rating, comment, status, author_key, created_at FROM venue_reviews WHERE review_id = ?')
     .bind(reviewId)
     .first();
 
   const { results: allReviews } = await db
-    .prepare('SELECT spend_bdt FROM venue_reviews WHERE venue_id = ?')
+    .prepare("SELECT spend_bdt FROM venue_reviews WHERE venue_id = ? AND status = 'published'")
     .bind(venue.venue_id)
     .all();
 

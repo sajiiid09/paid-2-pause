@@ -1,3 +1,5 @@
+import { handleAsk } from './ai.js';
+import { createReport, deleteOwnReview, installKey } from '../services/moderationService.js';
 import {
   BUDGET_PRESETS_BDT,
   CATEGORY_GROUPS,
@@ -84,7 +86,7 @@ export async function handlePublicRoutes(request, env, pathname, searchParams) {
 
     try {
       const body = await readJsonBody(request);
-      const result = await createVenueReview(env.DB, slug, body);
+      const result = await createVenueReview(env.DB, slug, body, await installKey(request));
       if (result.error) {
         return errorResponse(result.error, result.status || 400, null, request, env);
       }
@@ -98,6 +100,33 @@ export async function handlePublicRoutes(request, env, pathname, searchParams) {
     } catch (err) {
       return errorResponse(err.message || 'Invalid review submission', 400, null, request, env);
     }
+  }
+
+  // DELETE /api/public/reviews/:id (only the install that wrote it)
+  if (pathname.startsWith('/api/public/reviews/') && method === 'DELETE') {
+    const authorKey = await installKey(request);
+    const reviewId = decodeURIComponent(pathname.slice('/api/public/reviews/'.length));
+    const deleted = authorKey ? await deleteOwnReview(env.DB, reviewId, authorKey) : false;
+    if (!deleted) return errorResponse('Review not found', 404, null, request, env);
+    return jsonResponse({ ok: true }, 200, {}, request, env);
+  }
+
+  // POST /api/public/reports (review, AI reply, or wrong venue info)
+  if (pathname === '/api/public/reports' && method === 'POST') {
+    const limit = await checkRateLimit(env.DB, 'public_report', getClientIp(request), 20, 600);
+    if (!limit.allowed) return errorResponse('Too many reports. Please try again later.', 429, null, request, env);
+    try {
+      const result = await createReport(env.DB, await readJsonBody(request, 20_000), await installKey(request));
+      if (result.error) return errorResponse(result.error, 400, null, request, env);
+      return jsonResponse({ ok: true, report_id: result.report_id }, 201, {}, request, env);
+    } catch {
+      return errorResponse('Invalid report', 400, null, request, env);
+    }
+  }
+
+  // POST /api/public/ai/ask
+  if (pathname === '/api/public/ai/ask' && method === 'POST') {
+    return await handleAsk(request, env);
   }
 
   // GET /api/public/venues/:slug

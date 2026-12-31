@@ -72,7 +72,7 @@ export default function VenueCard({ venue, compact = false, onSelect = null, act
 
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs" style={{ color: 'var(--color-ink-2)' }}>
             <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--color-gta-coral)' }} aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--color-brand-coral)' }} aria-hidden="true" />
               <span>{translateArea(venue.area, lang)}</span>
             </span>
             <span>·</span>

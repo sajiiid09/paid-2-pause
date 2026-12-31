@@ -1,0 +1,22 @@
+{
+  "id": "/?app=1",
+  "name": "Paid2Pause",
+  "short_name": "Paid2Pause",
+  "description": "Find places to eat and unwind in Dhaka within your budget, with an AI guide.",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en",
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
+  "categories": ["travel", "food", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ask AI", "url": "/ask?app=1" },
+    { "name": "Map", "url": "/explore?app=1" }
+  ]
+}

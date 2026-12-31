@@ -9,6 +9,7 @@ import {
   rewriteHtmlWithSeo,
 } from './services/seoService.js';
 import { errorResponse, getCorsHeaders } from './utils/http.js';
+import { syncKnowledgeBase } from './services/knowledgeBase.js';
 import { withSecurityHeaders } from './middleware/securityHeaders.js';
 
 export default {
@@ -70,7 +71,13 @@ export default {
         return await handleMapTileRoutes(request, env, pathname, ctx);
       }
       if (pathname.startsWith('/api/admin/')) {
-        return await handleAdminRoutes(request, env, pathname, searchParams);
+        const adminRes = await handleAdminRoutes(request, env, pathname, searchParams);
+        // Data edits and CSV imports refresh the AI guide's knowledge base in the background.
+        const editsData = request.method !== 'GET' && !/\/(auth|moderation|csv\/preview)/.test(pathname);
+        if (adminRes.ok && editsData && ctx?.waitUntil) {
+          ctx.waitUntil(syncKnowledgeBase(env).catch((err) => console.error('Knowledge base sync failed:', err)));
+        }
+        return adminRes;
       }
       if (pathname.startsWith('/api/')) {
         return errorResponse('API route not found', 404, null, request, env);
@@ -98,5 +105,10 @@ export default {
       console.error('Worker unhandled error:', err);
       return errorResponse('Internal server error', 500, null, request, env);
     }
+  },
+
+  // Hourly: embeds venues whose text changed, in small batches that fit the free quota.
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(syncKnowledgeBase(env).catch((err) => console.error('Knowledge base sync failed:', err)));
   },
 };

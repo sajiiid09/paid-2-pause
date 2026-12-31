@@ -4,3 +4,5 @@ ADMIN_BOOTSTRAP_PASSWORD=ChangeMe-LocalDev-2026!
 SESSION_SECRET=local-dev-only-replace-in-production-with-32-byte-secret
 GOOGLE_MAPS_SERVER_KEY=
 MAPTILER_KEY=
+# Google AI Studio key for the AI guide (Worker secret, never shipped in the app)
+GEMINI_API_KEY=

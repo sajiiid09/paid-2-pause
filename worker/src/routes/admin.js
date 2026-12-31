@@ -12,6 +12,7 @@ import {
   previewCsvImport,
   rollbackCsvImport,
 } from '../services/csvImportService.js';
+import { listModerationQueue, resolveModeration } from '../services/moderationService.js';
 import { recomputeAndPersistVenueSpend } from '../services/venueService.js';
 import { randomHex, sha256Hex, verifyPassword } from '../utils/crypto.js';
 import {
@@ -119,6 +120,16 @@ export async function handleAdminRoutes(request, env, pathname, searchParams) {
       request,
       env
     );
+  }
+
+  // Reported reviews, AI replies and venue corrections
+  if (pathname === '/api/admin/moderation' && method === 'GET') {
+    return jsonResponse({ ok: true, ...(await listModerationQueue(env.DB)) }, 200, {}, request, env);
+  }
+  if (pathname === '/api/admin/moderation' && method === 'POST') {
+    const result = await resolveModeration(env.DB, await readJsonBody(request, 5_000));
+    if (result.error) return errorResponse(result.error, 400, null, request, env);
+    return jsonResponse({ ok: true }, 200, {}, request, env);
   }
 
   // --------------------------------------------------------------------------

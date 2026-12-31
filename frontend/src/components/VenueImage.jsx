@@ -42,7 +42,7 @@ export default function VenueImage({
       style={{ backgroundColor: bg, color: fg }}
       aria-hidden="true"
     >
-      <span className="gta-display text-xl leading-none opacity-80">
+      <span className="brand-display text-xl leading-none opacity-80">
         {String(alt || 'P2P')
           .replace(/[^A-Za-z0-9ঀ-৿]/g, '')
           .slice(0, 2)

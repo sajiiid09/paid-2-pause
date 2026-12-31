@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.0] — 2026-12-31
+
+### Added
+- **Store app**: separate app screens for Android and installed Windows (Home, Map, Ask AI, Plan, Saved, venue, settings, onboarding), with dark mode, text sizes, English and Bangla.
+- **AI guide**: `POST /api/public/ai/ask` finds venues within budget from D1 with vector search. Gemini writes the answer when it is on and in quota; otherwise the reply is built from our data.
+- **Moderation**: review terms, reports, author blocking, own-review delete, and `/admin/moderation` (migration `0005`).
+- Privacy policy, terms, support page, web manifest and service worker.
+- Store release guide in `docs/store/`.
+
+### Changed
+- Android asks for approximate location only and no longer allows backups.
+- Pricedown and remote fonts replaced by bundled Baloo Da 2 and Hind Siliguri, on the website too.
+- Reviews sent without accepting the terms (such as from the old APK) wait for a check.
+
 ## [1.1.1] — 2026-11-26
 
 ### Fixed & Added

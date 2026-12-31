@@ -19,7 +19,10 @@
     "StatusBar": {
       "style": "LIGHT",
       "backgroundColor": "#faf7f0",
-      "overlaysWebView": false
+      "overlaysWebView": true
+    },
+    "SystemBars": {
+      "insetsHandling": "css"
     }
   }
 }
