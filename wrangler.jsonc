@@ -19,8 +19,12 @@
   "vars": {
     "PUBLIC_SITE_URL": "https://paid2pause.sajiid.me",
     "ALLOWED_ORIGINS": "https://paid2pause.sajiid.me,https://localhost,http://localhost:5173,http://127.0.0.1:5173,http://localhost:8787,http://127.0.0.1:8787",
-    "STALE_PRICE_DAYS": "30"
+    "STALE_PRICE_DAYS": "30",
+    // Gemini models tried in order; the next one is used when a model is out of quota or failing.
+    "GEMINI_MODELS": "gemini-3.5-flash-lite,gemini-helium,gemini-4-hydrogen",
+    "GEMINI_EMBEDDING_MODEL": "gemini-embedding-2"
   },
+  "triggers": { "crons": ["17 * * * *"] },
   "d1_databases": [
     {
       "binding": "DB",

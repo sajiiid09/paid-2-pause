@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { BarChart3, Database, FileSpreadsheet, LogOut, Map, PlusCircle } from 'lucide-react';
+import { BarChart3, Database, FileSpreadsheet, LogOut, Map, PlusCircle, ShieldAlert } from 'lucide-react';
 import { apiFetch, setCsrfToken } from '../../services/api.js';
 
 export default function AdminLayout() {
@@ -51,6 +51,7 @@ export default function AdminLayout() {
     { to: '/admin/venues/new', label: 'Add Venue', icon: PlusCircle },
     { to: '/admin/csv', label: 'CSV Import / Export', icon: FileSpreadsheet },
     { to: '/admin/areas', label: 'Areas & Campuses', icon: Map },
+    { to: '/admin/moderation', label: 'Reports & Reviews', icon: ShieldAlert },
   ];
 
   return (

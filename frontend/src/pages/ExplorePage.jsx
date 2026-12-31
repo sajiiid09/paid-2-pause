@@ -189,7 +189,7 @@ export default function ExplorePage() {
       </div>
 
       <div className="flex items-center justify-between">
-        <h1 className="gta-display text-2xl sm:text-3xl tracking-wide">
+        <h1 className="brand-display text-2xl sm:text-3xl tracking-wide">
           {loading ? '...' : `${formatNum(total, lang)} ${t.placesCount}`}
         </h1>
       </div>

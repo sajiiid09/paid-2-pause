@@ -371,7 +371,7 @@ export default function HomePage() {
           </a>
         ) : null}
         {filtersOn > 0 ? (
-          <button type="button" onClick={clearAll} className="shrink-0 px-2 text-sm font-bold hover:underline" style={{ color: 'var(--color-gta-coral)' }}>
+          <button type="button" onClick={clearAll} className="shrink-0 px-2 text-sm font-bold hover:underline" style={{ color: 'var(--color-brand-coral)' }}>
             {lang === 'bn' ? 'সব মুছুন' : 'Clear all'}
           </button>
         ) : null}
@@ -388,7 +388,7 @@ export default function HomePage() {
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
                 <path d="M12 1.8l2.9 6.6 7.2.6-5.5 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1.9 9l7.2-.6z" fill="#FFD23F" stroke="#14181F" strokeWidth="2" strokeLinejoin="round" />
               </svg>
-              <span className="gta-display text-[19px] tracking-wide pt-0.5" style={{ color: 'var(--color-pop-ink)' }}>
+              <span className="brand-display text-[19px] tracking-wide pt-0.5" style={{ color: 'var(--color-pop-ink)' }}>
                 {loading ? '…' : formatNum(listed.length, lang)}
               </span>
               <span>{t.placesCount}</span>

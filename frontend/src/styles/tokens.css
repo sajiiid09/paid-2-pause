@@ -30,7 +30,7 @@
   --dur-short: 180ms;
   --dur-long: 320ms;
 
-  /* Sunlit Vice/San Andreas light paper palette — warm, crisp, non-black */
+  /* Sunlit light paper palette — warm, crisp, non-black */
   --color-paper: #faf7f0;
   --color-paper-2: #fffdf9;
   --color-paper-3: #f2ece0;
@@ -44,7 +44,7 @@
   --color-rule: #ded6c6;
   --color-rule-strong: #14181f;
 
-  /* Sticker-pop accents (Y2K pink + sun) with GTA ink */
+  /* Sticker-pop accents (Y2K pink + sun) with ink outlines */
   --color-pop: #ff2e88;
   --color-pop-deep: #d81b6a;        /* white text on this ≥ 4.5:1 */
   --color-pop-ink: #a3104f;         /* pink text on paper ≥ 7:1 */
@@ -65,12 +65,12 @@
   --color-accent-ink: #fffdf9;
   --color-focus: #d81b6a;
 
-  --color-gta-coral: #e04372;       /* Vice City Flamingo Coral */
-  --color-gta-coral-soft: #fdebf0;
-  --color-gta-gold: #e59f12;        /* Los Santos Sun Gold */
-  --color-gta-gold-soft: #fef6df;
-  --color-gta-teal: #0d8a9e;        /* Vice Palm Teal */
-  --color-gta-teal-soft: #e4f5f8;
+  --color-brand-coral: #e04372;       
+  --color-brand-coral-soft: #fdebf0;
+  --color-brand-gold: #e59f12;        
+  --color-brand-gold-soft: #fef6df;
+  --color-brand-teal: #0d8a9e;        
+  --color-brand-teal-soft: #e4f5f8;
 
   --color-error: #c62828;
   --color-error-soft: #fdecec;
@@ -112,9 +112,9 @@
   --border-subtle: var(--color-rule);
   --border-strong: var(--color-rule-strong);
 
-  --font-display: "Inter", "Helvetica Neue", Helvetica, "Hind Siliguri", Arial, sans-serif;
-  --font-body: "Inter", "Helvetica Neue", Helvetica, "Hind Siliguri", Arial, sans-serif;
-  --font-outlier: "Pricedown Bl", "Pricedown", "Inter", "Helvetica Neue", Helvetica, sans-serif;
+  --font-display: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+  --font-body: "Hind Siliguri", system-ui, sans-serif;
+  --font-outlier: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
   --font-sans: var(--font-body);
   --font-mono: var(--font-body);
 

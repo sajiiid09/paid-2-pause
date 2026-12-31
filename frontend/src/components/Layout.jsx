@@ -132,6 +132,9 @@ export default function Layout() {
             <span>Paid to Pause Dhaka (BDT ৳)</span>
             <div className="flex items-center gap-4">
               <Link to="/discover/free-places-to-visit-dhaka" className="hover:underline">{t.navFree}</Link>
+              <a href="/privacy" className="hover:underline">{lang === 'bn' ? 'গোপনীয়তা' : 'Privacy'}</a>
+              <a href="/terms" className="hover:underline">{lang === 'bn' ? 'শর্তাবলি' : 'Terms'}</a>
+              <a href="/support" className="hover:underline">{lang === 'bn' ? 'সহায়তা' : 'Support'}</a>
               <a href="/sitemap.xml" className="hover:underline">Sitemap</a>
               <Link to="/admin" className="hover:underline">Studio</Link>
             </div>
